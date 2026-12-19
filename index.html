@@ -6,22 +6,70 @@
   <title>FUTORIA | A/L Hub &amp; Tools</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="intro-active">
+  <!-- Intro Overlay -->
+  <div id="introScreen" class="intro-screen" aria-label="Welcome to FUTORIA">
+    <div class="intro-glow"></div>
+    <div class="intro-content">
+      <p class="intro-eyebrow">WELCOME TO THE FUTURE</p>
+      <h1 class="intro-logo">FUTORIA<span>.</span></h1>
+      <p class="intro-sub">
+        Minimal G.C.E. Advanced Level workspace for Combined Maths, Physics, Chemistry &amp; ICT.
+      </p>
+      <button id="enterDashboardBtn" class="neon-btn" type="button">
+        <span>Dashboard</span>
+        <span aria-hidden="true">&#8594;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Left Slide-out Menu Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-hidden="true" aria-label="Navigation Menu">
+    <div class="drawer-header">
+      <span class="brand">FUTORIA.</span>
+      <button id="closeMenuBtn" class="icon-btn" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#top" class="drawer-link">Home</a>
+      <a href="#subjects" class="drawer-link">A/L Subjects</a>
+      <a href="#study-tools" class="drawer-link">Study Tools</a>
+      <a href="#study-planner" class="drawer-link">Study Planner</a>
+      <a href="#online-tools" class="drawer-link">Free Online Tools</a>
+      <a href="#resources" class="drawer-link">Resources</a>
+    </nav>
+    <div class="drawer-footer">
+      <button id="replayIntroBtn" class="btn btn-ghost btn-sm" type="button">Back to Intro</button>
+    </div>
+  </aside>
+
+  <!-- Main App -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand">FUTORIA.</a>
+      <div class="topbar-left">
+        <button id="openMenuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#top" class="brand">FUTORIA.</a>
+      </div>
+
       <nav class="nav">
+        <a href="#top">Home</a>
         <a href="#subjects">A/L Subjects</a>
         <a href="#study-tools">Study Tools</a>
         <a href="#study-planner">Planner</a>
         <a href="#online-tools">Free Tools</a>
         <a href="#resources">Resources</a>
       </nav>
+
       <div class="topbar-actions">
         <button id="themeToggle" class="btn btn-primary btn-sm" type="button" aria-label="Toggle theme">
           Light Mode
         </button>
-        <button id="openLoginBtn" class="btn-auth" type="button">Login</button>
       </div>
     </div>
   </header>
@@ -182,30 +230,6 @@
       <span class="meta">futoria-lk.github.io</span>
     </div>
   </footer>
-
-  <div id="authModal" class="auth-backdrop" aria-hidden="true">
-    <div class="auth-card glass" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-      <button id="closeLoginBtn" class="auth-close" type="button" aria-label="Close">&times;</button>
-      <p class="auth-eyebrow">FUTORIA ACCOUNT</p>
-      <h2 id="authTitle">Sign in</h2>
-      <p class="auth-sub">Access your A/L workspace, study logs, and saved links.</p>
-
-      <form id="loginForm" class="auth-form">
-        <label class="auth-field">
-          <span>Email</span>
-          <input id="authEmail" type="email" required placeholder="you@example.com" />
-        </label>
-        <label class="auth-field">
-          <span>Password</span>
-          <input id="authPassword" type="password" required placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" />
-        </label>
-        <button type="submit" class="auth-submit">Continue</button>
-      </form>
-
-      <div class="auth-divider"><span>or</span></div>
-      <button id="googleDemoBtn" type="button" class="auth-google">Continue with Google</button>
-    </div>
-  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
