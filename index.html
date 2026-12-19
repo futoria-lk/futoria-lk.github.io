@@ -4,915 +4,336 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUTORIA | Learn Anything. Achieve Everything.</title>
-
 <style>
-:root {
-    --bg: #080808;
-    --surface: rgba(255,255,255,0.055);
-    --surface2: rgba(255,255,255,0.09);
-    --text: #ffffff;
-    --muted: #a4a4a4;
-    --border: rgba(255,255,255,0.12);
-    --accent: #ffffff;
-    --shadow: 0 15px 50px rgba(0,0,0,0.25);
-}
-
-body.light {
-    --bg: #eeeeee;
-    --surface: rgba(255,255,255,0.72);
-    --surface2: rgba(255,255,255,0.95);
-    --text: #111111;
-    --muted: #666666;
-    --border: rgba(0,0,0,0.12);
-    --accent: #111111;
-    --shadow: 0 15px 50px rgba(0,0,0,0.08);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background:
-        radial-gradient(circle at 15% 5%, rgba(255,255,255,0.08), transparent 28%),
-        radial-gradient(circle at 85% 40%, rgba(255,255,255,0.045), transparent 25%),
-        var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    transition: background .3s, color .3s;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.container {
-    width: min(1150px, 90%);
-    margin: auto;
-}
-
-/* NAVBAR */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-}
-
-.navbar {
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 3px;
-}
-
-.logo span {
-    color: var(--muted);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.nav-links a {
-    font-size: 13px;
-    color: var(--muted);
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: var(--text);
-}
-
-.nav-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.icon-btn {
-    width: 39px;
-    height: 39px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 50%;
-    font-size: 17px;
-}
-
-.menu-btn {
-    display: none;
-}
-
-/* BUTTONS */
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 13px 22px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 700;
-    transition: .3s;
-}
-
-.btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-}
-
-.btn-secondary {
-    background: var(--surface);
-    color: var(--text);
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    opacity: .85;
-}
-
-/* HERO */
-
-.hero {
-    padding: 110px 0 100px;
-    text-align: center;
-}
-
-.tag {
-    display: inline-block;
-    padding: 8px 15px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 30px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 27px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 8vw, 82px);
-    line-height: 1.08;
-    letter-spacing: -4px;
-    font-weight: 900;
-}
-
-.hero h1 span {
-    color: var(--muted);
-}
-
-.hero p {
-    color: var(--muted);
-    max-width: 580px;
-    margin: 25px auto 30px;
-    line-height: 1.8;
-    font-size: 15px;
-}
-
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-/* GENERAL SECTIONS */
-
-section {
-    padding: 75px 0;
-}
-
-.section-heading {
-    margin-bottom: 35px;
-}
-
-.section-heading .small {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-}
-
-.section-heading h2 {
-    font-size: clamp(27px, 4vw, 40px);
-    letter-spacing: -1px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    margin-top: 12px;
-    line-height: 1.7;
-}
-
-/* GLASS CARDS */
-
-.glass {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    backdrop-filter: blur(18px);
-    box-shadow: var(--shadow);
-    transition: .3s;
-}
-
-.glass:hover {
-    border-color: var(--muted);
-    transform: translateY(-5px);
-}
-
-.subject-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 17px;
-}
-
-.subject-card {
-    padding: 25px;
-}
-
-.subject-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    background: var(--surface2);
-    font-size: 23px;
-    margin-bottom: 22px;
-}
-
-.subject-card h3 {
-    font-size: 17px;
-    margin-bottom: 9px;
-}
-
-.subject-card p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.card-link {
-    display: inline-block;
-    margin-top: 20px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-/* FEATURES */
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 17px;
-}
-
-.feature-card {
-    padding: 25px;
-}
-
-.feature-card h3 {
-    margin: 15px 0 10px;
-    font-size: 17px;
-}
-
-.feature-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.feature-icon {
-    font-size: 26px;
-}
-
-.status {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 6px 10px;
-    font-size: 10px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    color: var(--muted);
-}
-
-/* STUDY SPACE */
-
-.study-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.study-card {
-    padding: 25px;
-}
-
-.study-card h3 {
-    margin-bottom: 10px;
-}
-
-.study-card p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-textarea, input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--surface);
-    color: var(--text);
-    outline: none;
-    font-family: inherit;
-    margin-bottom: 12px;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 130px;
-}
-
-textarea:focus, input:focus {
-    border-color: var(--muted);
-}
-
-.saved-message {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 10px;
-}
-
-/* QUIZ */
-
-.quiz-question {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 15px 0;
-}
-
-.option {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 13px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin: 9px 0;
-    font-size: 13px;
-}
-
-.option:hover {
-    background: var(--surface2);
-}
-
-#quiz-result {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 14px;
-}
-
-/* PLANNER */
-
-.task-row {
-    display: flex;
-    gap: 10px;
-}
-
-.task-row input {
-    margin: 0;
-}
-
-.task-row button {
-    white-space: nowrap;
-}
-
-#task-list {
-    list-style: none;
-    margin-top: 15px;
-}
-
-#task-list li {
-    padding: 12px;
-    margin-bottom: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-}
-
-.delete-task {
-    color: var(--muted);
-    background: transparent;
-    border: none;
-    font-size: 17px;
-}
-
-/* CTA */
-
-.cta {
-    padding: 55px 25px;
-    text-align: center;
-    border-radius: 20px;
-}
-
-.cta h2 {
-    font-size: clamp(27px, 5vw, 42px);
-    margin-bottom: 15px;
-}
-
-.cta p {
-    color: var(--muted);
-    margin-bottom: 25px;
-    line-height: 1.7;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 35px 0;
-    margin-top: 80px;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.footer-content p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 850px) {
-    .subject-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .nav-links {
-        gap: 15px;
-    }
-}
-
-@media(max-width: 650px) {
-    .navbar {
-        height: 65px;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 65px;
-        left: 0;
-        width: 100%;
-        padding: 23px 5%;
-        background: var(--bg);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .hero {
-        padding: 80px 0;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .subject-grid,
-    .feature-grid,
-    .study-grid {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 55px 0;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        text-align: center;
-    }
-}
+:root{
+--bg:#080808;--surface:rgba(255,255,255,.055);--surface2:rgba(255,255,255,.09);
+--text:#fff;--muted:#a4a4a4;--border:rgba(255,255,255,.12);--accent:#fff;
+--shadow:0 15px 50px rgba(0,0,0,.25)
+}
+body.light{
+--bg:#eee;--surface:rgba(255,255,255,.72);--surface2:rgba(255,255,255,.95);
+--text:#111;--muted:#666;--border:rgba(0,0,0,.12);--accent:#111;--shadow:0 15px 50px rgba(0,0,0,.08)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;min-height:100vh;color:var(--text);
+background:radial-gradient(circle at 15% 5%,rgba(255,255,255,.08),transparent 28%),
+radial-gradient(circle at 85% 40%,rgba(255,255,255,.045),transparent 25%),var(--bg);
+transition:background .3s,color .3s
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1150px,90%);margin:auto}
+header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);backdrop-filter:blur(20px)}
+.navbar{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;white-space:nowrap}
+.logo span{color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:18px}
+.nav-links a{font-size:12px;color:var(--muted);transition:.3s;white-space:nowrap}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;gap:7px;align-items:center}
+.icon-btn{width:39px;height:39px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;font-size:17px}
+.lang-switch{display:flex;gap:3px;padding:3px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.lang-btn{border:0;background:transparent;color:var(--muted);padding:6px 8px;border-radius:6px;font-size:10px;font-weight:700}
+.lang-btn.active{background:var(--accent);color:var(--bg)}
+.menu-btn{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:8px;border:1px solid var(--border);font-size:13px;font-weight:700;transition:.3s}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-secondary{background:var(--surface);color:var(--text)}
+.btn:hover{transform:translateY(-3px);opacity:.85}
+.hero{padding:110px 0 100px;text-align:center}
+.tag{display:inline-block;padding:8px 15px;border:1px solid var(--border);background:var(--surface);border-radius:30px;color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:27px}
+.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.08;letter-spacing:-4px;font-weight:900}
+.hero h1 span{color:var(--muted)}
+.hero p{color:var(--muted);max-width:580px;margin:25px auto 30px;line-height:1.8;font-size:15px}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+section{padding:75px 0}
+.section-heading{margin-bottom:35px}
+.section-heading .small{color:var(--muted);font-size:11px;letter-spacing:3px;margin-bottom:12px}
+.section-heading h2{font-size:clamp(27px,4vw,40px);letter-spacing:-1px}
+.section-heading p{color:var(--muted);margin-top:12px;line-height:1.7}
+.glass{background:var(--surface);border:1px solid var(--border);border-radius:17px;backdrop-filter:blur(18px);box-shadow:var(--shadow);transition:.3s}
+.glass:hover{border-color:var(--muted);transform:translateY(-4px)}
+.subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.subject-card{padding:25px}
+.subject-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--surface2);font-size:23px;margin-bottom:22px}
+.subject-card h3{font-size:17px;margin-bottom:9px}
+.subject-card p,.study-card p{color:var(--muted);font-size:13px;line-height:1.7}
+.card-link{display:inline-block;margin-top:20px;font-size:12px;font-weight:700;background:none;border:0;color:inherit;padding:0}
+.status{display:inline-block;margin-bottom:12px;padding:5px 9px;font-size:10px;border:1px solid var(--border);border-radius:20px;color:var(--muted);text-transform:uppercase}
+.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.study-card{padding:25px}
+.study-card h3{margin-bottom:14px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);outline:none;margin-bottom:12px}
+textarea{resize:vertical;min-height:130px}
+input:focus,select:focus,textarea:focus{border-color:var(--muted)}
+.saved-message{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.6}
+.filter-row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:20px}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.countdown-grid div{padding:15px 8px;text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:12px}
+.countdown-grid b{display:block;font-size:27px;font-family:monospace}
+.countdown-grid span{font-size:10px;color:var(--muted);text-transform:uppercase}
+.xp-line{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:15px}
+.progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.tool-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tool-tab{padding:10px 15px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--muted);font-size:12px}
+.tool-tab.active{background:var(--accent);color:var(--bg)}
+.tool-panel{display:none}
+.tool-panel.active{display:block}
+.timer-display{font:800 54px monospace;text-align:center;margin:20px 0}
+.button-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.flash-scene{perspective:1000px;cursor:pointer;margin:18px 0}
+.flash-inner{position:relative;height:180px;transform-style:preserve-3d;transition:transform .5s}
+.flash-inner.is-flipped{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
+.flash-back{transform:rotateY(180deg)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.calc-line{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.output{padding:13px;background:var(--surface2);border-radius:9px;color:var(--muted);font-size:13px;line-height:1.6;margin-top:10px}
+.editor{height:180px;font-family:monospace;color:#38bdf8;background:#09090d}
+.preview{width:100%;height:180px;background:#fff;border:1px solid var(--border);border-radius:9px}
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.formula-grid div{padding:15px;background:var(--surface2);border-radius:10px;color:var(--muted);font-size:13px;line-height:2}
+.task-row{display:flex;gap:10px}
+.task-row input{margin:0}
+.task-row button{white-space:nowrap}
+#task-list{list-style:none;margin-top:15px}
+#task-list li{padding:12px;margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.task-left{display:flex;align-items:center;gap:9px}
+.task-left input{width:auto;margin:0}
+.delete-task{color:var(--muted);background:transparent;border:0;font-size:20px}
+.quiz-question{font-size:16px;font-weight:700;margin:15px 0}
+.option{display:block;width:100%;text-align:left;padding:13px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;margin:9px 0;font-size:13px}
+.option:hover{background:var(--surface2)}
+.option.correct{border-color:#10b981;color:#10b981}
+.option.wrong{border-color:#ef4444;color:#ef4444}
+#quiz-result{color:var(--muted);font-size:13px;margin-top:14px;line-height:1.6}
+footer{border-top:1px solid var(--border);padding:35px 0;margin-top:80px}
+.footer-content{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.footer-content p{font-size:12px;color:var(--muted)}
+#intro{position:fixed;inset:0;z-index:9999;background:#050505;color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .5s}
+#intro b{display:block;font-size:42px;letter-spacing:12px}
+#intro span{display:block;color:#888;margin-top:12px;font-size:12px;letter-spacing:2px}
+#intro.hide{opacity:0;pointer-events:none}
+@media(max-width:900px){
+.subject-grid{grid-template-columns:repeat(2,1fr)}.notes-grid{grid-template-columns:repeat(2,1fr)}
+.menu-btn{display:block}.nav-links{display:none;position:absolute;top:75px;left:0;width:100%;padding:23px 5%;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start}
+.nav-links.open{display:flex}
+}
+@media(max-width:650px){
+.navbar{height:65px}.nav-links{top:65px}.logo{font-size:20px;letter-spacing:2px}
+.icon-btn{width:34px;height:34px}.lang-btn{padding:5px 6px}
+.hero{padding:80px 0}.hero h1{letter-spacing:-2px}
+.subject-grid,.notes-grid,.study-grid,.calc-grid,.formula-grid{grid-template-columns:1fr}
+section{padding:55px 0}.filter-row{grid-template-columns:1fr}
+.footer-content{flex-direction:column;text-align:center}
+}
+@media(max-width:420px){.countdown-grid{grid-template-columns:repeat(2,1fr)}.nav-actions{gap:4px}.logo{font-size:17px}}
 </style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
+<div id="intro"><div><b>FUTORIA</b><span>LOADING YOUR STUDY ENGINE...</span></div></div>
+
 <header>
-    <div class="container navbar">
-
-        <a href="#home" class="logo">FUTORIA<span>.</span></a>
-
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#subjects">Subjects</a>
-            <a href="#features">Features</a>
-            <a href="#study">Study Space</a>
-            <a href="#quiz">Quiz</a>
-        </nav>
-
-        <div class="nav-actions">
-            <button class="icon-btn" id="themeBtn" title="Change theme">☀</button>
-            <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
-        </div>
-
-    </div>
+<div class="container navbar">
+<a href="#home" class="logo">FUTORIA<span>.</span></a>
+<nav class="nav-links" id="navLinks">
+<a href="#home" data-i18n="home">Home</a>
+<a href="#subjects" data-i18n="subjects">Subjects</a>
+<a href="#dashboard" data-i18n="dashboard">Dashboard</a>
+<a href="#notes" data-i18n="notes">Notes</a>
+<a href="#papers" data-i18n="papers">Papers</a>
+<a href="#tools" data-i18n="tools">Tools</a>
+<a href="#study" data-i18n="study">Study</a>
+<a href="#quiz" data-i18n="quiz">Quiz</a>
+</nav>
+<div class="nav-actions">
+<div class="lang-switch">
+<button class="lang-btn active" data-lang="en">EN</button>
+<button class="lang-btn" data-lang="si">සි</button>
+<button class="lang-btn" data-lang="ta">த</button>
+</div>
+<button class="icon-btn" id="themeBtn" title="Change theme">☀</button>
+<button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
+</div>
+</div>
 </header>
 
-<!-- HERO -->
 <main>
-
 <section class="hero" id="home">
-    <div class="container">
-
-        <div class="tag">YOUR FUTURE STARTS HERE</div>
-
-        <h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
-
-        <p>
-            Welcome to FUTORIA — a learning platform designed to help
-            students explore knowledge, improve their skills and
-            build a better future.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#subjects" class="btn btn-primary">Explore Subjects ↗</a>
-            <a href="#study" class="btn btn-secondary">Start Learning</a>
-        </div>
-
-    </div>
+<div class="container">
+<div class="tag">YOUR FUTURE STARTS HERE</div>
+<h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
+<p>Welcome to FUTORIA — your personal A/L study space with notes, exam countdown, past-paper finder, quizzes and study tools.</p>
+<div class="hero-buttons">
+<a href="#subjects" class="btn btn-primary">Explore Subjects ↗</a>
+<a href="#dashboard" class="btn btn-secondary">My Exam Countdown</a>
+</div>
+</div>
 </section>
 
-<!-- SUBJECTS -->
 <section id="subjects">
-    <div class="container">
-
-        <div class="section-heading">
-            <div class="small">LEARN & EXPLORE</div>
-            <h2>Explore Subjects</h2>
-            <p>Start building your knowledge with these A/L subjects.</p>
-        </div>
-
-        <div class="subject-grid">
-
-            <div class="glass subject-card">
-                <div class="subject-icon">∑</div>
-                <h3>Combined Mathematics</h3>
-                <p>Explore pure mathematics, applied mathematics and problem solving.</p>
-                <a href="#study" class="card-link">Start Learning ↗</a>
-            </div>
-
-            <div class="glass subject-card">
-                <div class="subject-icon">⚛</div>
-                <h3>Physics</h3>
-                <p>Understand the principles that explain our physical world.</p>
-                <a href="#study" class="card-link">Start Learning ↗</a>
-            </div>
-
-            <div class="glass subject-card">
-                <div class="subject-icon">⚗</div>
-                <h3>Chemistry</h3>
-                <p>Discover atoms, reactions, elements and chemical concepts.</p>
-                <a href="#study" class="card-link">Start Learning ↗</a>
-            </div>
-
-            <div class="glass subject-card">
-                <div class="subject-icon">⌨</div>
-                <h3>ICT</h3>
-                <p>Learn technology, information systems and computing concepts.</p>
-                <a href="#study" class="card-link">Start Learning ↗</a>
-            </div>
-
-        </div>
-    </div>
+<div class="container">
+<div class="section-heading"><div class="small">LEARN & EXPLORE</div><h2 data-i18n="subjects">Subjects</h2><p>Select your main A/L subject for your personal dashboard.</p></div>
+<div class="subject-grid">
+<div class="glass subject-card"><div class="subject-icon">∑</div><h3>Combined Mathematics</h3><p>Pure mathematics, applied mathematics and problem solving.</p><a href="#dashboard" class="card-link subject-select" data-subject="maths">Set as my subject ↗</a></div>
+<div class="glass subject-card"><div class="subject-icon">⚛</div><h3>Physics</h3><p>Understand the principles that explain our physical world.</p><a href="#dashboard" class="card-link subject-select" data-subject="physics">Set as my subject ↗</a></div>
+<div class="glass subject-card"><div class="subject-icon">⚗</div><h3>Chemistry</h3><p>Atoms, reactions, elements and chemical concepts.</p><a href="#dashboard" class="card-link subject-select" data-subject="chemistry">Set as my subject ↗</a></div>
+<div class="glass subject-card"><div class="subject-icon">⌨</div><h3>ICT</h3><p>Technology, information systems and computing concepts.</p><a href="#dashboard" class="card-link subject-select" data-subject="ict">Set as my subject ↗</a></div>
+</div>
+</div>
 </section>
 
-<!-- FEATURES -->
-<section id="features">
-    <div class="container">
-
-        <div class="section-heading">
-            <div class="small">MORE THAN A CLASSROOM</div>
-            <h2>Everything in One Place</h2>
-            <p>Tools and resources to make your learning journey better.</p>
-        </div>
-
-        <div class="feature-grid">
-
-            <div class="glass feature-card">
-                <div class="feature-icon">📚</div>
-                <h3>Study Notes</h3>
-                <p>Organize your study notes and keep important information together.</p>
-                <span class="status">Basic version available</span>
-            </div>
-
-            <div class="glass feature-card">
-                <div class="feature-icon">📝</div>
-                <h3>Online Quizzes</h3>
-                <p>Test your knowledge with interactive questions and quizzes.</p>
-                <span class="status">Demo available</span>
-            </div>
-
-            <div class="glass feature-card">
-                <div class="feature-icon">📄</div>
-                <h3>Past Papers</h3>
-                <p>A dedicated place for examination papers and answers.</p>
-                <span class="status">Coming Soon</span>
-            </div>
-
-            <div class="glass feature-card">
-                <div class="feature-icon">🤖</div>
-                <h3>AI Study Assistant</h3>
-                <p>An intelligent study assistant to help explain difficult concepts.</p>
-                <span class="status">Coming Soon</span>
-            </div>
-
-            <div class="glass feature-card">
-                <div class="feature-icon">💻</div>
-                <h3>Coding Playground</h3>
-                <p>Explore programming and practice writing code.</p>
-                <span class="status">Coming Soon</span>
-            </div>
-
-            <div class="glass feature-card">
-                <div class="feature-icon">🎯</div>
-                <h3>Study Planner</h3>
-                <p>Create your own study tasks and organize your learning time.</p>
-                <span class="status">Basic version available</span>
-            </div>
-
-        </div>
-    </div>
+<section id="dashboard">
+<div class="container">
+<div class="section-heading"><div class="small">PERSONAL STUDY DASHBOARD</div><h2 data-i18n="dashboard">Dashboard</h2><p>Enter your name, subject and exam date/time. Details are saved on this device.</p></div>
+<div class="study-grid">
+<div class="glass study-card">
+<h3>My Exam Profile</h3>
+<label for="studentName" data-i18n="studentName">Student name</label>
+<input id="studentName" placeholder="Your name">
+<label for="studentSubject" data-i18n="subject">Subject</label>
+<select id="studentSubject">
+<option value="maths">Combined Mathematics</option><option value="physics">Physics</option>
+<option value="chemistry">Chemistry</option><option value="ict">ICT</option>
+</select>
+<label for="examDate" data-i18n="examDate">Exam date & time</label>
+<input type="datetime-local" id="examDate">
+<button class="btn btn-primary" id="saveProfile" data-i18n="saveProfile">Save Profile</button>
+<p class="saved-message" id="profileMessage"></p>
+</div>
+<div class="glass study-card">
+<h3 data-i18n="countdown">Live Exam Countdown</h3>
+<p id="countdownSubject">Set your exam date to begin.</p>
+<div class="countdown-grid">
+<div><b id="cdDays">--</b><span data-i18n="days">Days</span></div>
+<div><b id="cdHours">--</b><span data-i18n="hours">Hours</span></div>
+<div><b id="cdMinutes">--</b><span data-i18n="minutes">Minutes</span></div>
+<div><b id="cdSeconds">--</b><span data-i18n="seconds">Seconds</span></div>
+</div>
+<div class="xp-line"><span id="levelText">Level 1</span><span id="xpText">0 XP</span></div>
+<div class="progress"><i id="xpBar"></i></div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- STUDY SPACE -->
+<section id="notes">
+<div class="container">
+<div class="section-heading"><div class="small">UNIT-WISE REVISION</div><h2 data-i18n="notes">Short Notes</h2><p>Search short notes for Combined Mathematics, Physics, Chemistry and ICT.</p></div>
+<div class="filter-row">
+<select id="noteSubject"><option value="all">All subjects</option><option value="maths">Combined Mathematics</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="ict">ICT</option></select>
+<input id="noteSearch" placeholder="Search units...">
+</div>
+<div class="notes-grid" id="notesGrid"></div>
+</div>
+</section>
+
+<section id="papers">
+<div class="container">
+<div class="section-heading"><div class="small">2000 — 2025</div><h2 data-i18n="papers">Past Papers</h2><p>Select a subject and year, then open the official Department of Examinations archive.</p></div>
+<div class="glass study-card">
+<div class="filter-row">
+<select id="paperSubject"><option value="maths">Combined Mathematics</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="ict">ICT</option></select>
+<select id="paperYear"></select>
+</div>
+<button class="btn btn-primary" id="openPapers" data-i18n="openOfficial">Open Official DoE Archive</button>
+<p class="saved-message" id="paperMessage">Paper and marking-scheme availability depends on the selected subject and year. FUTORIA does not invent or fabricate PDF links.</p>
+</div>
+</div>
+</section>
+
+<section id="tools">
+<div class="container">
+<div class="section-heading"><div class="small">STUDY TOOLBOX</div><h2 data-i18n="tools">Tools</h2><p>Pomodoro, flashcards, calculators, converter, code runner and formulas.</p></div>
+<div class="tool-tabs">
+<button class="tool-tab active" data-tool="pomo">Pomodoro</button>
+<button class="tool-tab" data-tool="cards">Flashcards</button>
+<button class="tool-tab" data-tool="calcs">Calculators</button>
+<button class="tool-tab" data-tool="converter">Converter</button>
+<button class="tool-tab" data-tool="code">Code Runner</button>
+<button class="tool-tab" data-tool="formulas">Formulas</button>
+</div>
+
+<div class="glass study-card tool-panel active" id="tool-pomo">
+<h3>Focus Pomodoro</h3><div class="timer-display" id="pomoDisplay">25:00</div>
+<div class="button-row"><button class="btn btn-primary" id="pomoStart">Start</button><button class="btn btn-secondary" id="pomoReset">Reset</button><button class="btn btn-secondary" id="rainBtn">Rain Sound</button></div>
+<p class="saved-message" id="pomoStatus"></p>
+</div>
+
+<div class="glass study-card tool-panel" id="tool-cards">
+<h3>Study Flashcards</h3>
+<div class="flash-scene" id="flashScene"><div class="flash-inner" id="flashInner"><div class="flash-face" id="flashFront"></div><div class="flash-face flash-back" id="flashBack"></div></div></div>
+<div class="button-row"><button class="btn btn-secondary" id="prevCard">Previous</button><button class="btn btn-primary" id="nextCard">Next Card</button></div>
+<p class="saved-message">Click the card to flip it.</p>
+</div>
+
+<div class="glass study-card tool-panel" id="tool-calcs">
+<h3>A/L Calculators</h3>
+<div class="calc-grid">
+<div><h3>Quadratic Solver</h3><div class="calc-line">
+<input type="number" id="quadA" value="1" placeholder="a"><input type="number" id="quadB" value="-5" placeholder="b"><input type="number" id="quadC" value="6" placeholder="c"></div>
+<button class="btn btn-primary" id="solveQuad">Solve</button><div class="output" id="quadResult"></div></div>
+<div><h3>Kinematics</h3><div class="calc-line">
+<input type="number" id="kinU" value="0" placeholder="u"><input type="number" id="kinA" value="9.8" placeholder="a"><input type="number" id="kinT" value="4" placeholder="t"></div>
+<button class="btn btn-primary" id="solveMotion">Calculate</button><div class="output" id="kinResult"></div></div>
+</div></div>
+
+<div class="glass study-card tool-panel" id="tool-converter">
+<h3>Science Unit Converter</h3>
+<input type="number" id="convValue" value="1">
+<div class="filter-row">
+<select id="convCategory"><option value="pressure">Pressure</option><option value="temperature">Temperature</option><option value="energy">Energy</option></select>
+<div class="calc-line"><select id="convFrom"></select><select id="convTo"></select></div>
+</div>
+<button class="btn btn-primary" id="convertBtn">Convert</button><div class="output" id="convResult"></div>
+</div>
+
+<div class="glass study-card tool-panel" id="tool-code">
+<h3>HTML / JavaScript Playground</h3>
+<textarea class="editor" id="codeEditor"><h2 style="font-family:sans-serif">FUTORIA Code Runner</h2><button onclick="alert('Code executed!')">Run Test</button></textarea>
+<button class="btn btn-primary" id="runCode">Run Code</button><iframe class="preview" id="codePreview" title="Code preview"></iframe>
+</div>
+
+<div class="glass study-card tool-panel" id="tool-formulas">
+<h3>Quick Formula Vault</h3><div class="formula-grid">
+<div><b>Maths</b><br>v = u + at<br>s = ut + ½at²<br>Quadratic: x = (-b ± √(b²-4ac)) / 2a</div>
+<div><b>Physics</b><br>v = fλ<br>T = 2π√(l/g)<br>F = mv²/r</div>
+<div><b>Chemistry</b><br>PV = nRT<br>pH = -log₁₀[H⁺]<br>ΔG = ΔH - TΔS</div>
+<div><b>ICT</b><br>OSI: 7 layers<br>IPv4: 32 bits<br>2's complement: invert bits and add 1</div>
+</div></div>
+</div>
+</section>
+
 <section id="study">
-    <div class="container">
-
-        <div class="section-heading">
-            <div class="small">YOUR PERSONAL WORKSPACE</div>
-            <h2>My Study Space</h2>
-            <p>Write notes and organize your study tasks.</p>
-        </div>
-
-        <div class="study-grid">
-
-            <div class="glass study-card">
-                <h3>📚 My Notes</h3>
-                <p>Write and save your personal study notes on this device.</p>
-
-                <textarea id="noteText" placeholder="Write your study notes here..."></textarea>
-
-                <button class="btn btn-primary" id="saveNote">Save Notes</button>
-                <p class="saved-message" id="noteMessage"></p>
-            </div>
-
-            <div class="glass study-card">
-                <h3>🎯 Study Planner</h3>
-                <p>Add tasks to organize your study activities.</p>
-
-                <div class="task-row">
-                    <input type="text" id="taskInput" placeholder="Enter a study task...">
-                    <button class="btn btn-primary" id="addTask">Add</button>
-                </div>
-
-                <ul id="task-list"></ul>
-            </div>
-
-        </div>
-    </div>
+<div class="container">
+<div class="section-heading"><div class="small">YOUR PERSONAL WORKSPACE</div><h2 data-i18n="study">Study Space</h2><p>Write private notes and organize your study tasks on this device.</p></div>
+<div class="study-grid">
+<div class="glass study-card"><h3>My Notes</h3><textarea id="noteText" placeholder="Write your study notes here..."></textarea><button class="btn btn-primary" id="saveNote" data-i18n="saveNotes">Save Notes</button><p class="saved-message" id="noteMessage"></p></div>
+<div class="glass study-card"><h3>Study Planner</h3><div class="task-row"><input type="text" id="taskInput" placeholder="Enter a study task..."><button class="btn btn-primary" id="addTask" data-i18n="addTask">Add</button></div><ul id="task-list"></ul></div>
+</div>
+</div>
 </section>
 
-<!-- QUIZ -->
 <section id="quiz">
-    <div class="container">
-
-        <div class="section-heading">
-            <div class="small">TEST YOUR KNOWLEDGE</div>
-            <h2>Quick Quiz</h2>
-            <p>Try this sample Physics question.</p>
-        </div>
-
-        <div class="glass study-card">
-            <h3>Physics • Motion</h3>
-
-            <div class="quiz-question">
-                What is the SI unit of velocity?
-            </div>
-
-            <button class="option" data-answer="wrong">A. Newton (N)</button>
-            <button class="option" data-answer="correct">B. Metre per second (m/s)</button>
-            <button class="option" data-answer="wrong">C. Joule (J)</button>
-            <button class="option" data-answer="wrong">D. Watt (W)</button>
-
-            <p id="quiz-result">Select an answer to check your result.</p>
-        </div>
-
-    </div>
+<div class="container">
+<div class="section-heading"><div class="small">TEST YOUR KNOWLEDGE</div><h2 data-i18n="quiz">Quiz</h2><p>Choose a subject and answer A/L practice questions.</p></div>
+<div class="glass study-card">
+<select id="quizSubject"><option value="maths">Combined Mathematics</option><option value="physics" selected>Physics</option><option value="chemistry">Chemistry</option><option value="ict">ICT</option></select>
+<h3 id="quizSubjectLabel">Physics</h3><div class="quiz-question" id="quizQuestion"></div>
+<div id="quizOptions"></div><p id="quiz-result"></p>
+<div class="button-row" style="justify-content:space-between;align-items:center"><span id="quizScore"></span><button class="btn btn-primary" id="quizNext" data-i18n="next">Next Question</button></div>
+</div>
+</div>
 </section>
-
-<!-- CTA -->
-<section>
-    <div class="container">
-
-        <div class="glass cta">
-            <div class="tag">THE JOURNEY STARTS NOW</div>
-
-            <h2>Build Your Future<br>With Knowledge.</h2>
-
-            <p>
-                Every expert was once a beginner.<br>
-                Keep learning. Keep growing.
-            </p>
-
-            <a href="#subjects" class="btn btn-primary">Explore FUTORIA ↗</a>
-        </div>
-
-    </div>
-</section>
-
 </main>
 
-<!-- FOOTER -->
-<footer>
-    <div class="container footer-content">
-
-        <a href="#home" class="logo">FUTORIA<span>.</span></a>
-
-        <p>Created by Chanuka Sankalpa</p>
-
-        <p>© 2026 FUTORIA. All rights reserved.</p>
-
-    </div>
-</footer>
+<footer><div class="container footer-content"><a href="#home" class="logo">FUTORIA<span>.</span></a><p>Created by Chanuka Sankalpa</p><p>© 2026 FUTORIA. All rights reserved.</p></div></footer>
 
 <script>
-// THEME TOGGLE
-const themeBtn = document.getElementById("themeBtn");
-
-if (localStorage.getItem("futoria-theme") === "light") {
-    document.body.classList.add("light");
-    themeBtn.textContent = "☾";
-}
-
-themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light");
-
-    const lightMode = document.body.classList.contains("light");
-
-    localStorage.setItem("futoria-theme", lightMode ? "light" : "dark");
-    themeBtn.textContent = lightMode ? "☾" : "☀";
-});
-
-// MOBILE MENU
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-    });
-});
-
-// NOTES
-const noteText = document.getElementById("noteText");
-const saveNote = document.getElementById("saveNote");
-const noteMessage = document.getElementById("noteMessage");
-
-noteText.value = localStorage.getItem("futoria-notes") || "";
-
-saveNote.addEventListener("click", () => {
-    localStorage.setItem("futoria-notes", noteText.value);
-    noteMessage.textContent = "✓ Your notes have been saved on this device.";
-});
-
-// STUDY PLANNER
-const taskInput = document.getElementById("taskInput");
-const addTask = document.getElementById("addTask");
-const taskList = document.getElementById("task-list");
-
-let tasks = JSON.parse(localStorage.getItem("futoria-tasks") || "[]");
-
-function saveTasks() {
-    localStorage.setItem("futoria-tasks", JSON.stringify(tasks));
-}
-
-function showTasks() {
-    taskList.innerHTML = "";
-
-    tasks.forEach((task, index) => {
-        const li = document.createElement("li");
-        const span = document.createElement("span");
-        const del = document.createElement("button");
-
-        span.textContent = task;
-        del.textContent = "×";
-        del.className = "delete-task";
-        del.setAttribute("aria-label", "Delete task");
-
-        del.addEventListener("click", () => {
-            tasks.splice(index, 1);
-            saveTasks();
-            showTasks();
-        });
-
-        li.appendChild(span);
-        li.appendChild(del);
-        taskList.appendChild(li);
-    });
-}
-
-addTask.addEventListener("click", () => {
-    const task = taskInput.value.trim();
-
-    if (!task) {
-        alert("Please enter a task first.");
-        return;
-    }
-
-    tasks.push(task);
-    saveTasks();
-    showTasks();
-    taskInput.value = "";
-});
-
-taskInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        addTask.click();
-    }
-});
-
-showTasks();
-
-// QUIZ
-document.querySelectorAll(".option").forEach(option => {
-    option.addEventListener("click", () => {
-        const result = document.getElementById("quiz-result");
-
-        if (option.dataset.answer === "correct") {
-            result.textContent = "✓ Correct! The SI unit of velocity is m/s.";
-        } else {
-            result.textContent = "Not quite. Try again!";
-        }
-    });
-});
-</script>
-
-</body>
-</html>
