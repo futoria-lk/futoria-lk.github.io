@@ -1,7 +1,66 @@
 const htmlEl = document.documentElement;
+const bodyEl = document.body;
 const themeToggle = document.getElementById("themeToggle");
 const toastEl = document.getElementById("toast");
 
+// Intro Screen
+const introScreen = document.getElementById("introScreen");
+const enterDashboardBtn = document.getElementById("enterDashboardBtn");
+const replayIntroBtn = document.getElementById("replayIntroBtn");
+
+function enterDashboard() {
+  introScreen?.classList.add("hide");
+  bodyEl.classList.remove("intro-active");
+}
+
+function showIntro() {
+  closeDrawer();
+  introScreen?.classList.remove("hide");
+  bodyEl.classList.add("intro-active");
+}
+
+enterDashboardBtn?.addEventListener("click", enterDashboard);
+replayIntroBtn?.addEventListener("click", showIntro);
+
+// Left Slide-out Menu Drawer
+const sideDrawer = document.getElementById("sideDrawer");
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+const openMenuBtn = document.getElementById("openMenuBtn");
+const closeMenuBtn = document.getElementById("closeMenuBtn");
+
+function openDrawer() {
+  sideDrawer?.classList.add("open");
+  drawerBackdrop?.classList.add("open");
+  sideDrawer?.setAttribute("aria-hidden", "false");
+  drawerBackdrop?.setAttribute("aria-hidden", "false");
+  openMenuBtn?.setAttribute("aria-expanded", "true");
+  bodyEl.classList.add("drawer-open");
+}
+
+function closeDrawer() {
+  sideDrawer?.classList.remove("open");
+  drawerBackdrop?.classList.remove("open");
+  sideDrawer?.setAttribute("aria-hidden", "true");
+  drawerBackdrop?.setAttribute("aria-hidden", "true");
+  openMenuBtn?.setAttribute("aria-expanded", "false");
+  bodyEl.classList.remove("drawer-open");
+}
+
+openMenuBtn?.addEventListener("click", openDrawer);
+closeMenuBtn?.addEventListener("click", closeDrawer);
+drawerBackdrop?.addEventListener("click", closeDrawer);
+
+document.querySelectorAll(".drawer-link").forEach((link) => {
+  link.addEventListener("click", closeDrawer);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && sideDrawer?.classList.contains("open")) {
+    closeDrawer();
+  }
+});
+
+// Theme Toggle
 const savedTheme = localStorage.getItem("futoria-theme") || "dark";
 applyTheme(savedTheme);
 
@@ -18,6 +77,7 @@ themeToggle?.addEventListener("click", () => {
   applyTheme(next);
 });
 
+// Toast Notifications
 let toastTimer;
 function showToast(message) {
   if (!toastEl) return;
@@ -157,67 +217,3 @@ plannerForm?.addEventListener("submit", (e) => {
 });
 
 renderPlans();
-
-// Auth modal (demo / localStorage)
-const authModal = document.getElementById("authModal");
-const openLoginBtn = document.getElementById("openLoginBtn");
-const closeLoginBtn = document.getElementById("closeLoginBtn");
-const loginForm = document.getElementById("loginForm");
-const googleDemoBtn = document.getElementById("googleDemoBtn");
-
-const AUTH_KEY = "futoria-user";
-
-function syncAuthButton() {
-  if (!openLoginBtn) return;
-  const saved = localStorage.getItem(AUTH_KEY);
-  openLoginBtn.textContent = saved ? saved.split("@")[0] : "Login";
-}
-
-function openAuth() {
-  const saved = localStorage.getItem(AUTH_KEY);
-  if (saved) {
-    localStorage.removeItem(AUTH_KEY);
-    syncAuthButton();
-    showToast("Signed out.");
-    return;
-  }
-  authModal?.classList.add("open");
-  authModal?.setAttribute("aria-hidden", "false");
-}
-
-function closeAuth() {
-  authModal?.classList.remove("open");
-  authModal?.setAttribute("aria-hidden", "true");
-}
-
-openLoginBtn?.addEventListener("click", openAuth);
-closeLoginBtn?.addEventListener("click", closeAuth);
-
-authModal?.addEventListener("click", (e) => {
-  if (e.target === authModal) closeAuth();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && authModal?.classList.contains("open")) {
-    closeAuth();
-  }
-});
-
-loginForm?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const email = document.getElementById("authEmail")?.value.trim();
-  if (!email) return;
-  localStorage.setItem(AUTH_KEY, email);
-  syncAuthButton();
-  closeAuth();
-  showToast(`Signed in as ${email}`);
-});
-
-googleDemoBtn?.addEventListener("click", () => {
-  localStorage.setItem(AUTH_KEY, "student@futoria.lk");
-  syncAuthButton();
-  closeAuth();
-  showToast("Signed in with Google (demo).");
-});
-
-syncAuthButton();
