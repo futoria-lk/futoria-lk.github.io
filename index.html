@@ -3,17 +3,403 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FUTORIA | Interactive Study Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+  <title>FUTORIA | Cyber Study Dashboard</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Chart.js Library for Interactive Graphs -->
+  <!-- Interactive Chart Library -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* ================= CSS STYLES (ALL IN ONE) ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: #09090b;
+      background-image: radial-gradient(circle at top right, rgba(255, 255, 255, 0.05), transparent 40%);
+      color: #f4f4f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Main Container */
+    .dashboard-container {
+      width: 100%;
+      max-width: 1400px;
+      background: rgba(18, 18, 22, 0.9);
+      backdrop-filter: blur(40px);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 90vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: rgba(12, 12, 15, 0.8);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      background: #ffffff;
+      color: #000;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #71717a;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 14px;
+      transition: 0.2s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .countdown-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .countdown-card small {
+      color: #71717a;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .countdown-card h3 {
+      font-size: 18px;
+      margin-top: 4px;
+      color: #fff;
+    }
+
+    /* Main Area */
+    .main-content {
+      padding: 35px 40px;
+      overflow-y: auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .welcome-text h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .welcome-text p {
+      color: #71717a;
+      font-size: 13px;
+    }
+
+    .btn-create {
+      background: #ffffff;
+      color: #000;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-create:hover {
+      background: #e4e4e7;
+      transform: translateY(-2px);
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 24px;
+      padding: 22px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Stats Card (Pure Black) */
+    .dark-card {
+      background: #000;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .main-stat h2 {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .main-stat p {
+      color: #71717a;
+      font-size: 12px;
+      margin: 6px 0 16px;
+    }
+
+    .stat-mini-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini-card {
+      background: #141417;
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .mini-card h4 { font-size: 16px; }
+    .mini-card p { font-size: 10px; color: #71717a; }
+
+    /* Interactive Graph Card */
+    .graph-card {
+      grid-column: span 2;
+    }
+
+    .chart-toggles button {
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      color: #a1a1aa;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .chart-toggles button.active {
+      background: #ffffff;
+      color: #000;
+    }
+
+    .chart-wrapper {
+      height: 180px;
+      width: 100%;
+    }
+
+    /* Progress Circle */
+    .circle-box {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      margin: 5px auto;
+    }
+
+    .radial-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .circle-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 9;
+    }
+
+    .circle-progress {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 9;
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 251.2;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.6s ease;
+    }
+
+    .circle-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .circle-text h3 { font-size: 20px; font-weight: 800; }
+    .circle-text p { font-size: 10px; color: #71717a; }
+
+    /* Timer */
+    .timer-display h1 {
+      font-size: 46px;
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0 16px;
+      letter-spacing: -1px;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-ctrl {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ctrl.sec {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    /* Goals Checklist */
+    .goals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .goal-item input {
+      accent-color: #ffffff;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Tasks Kanban */
+    .tasks-card-wide {
+      grid-column: span 3;
+    }
+
+    .task-cards-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .task-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 14px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 90px;
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .task-close { cursor: pointer; color: #71717a; }
+    .task-close:hover { color: #ef4444; }
+    .task-title { font-size: 13px; font-weight: 700; margin: 8px 0; }
+    .task-footer { font-size: 11px; color: #71717a; }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .dashboard-container { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .graph-card, .tasks-card-wide { grid-column: span 1; }
+      .task-cards-list { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
 </head>
 <body>
 
+  <!-- DASHBOARD CONTAINER -->
   <div class="dashboard-container">
     
-    <!-- SIDEBAR -->
+    <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
       <div class="brand">
         <span class="brand-icon">⚡</span>
@@ -21,87 +407,58 @@
       </div>
 
       <nav class="side-nav">
-        <a href="#" class="nav-item active"><span class="icon">⊞</span> Dashboard</a>
-        <a href="#graphSection" class="nav-item"><span class="icon">📈</span> Analytics</a>
-        <a href="#timerSection" class="nav-item"><span class="icon">⏱</span> Timer</a>
-        <a href="#goalsSection" class="nav-item"><span class="icon">☑</span> Goals</a>
-        <a href="#notesSection" class="nav-item"><span class="icon">📝</span> Notes</a>
+        <a href="#" class="nav-item active">⊞ Dashboard</a>
+        <a href="#" class="nav-item">📈 Analytics</a>
+        <a href="#" class="nav-item">⏱ Timer</a>
+        <a href="#" class="nav-item">☑ Tasks</a>
       </nav>
 
-      <div class="sidebar-section">
-        <p class="section-title">A/L SUBJECTS</p>
-        <div class="tag-item" onclick="filterSubject('Combined Maths')"><span class="dot math"></span> C. Maths</div>
-        <div class="tag-item" onclick="filterSubject('Physics')"><span class="dot phy"></span> Physics</div>
-        <div class="tag-item" onclick="filterSubject('Chemistry')"><span class="dot chem"></span> Chemistry</div>
-        <div class="tag-item" onclick="filterSubject('ICT')"><span class="dot ict"></span> ICT</div>
-      </div>
-
-      <div class="sidebar-footer">
-        <div class="countdown-box">
-          <small>A/L EXAM IN</small>
-          <h3 id="examCountdown">000 Days</h3>
-        </div>
+      <div class="countdown-card">
+        <small>A/L EXAM IN</small>
+        <h3 id="examCountdown">000 Days</h3>
       </div>
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
       
-      <!-- TOP BAR -->
       <header class="top-bar">
         <div class="welcome-text">
           <h1>Hi, Chanuka! 🚀</h1>
-          <p>Master your knowledge. Shape the future.</p>
+          <p>Master knowledge. Shape the future.</p>
         </div>
-
-        <div class="header-actions">
-          <button class="btn-create" onclick="addNewTaskPrompt()">+ Add Task</button>
-          <div class="profile-badge">CS</div>
-        </div>
+        <button class="btn-create" onclick="addNewTask()">+ Add Task</button>
       </header>
 
-      <!-- BENTO GRID -->
       <div class="bento-grid">
 
-        <!-- 1. OVERALL STATS CARD -->
-        <div class="card dark-card stats-card">
+        <!-- 1. OVERALL STATS -->
+        <div class="card dark-card">
           <div class="card-header">
             <h3>Study Overview</h3>
-            <span class="badge-dark">Live</span>
+            <span style="font-size: 11px; background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 6px;">Live</span>
           </div>
           <div class="main-stat">
-            <h2 id="totalStudyHours">28.5</h2>
+            <h2 id="totalHours">28.5</h2>
             <p>Hours studied this week</p>
           </div>
           <div class="stat-mini-cards">
-            <div class="mini-card">
-              <span class="target-icon">📚</span>
-              <h4 id="activeTaskCount">0</h4>
-              <p>Tasks</p>
-            </div>
-            <div class="mini-card">
-              <span class="target-icon">🎯</span>
-              <h4 id="goalPercentText">0%</h4>
-              <p>Goals Met</p>
-            </div>
-            <div class="mini-card">
-              <span class="target-icon">🔥</span>
-              <h4>5 Days</h4>
-              <p>Streak</p>
-            </div>
+            <div class="mini-card"><h4>4</h4><p>Subjects</p></div>
+            <div class="mini-card"><h4 id="statGoalCount">1/3</h4><p>Goals</p></div>
+            <div class="mini-card"><h4>🔥 5</h4><p>Streak</p></div>
           </div>
         </div>
 
-        <!-- 2. REAL INTERACTIVE GRAPH CARD -->
-        <div class="card graph-card" id="graphSection">
+        <!-- 2. REAL WORKING GRAPH -->
+        <div class="card graph-card">
           <div class="card-header">
             <div>
               <h3>Study Analytics</h3>
-              <p class="card-subtitle">Click buttons below to toggle data</p>
+              <p style="font-size: 11px; color: #71717a;">Click buttons to switch view</p>
             </div>
             <div class="chart-toggles">
-              <button class="toggle-btn active" onclick="updateChartData('week')">Week</button>
-              <button class="toggle-btn" onclick="updateChartData('month')">Month</button>
+              <button class="active" id="btnWeek" onclick="switchChart('week')">Week</button>
+              <button id="btnMonth" onclick="switchChart('month')">Month</button>
             </div>
           </div>
           <div class="chart-wrapper">
@@ -109,72 +466,62 @@
           </div>
         </div>
 
-        <!-- 3. DYNAMIC CIRCULAR PROGRESS -->
-        <div class="card progress-circle-card" id="goalsSection">
+        <!-- 3. CIRCULAR PROGRESS -->
+        <div class="card">
           <div class="card-header">
-            <h3>Target Completion</h3>
-            <span class="icon">🎯</span>
+            <h3>Completion</h3>
+            <span>🎯</span>
           </div>
           <div class="circle-box">
             <svg class="radial-svg" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
-              <circle id="progressCircle" cx="50" cy="50" r="40" class="circle-progress"></circle>
+              <circle id="circleProgress" cx="50" cy="50" r="40" class="circle-progress"></circle>
             </svg>
             <div class="circle-text">
-              <h3 id="progressCircleValue">0%</h3>
-              <p>Done</p>
+              <h3 id="percentText">33%</h3>
+              <p>Achieved</p>
             </div>
           </div>
-          <p class="circle-sub">Updates automatically with checklist</p>
+          <p style="text-align: center; font-size: 11px; color: #71717a; margin-top: 5px;">Updates with checklist below</p>
         </div>
 
-        <!-- 4. FOCUS POMODORO TIMER WITH MODES -->
-        <div class="card timer-card" id="timerSection">
+        <!-- 4. POMODORO TIMER -->
+        <div class="card">
           <div class="card-header">
             <h3>Focus Timer</h3>
-            <div class="timer-mode-pills">
-              <span class="mode-pill active" onclick="setTimerMode(25)">Study</span>
-              <span class="mode-pill" onclick="setTimerMode(5)">Break</span>
-            </div>
+            <span style="font-size: 11px; color: #10b981; font-weight: 700;">● 25 min</span>
           </div>
           <div class="timer-display">
             <h1 id="timer">25:00</h1>
           </div>
           <div class="timer-controls">
-            <button class="btn-ctrl" id="startTimer">Start</button>
-            <button class="btn-ctrl secondary" id="pauseTimer">Pause</button>
-            <button class="btn-ctrl outline" id="resetTimer">Reset</button>
+            <button class="btn-ctrl" onclick="startTimer()">Start</button>
+            <button class="btn-ctrl sec" onclick="pauseTimer()">Pause</button>
+            <button class="btn-ctrl sec" onclick="resetTimer()">Reset</button>
           </div>
         </div>
 
-        <!-- 5. INTERACTIVE GOALS CHECKLIST -->
-        <div class="card goals-card">
+        <!-- 5. WEEKLY TARGETS -->
+        <div class="card">
           <div class="card-header">
             <h3>Weekly Targets</h3>
-            <span class="tag-count" id="goalCompletedCount">0/4</span>
+            <span id="goalCountBadge" style="font-size: 11px; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 6px;">1/3</span>
           </div>
           <div class="goals-list" id="goalsList">
-            <!-- Dynamic checklist items -->
+            <label class="goal-item"><input type="checkbox" checked onchange="updateProgress()"> C.Maths Pure Paper</label>
+            <label class="goal-item"><input type="checkbox" onchange="updateProgress()"> Physics Mechanics Unit</label>
+            <label class="goal-item"><input type="checkbox" onchange="updateProgress()"> Chemistry Organic Sheet</label>
           </div>
         </div>
 
-        <!-- 6. QUICK SCRATCHPAD / NOTES (Saves Auto) -->
-        <div class="card notes-card" id="notesSection">
-          <div class="card-header">
-            <h3>Quick Study Notes</h3>
-            <span class="auto-save-tag">Auto-saved</span>
-          </div>
-          <textarea id="quickNotes" placeholder="Type key formulas or reminders here... Saves automatically!"></textarea>
-        </div>
-
-        <!-- 7. TASKS IN PROCESS (KANBAN) -->
+        <!-- 6. TASKS IN PROCESS -->
         <div class="card tasks-card-wide">
           <div class="card-header">
-            <h3>Tasks In Process (<span id="taskLiveCount">0</span>)</h3>
-            <button class="btn-add-inline" onclick="addNewTaskPrompt()">+ New Task</button>
+            <h3>Tasks In Process (<span id="taskLiveCount">2</span>)</h3>
+            <button onclick="addNewTask()" style="background:transparent; border: 1px dashed rgba(255,255,255,0.3); color:#fff; padding:4px 12px; border-radius:8px; cursor:pointer; font-size:12px;">+ Add Card</button>
           </div>
-          <div class="task-cards-list" id="taskContainer">
-            <!-- Dynamic task cards -->
+          <div class="task-cards-list" id="tasksContainer">
+            <!-- Dynamic Task Cards -->
           </div>
         </div>
 
@@ -182,6 +529,136 @@
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <!-- ================= JAVASCRIPT LOGIC (ALL IN ONE) ================= -->
+  <script>
+    // 1. CHART.JS GRAPH
+    let chart;
+    const ctx = document.getElementById('studyChart').getContext('2d');
+    
+    const grad = ctx.createLinearGradient(0, 0, 0, 160);
+    grad.addColorStop(0, "rgba(255, 255, 255, 0.2)");
+    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        datasets: [{
+          data: [4.5, 6, 3.5, 7, 5, 8.5, 6],
+          borderColor: '#ffffff',
+          borderWidth: 2,
+          tension: 0.4,
+          fill: true,
+          backgroundColor: grad,
+          pointBackgroundColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#71717a' } },
+          y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#71717a' } }
+        }
+      }
+    });
+
+    function switchChart(mode) {
+      document.getElementById('btnWeek').classList.toggle('active', mode === 'week');
+      document.getElementById('btnMonth').classList.toggle('active', mode === 'month');
+      
+      if (mode === 'week') {
+        chart.data.labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        chart.data.datasets[0].data = [4.5, 6, 3.5, 7, 5, 8.5, 6];
+        document.getElementById('totalHours').innerText = "28.5";
+      } else {
+        chart.data.labels = ["Week 1", "Week 2", "Week 3", "Week 4"];
+        chart.data.datasets[0].data = [32, 28, 36, 42];
+        document.getElementById('totalHours').innerText = "138";
+      }
+      chart.update();
+    }
+
+    // 2. CIRCULAR PROGRESS CALCULATION
+    function updateProgress() {
+      const all = document.querySelectorAll('#goalsList input');
+      const checked = document.querySelectorAll('#goalsList input:checked');
+      const pct = Math.round((checked.length / all.length) * 100);
+      
+      document.getElementById('circleProgress').style.strokeDashoffset = 251.2 - (pct / 100 * 251.2);
+      document.getElementById('percentText').innerText = pct + "%";
+      document.getElementById('statGoalCount').innerText = `${checked.length}/${all.length}`;
+      document.getElementById('goalCountBadge').innerText = `${checked.length}/${all.length}`;
+    }
+
+    // 3. WORKING TIMER
+    let timeLeft = 25 * 60, timerInterval = null;
+    function startTimer() {
+      if (!timerInterval) {
+        timerInterval = setInterval(() => {
+          if (timeLeft > 0) {
+            timeLeft--;
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer').innerText = `${m}:${s}`;
+          } else {
+            clearInterval(timerInterval);
+            alert("Focus session complete! 🎉");
+          }
+        }, 1000);
+      }
+    }
+    function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
+    function resetTimer() { pauseTimer(); timeLeft = 25 * 60; document.getElementById('timer').innerText = "25:00"; }
+
+    // 4. TASKS MANAGER
+    let tasks = JSON.parse(localStorage.getItem('futoria_tasks')) || [
+      { id: 1, title: "Mechanics questions practice", date: "Today", icon: "📐" },
+      { id: 2, title: "ICT Python networking note", date: "Tomorrow", icon: "💻" }
+    ];
+
+    function renderTasks() {
+      const box = document.getElementById('tasksContainer');
+      box.innerHTML = '';
+      tasks.forEach(t => {
+        const d = document.createElement('div');
+        d.className = 'task-item';
+        d.innerHTML = `
+          <div class="task-top"><span>${t.icon}</span><span class="task-close" onclick="delTask(${t.id})">✕</span></div>
+          <div class="task-title">${t.title}</div>
+          <div class="task-footer">${t.date}</div>
+        `;
+        box.appendChild(d);
+      });
+      document.getElementById('taskLiveCount').innerText = tasks.length;
+      localStorage.setItem('futoria_tasks', JSON.stringify(tasks));
+    }
+
+    function addNewTask() {
+      const val = prompt("Enter your new task:");
+      if (val && val.trim()) {
+        tasks.push({ id: Date.now(), title: val.trim(), date: "Upcoming", icon: "📚" });
+        renderTasks();
+      }
+    }
+
+    function delTask(id) {
+      tasks = tasks.filter(x => x.id !== id);
+      renderTasks();
+    }
+
+    // 5. EXAM COUNTDOWN (Approx Nov 2026)
+    function calcCountdown() {
+      const diff = new Date("2026-11-25").getTime() - new Date().getTime();
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('examCountdown').innerText = `${days > 0 ? days : 0} Days`;
+    }
+
+    // Run on load
+    updateProgress();
+    renderTasks();
+    calcCountdown();
+  </script>
 </body>
 </html>
