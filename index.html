@@ -1,339 +1,1576 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FUTORIA | Learn Anything. Achieve Everything.</title>
-<style>
-:root{
---bg:#080808;--surface:rgba(255,255,255,.055);--surface2:rgba(255,255,255,.09);
---text:#fff;--muted:#a4a4a4;--border:rgba(255,255,255,.12);--accent:#fff;
---shadow:0 15px 50px rgba(0,0,0,.25)
-}
-body.light{
---bg:#eee;--surface:rgba(255,255,255,.72);--surface2:rgba(255,255,255,.95);
---text:#111;--muted:#666;--border:rgba(0,0,0,.12);--accent:#111;--shadow:0 15px 50px rgba(0,0,0,.08)
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:Arial,Helvetica,sans-serif;min-height:100vh;color:var(--text);
-background:radial-gradient(circle at 15% 5%,rgba(255,255,255,.08),transparent 28%),
-radial-gradient(circle at 85% 40%,rgba(255,255,255,.045),transparent 25%),var(--bg);
-transition:background .3s,color .3s
-}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.container{width:min(1150px,90%);margin:auto}
-header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);backdrop-filter:blur(20px)}
-.navbar{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px;white-space:nowrap}
-.logo span{color:var(--muted)}
-.nav-links{display:flex;align-items:center;gap:18px}
-.nav-links a{font-size:12px;color:var(--muted);transition:.3s;white-space:nowrap}
-.nav-links a:hover{color:var(--text)}
-.nav-actions{display:flex;gap:7px;align-items:center}
-.icon-btn{width:39px;height:39px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;font-size:17px}
-.lang-switch{display:flex;gap:3px;padding:3px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
-.lang-btn{border:0;background:transparent;color:var(--muted);padding:6px 8px;border-radius:6px;font-size:10px;font-weight:700}
-.lang-btn.active{background:var(--accent);color:var(--bg)}
-.menu-btn{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:8px;border:1px solid var(--border);font-size:13px;font-weight:700;transition:.3s}
-.btn-primary{background:var(--accent);color:var(--bg)}
-.btn-secondary{background:var(--surface);color:var(--text)}
-.btn:hover{transform:translateY(-3px);opacity:.85}
-.hero{padding:110px 0 100px;text-align:center}
-.tag{display:inline-block;padding:8px 15px;border:1px solid var(--border);background:var(--surface);border-radius:30px;color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:27px}
-.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.08;letter-spacing:-4px;font-weight:900}
-.hero h1 span{color:var(--muted)}
-.hero p{color:var(--muted);max-width:580px;margin:25px auto 30px;line-height:1.8;font-size:15px}
-.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-section{padding:75px 0}
-.section-heading{margin-bottom:35px}
-.section-heading .small{color:var(--muted);font-size:11px;letter-spacing:3px;margin-bottom:12px}
-.section-heading h2{font-size:clamp(27px,4vw,40px);letter-spacing:-1px}
-.section-heading p{color:var(--muted);margin-top:12px;line-height:1.7}
-.glass{background:var(--surface);border:1px solid var(--border);border-radius:17px;backdrop-filter:blur(18px);box-shadow:var(--shadow);transition:.3s}
-.glass:hover{border-color:var(--muted);transform:translateY(-4px)}
-.subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.subject-card{padding:25px}
-.subject-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--surface2);font-size:23px;margin-bottom:22px}
-.subject-card h3{font-size:17px;margin-bottom:9px}
-.subject-card p,.study-card p{color:var(--muted);font-size:13px;line-height:1.7}
-.card-link{display:inline-block;margin-top:20px;font-size:12px;font-weight:700;background:none;border:0;color:inherit;padding:0}
-.status{display:inline-block;margin-bottom:12px;padding:5px 9px;font-size:10px;border:1px solid var(--border);border-radius:20px;color:var(--muted);text-transform:uppercase}
-.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.study-card{padding:25px}
-.study-card h3{margin-bottom:14px}
-label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);outline:none;margin-bottom:12px}
-textarea{resize:vertical;min-height:130px}
-input:focus,select:focus,textarea:focus{border-color:var(--muted)}
-.saved-message{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.6}
-.filter-row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:20px}
-.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
-.countdown-grid div{padding:15px 8px;text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:12px}
-.countdown-grid b{display:block;font-size:27px;font-family:monospace}
-.countdown-grid span{font-size:10px;color:var(--muted);text-transform:uppercase}
-.xp-line{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:15px}
-.progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}
-.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-.tool-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tool-tab{padding:10px 15px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--muted);font-size:12px}
-.tool-tab.active{background:var(--accent);color:var(--bg)}
-.tool-panel{display:none}
-.tool-panel.active{display:block}
-.timer-display{font:800 54px monospace;text-align:center;margin:20px 0}
-.button-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.flash-scene{perspective:1000px;cursor:pointer;margin:18px 0}
-.flash-inner{position:relative;height:180px;transform-style:preserve-3d;transition:transform .5s}
-.flash-inner.is-flipped{transform:rotateY(180deg)}
-.flash-face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
-.flash-back{transform:rotateY(180deg)}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.calc-line{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.output{padding:13px;background:var(--surface2);border-radius:9px;color:var(--muted);font-size:13px;line-height:1.6;margin-top:10px}
-.editor{height:180px;font-family:monospace;color:#38bdf8;background:#09090d}
-.preview{width:100%;height:180px;background:#fff;border:1px solid var(--border);border-radius:9px}
-.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.formula-grid div{padding:15px;background:var(--surface2);border-radius:10px;color:var(--muted);font-size:13px;line-height:2}
-.task-row{display:flex;gap:10px}
-.task-row input{margin:0}
-.task-row button{white-space:nowrap}
-#task-list{list-style:none;margin-top:15px}
-#task-list li{padding:12px;margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
-.task-left{display:flex;align-items:center;gap:9px}
-.task-left input{width:auto;margin:0}
-.delete-task{color:var(--muted);background:transparent;border:0;font-size:20px}
-.quiz-question{font-size:16px;font-weight:700;margin:15px 0}
-.option{display:block;width:100%;text-align:left;padding:13px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;margin:9px 0;font-size:13px}
-.option:hover{background:var(--surface2)}
-.option.correct{border-color:#10b981;color:#10b981}
-.option.wrong{border-color:#ef4444;color:#ef4444}
-#quiz-result{color:var(--muted);font-size:13px;margin-top:14px;line-height:1.6}
-footer{border-top:1px solid var(--border);padding:35px 0;margin-top:80px}
-.footer-content{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.footer-content p{font-size:12px;color:var(--muted)}
-#intro{position:fixed;inset:0;z-index:9999;background:#050505;color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .5s}
-#intro b{display:block;font-size:42px;letter-spacing:12px}
-#intro span{display:block;color:#888;margin-top:12px;font-size:12px;letter-spacing:2px}
-#intro.hide{opacity:0;pointer-events:none}
-@media(max-width:900px){
-.subject-grid{grid-template-columns:repeat(2,1fr)}.notes-grid{grid-template-columns:repeat(2,1fr)}
-.menu-btn{display:block}.nav-links{display:none;position:absolute;top:75px;left:0;width:100%;padding:23px 5%;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start}
-.nav-links.open{display:flex}
-}
-@media(max-width:650px){
-.navbar{height:65px}.nav-links{top:65px}.logo{font-size:20px;letter-spacing:2px}
-.icon-btn{width:34px;height:34px}.lang-btn{padding:5px 6px}
-.hero{padding:80px 0}.hero h1{letter-spacing:-2px}
-.subject-grid,.notes-grid,.study-grid,.calc-grid,.formula-grid{grid-template-columns:1fr}
-section{padding:55px 0}.filter-row{grid-template-columns:1fr}
-.footer-content{flex-direction:column;text-align:center}
-}
-@media(max-width:420px){.countdown-grid{grid-template-columns:repeat(2,1fr)}.nav-actions{gap:4px}.logo{font-size:17px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FUTORIA | Learn Anything. Achieve Everything.</title>
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface2: rgba(255, 255, 255, 0.09);
+      --text: #ffffff;
+      --muted: #a4a4a4;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #ffffff;
+      --shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --tag-maths: #38bdf8;
+      --tag-physics: #c084fc;
+      --tag-chemistry: #fb7185;
+      --tag-ict: #34d399;
+    }
+
+    body.light {
+      --bg: #eeeeee;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface2: rgba(255, 255, 255, 0.95);
+      --text: #111111;
+      --muted: #666666;
+      --border: rgba(0, 0, 0, 0.12);
+      --accent: #111111;
+      --shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+      --tag-maths: #0284c7;
+      --tag-physics: #9333ea;
+      --tag-chemistry: #e11d48;
+      --tag-ict: #059669;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 5%, rgba(255,255,255,0.08), transparent 28%),
+                  radial-gradient(circle at 85% 40%, rgba(255,255,255,0.045), transparent 25%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background .3s, color .3s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { width: min(1150px, 92%); margin: auto; }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+    .navbar {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+    .logo span { color: var(--muted); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: .3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* LANGUAGE BUTTONS */
+    .lang-switcher {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .3s;
+    }
+    .icon-btn:hover { background: var(--surface2); }
+    .menu-btn { display: none; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn:hover { transform: translateY(-2px); opacity: .9; }
+
+    /* GLASS CARDS */
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      transition: .3s;
+    }
+    .glass:hover {
+      border-color: var(--muted);
+    }
+
+    /* STUDENT PROFILE & EXAM LIVE COUNTDOWN BANNER */
+    .student-banner {
+      margin-top: 25px;
+      padding: 24px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+    }
+    .student-info h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .student-info p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .countdown-timer-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .timer-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 62px;
+    }
+    .timer-block span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      display: block;
+    }
+    .timer-block label {
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 70px 0 60px;
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      font-weight: 900;
+    }
+    .hero h1 span { color: var(--muted); }
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 20px auto 28px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* GENERAL SECTIONS */
+    section { padding: 55px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading .small {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .section-heading h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      letter-spacing: -1px;
+      font-weight: 800;
+    }
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* FILTER TABS & SEARCH */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--muted);
+    }
+
+    /* SHORT NOTES GRID */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .note-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .subj-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .badge-maths { background: rgba(56, 189, 248, 0.15); color: var(--tag-maths); }
+    .badge-physics { background: rgba(192, 132, 252, 0.15); color: var(--tag-physics); }
+    .badge-chemistry { background: rgba(251, 113, 133, 0.15); color: var(--tag-chemistry); }
+    .badge-ict { background: rgba(52, 211, 153, 0.15); color: var(--tag-ict); }
+
+    .note-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .note-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* MODAL READER */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* PAST PAPERS GRID (2000 - 2025) */
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 15px;
+    }
+    .paper-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .paper-year {
+      font-size: 20px;
+      font-weight: 900;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .paper-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .p-link {
+      padding: 8px;
+      font-size: 11px;
+      text-align: center;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 700;
+      transition: .2s;
+    }
+    .p-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .p-link-marking {
+      grid-column: span 2;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.25);
+      color: var(--success);
+    }
+    .p-link-marking:hover {
+      background: var(--success);
+      color: #000;
+    }
+
+    /* TOOLS & STUDY SPACE GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .study-card { padding: 25px; }
+    .study-card h3 { margin-bottom: 12px; font-size: 17px; }
+    .study-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; line-height: 1.6; }
+
+    /* FLASHCARD 3D FLIP */
+    .flashcard-box {
+      perspective: 1000px;
+      min-height: 200px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      width: 100%;
+      height: 200px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .5s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 12px;
+    }
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: var(--surface2);
+      border-color: var(--muted);
+    }
+
+    /* POMODORO TIMER */
+    .pomo-time {
+      font-size: 42px;
+      font-weight: 900;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+      margin: 15px 0;
+      letter-spacing: 2px;
+    }
+
+    /* QUIZ */
+    .quiz-question { font-size: 15px; font-weight: 700; margin: 15px 0; }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s;
+    }
+    .option:hover { background: var(--surface2); }
+    .option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: var(--success); }
+    .option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: var(--danger); }
+
+    /* CODE RUNNER */
+    .code-editor {
+      width: 100%;
+      height: 150px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--bg);
+      color: var(--tag-maths);
+      resize: vertical;
+    }
+    .code-preview {
+      width: 100%;
+      height: 150px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    /* PLANNER TASKS */
+    .task-row { display: flex; gap: 10px; }
+    .task-row input { margin: 0; }
+    #task-list { list-style: none; margin-top: 15px; }
+    #task-list li {
+      padding: 12px;
+      margin-bottom: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .delete-task {
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      font-size: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      margin-top: 70px;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .footer-content p { font-size: 12px; color: var(--muted); }
+
+    /* RESPONSIVE */
+    @media(max-width: 850px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { gap: 15px; }
+      .student-banner { flex-direction: column; align-items: flex-start; }
+    }
+    @media(max-width: 650px) {
+      .navbar { height: 65px; }
+      .menu-btn { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .hero { padding: 50px 0; }
+      .hero h1 { letter-spacing: -2px; }
+      .countdown-timer-wrap { width: 100%; justify-content: space-between; }
+    }
+  </style>
 </head>
+
 <body>
 
-<div id="intro"><div><b>FUTORIA</b><span>LOADING YOUR STUDY ENGINE...</span></div></div>
+  <!-- STUDENT PROFILE SETTINGS MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-card" style="max-width: 480px;">
+      <button class="modal-close" onclick="closeProfileModal()">×</button>
+      <h3 style="font-size: 18px; margin-bottom: 12px;" data-i18n="edit_profile">Student Profile & Exam Target</h3>
+      <p style="color:var(--muted); font-size: 12px; margin-bottom: 16px;" data-i18n="edit_profile_sub">Enter your details to track your personal live A/L countdown.</p>
+      
+      <label style="font-size: 11px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;" data-i18n="p_name">YOUR NAME</label>
+      <input type="text" id="profNameInput" placeholder="e.g. Kasun Perera" />
 
-<header>
-<div class="container navbar">
-<a href="#home" class="logo">FUTORIA<span>.</span></a>
-<nav class="nav-links" id="navLinks">
-<a href="#home" data-i18n="home">Home</a>
-<a href="#subjects" data-i18n="subjects">Subjects</a>
-<a href="#dashboard" data-i18n="dashboard">Dashboard</a>
-<a href="#notes" data-i18n="notes">Notes</a>
-<a href="#papers" data-i18n="papers">Papers</a>
-<a href="#tools" data-i18n="tools">Tools</a>
-<a href="#study" data-i18n="study">Study</a>
-<a href="#quiz" data-i18n="quiz">Quiz</a>
-</nav>
-<div class="nav-actions">
-<div class="lang-switch">
-<button class="lang-btn active" data-lang="en">EN</button>
-<button class="lang-btn" data-lang="si">සි</button>
-<button class="lang-btn" data-lang="ta">த</button>
-</div>
-<button class="icon-btn" id="themeBtn" title="Change theme">☀</button>
-<button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
-</div>
-</div>
-</header>
+      <label style="font-size: 11px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;" data-i18n="p_stream">SELECT STREAM</label>
+      <select id="profStreamInput">
+        <option value="Physical Science (Combined Maths)">Physical Science (Combined Maths / Physics / Chemistry / ICT)</option>
+        <option value="Biological Science">Biological Science (Biology / Chemistry / Physics / Agri)</option>
+        <option value="Technology Stream">Technology (Engineering / Bio / SFT / ICT)</option>
+        <option value="General A/L Study">General Study / ICT</option>
+      </select>
 
-<main>
-<section class="hero" id="home">
-<div class="container">
-<div class="tag">YOUR FUTURE STARTS HERE</div>
-<h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
-<p>Welcome to FUTORIA — your personal A/L study space with notes, exam countdown, past-paper finder, quizzes and study tools.</p>
-<div class="hero-buttons">
-<a href="#subjects" class="btn btn-primary">Explore Subjects ↗</a>
-<a href="#dashboard" class="btn btn-secondary">My Exam Countdown</a>
-</div>
-</div>
-</section>
+      <label style="font-size: 11px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;" data-i18n="p_date">A/L EXAM TARGET DATE</label>
+      <input type="date" id="profDateInput" value="2026-11-25" />
 
-<section id="subjects">
-<div class="container">
-<div class="section-heading"><div class="small">LEARN & EXPLORE</div><h2 data-i18n="subjects">Subjects</h2><p>Select your main A/L subject for your personal dashboard.</p></div>
-<div class="subject-grid">
-<div class="glass subject-card"><div class="subject-icon">∑</div><h3>Combined Mathematics</h3><p>Pure mathematics, applied mathematics and problem solving.</p><a href="#dashboard" class="card-link subject-select" data-subject="maths">Set as my subject ↗</a></div>
-<div class="glass subject-card"><div class="subject-icon">⚛</div><h3>Physics</h3><p>Understand the principles that explain our physical world.</p><a href="#dashboard" class="card-link subject-select" data-subject="physics">Set as my subject ↗</a></div>
-<div class="glass subject-card"><div class="subject-icon">⚗</div><h3>Chemistry</h3><p>Atoms, reactions, elements and chemical concepts.</p><a href="#dashboard" class="card-link subject-select" data-subject="chemistry">Set as my subject ↗</a></div>
-<div class="glass subject-card"><div class="subject-icon">⌨</div><h3>ICT</h3><p>Technology, information systems and computing concepts.</p><a href="#dashboard" class="card-link subject-select" data-subject="ict">Set as my subject ↗</a></div>
-</div>
-</div>
-</section>
+      <button class="btn btn-primary" style="width: 100%; margin-top: 6px;" onclick="saveStudentProfile()" data-i18n="p_save">Save & Start Target</button>
+    </div>
+  </div>
 
-<section id="dashboard">
-<div class="container">
-<div class="section-heading"><div class="small">PERSONAL STUDY DASHBOARD</div><h2 data-i18n="dashboard">Dashboard</h2><p>Enter your name, subject and exam date/time. Details are saved on this device.</p></div>
-<div class="study-grid">
-<div class="glass study-card">
-<h3>My Exam Profile</h3>
-<label for="studentName" data-i18n="studentName">Student name</label>
-<input id="studentName" placeholder="Your name">
-<label for="studentSubject" data-i18n="subject">Subject</label>
-<select id="studentSubject">
-<option value="maths">Combined Mathematics</option><option value="physics">Physics</option>
-<option value="chemistry">Chemistry</option><option value="ict">ICT</option>
-</select>
-<label for="examDate" data-i18n="examDate">Exam date & time</label>
-<input type="datetime-local" id="examDate">
-<button class="btn btn-primary" id="saveProfile" data-i18n="saveProfile">Save Profile</button>
-<p class="saved-message" id="profileMessage"></p>
-</div>
-<div class="glass study-card">
-<h3 data-i18n="countdown">Live Exam Countdown</h3>
-<p id="countdownSubject">Set your exam date to begin.</p>
-<div class="countdown-grid">
-<div><b id="cdDays">--</b><span data-i18n="days">Days</span></div>
-<div><b id="cdHours">--</b><span data-i18n="hours">Hours</span></div>
-<div><b id="cdMinutes">--</b><span data-i18n="minutes">Minutes</span></div>
-<div><b id="cdSeconds">--</b><span data-i18n="seconds">Seconds</span></div>
-</div>
-<div class="xp-line"><span id="levelText">Level 1</span><span id="xpText">0 XP</span></div>
-<div class="progress"><i id="xpBar"></i></div>
-</div>
-</div>
-</div>
-</section>
+  <!-- NOTE READER FULL MODAL -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeNoteModal()">×</button>
+      <div id="modalSubjBadge" class="subj-badge badge-maths">Subject</div>
+      <h2 id="modalNoteTitle" style="font-size: 20px; font-weight: 800; margin: 8px 0 14px;">Unit Title</h2>
+      <div id="modalNoteContent" style="color: var(--muted); font-size: 13px; line-height: 1.8; white-space: pre-line;"></div>
+    </div>
+  </div>
 
-<section id="notes">
-<div class="container">
-<div class="section-heading"><div class="small">UNIT-WISE REVISION</div><h2 data-i18n="notes">Short Notes</h2><p>Search short notes for Combined Mathematics, Physics, Chemistry and ICT.</p></div>
-<div class="filter-row">
-<select id="noteSubject"><option value="all">All subjects</option><option value="maths">Combined Mathematics</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="ict">ICT</option></select>
-<input id="noteSearch" placeholder="Search units...">
-</div>
-<div class="notes-grid" id="notesGrid"></div>
-</div>
-</section>
+  <!-- NAVBAR -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">FUTORIA<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="nav_home">Home</a>
+        <a href="#shortnotes" data-i18n="nav_notes">Short Notes</a>
+        <a href="#pastpapers" data-i18n="nav_papers">Past Papers</a>
+        <a href="#study" data-i18n="nav_study">Study Space</a>
+        <a href="#tools" data-i18n="nav_tools">Tools & Calcs</a>
+        <a href="#quiz" data-i18n="nav_quiz">Quiz</a>
+      </nav>
+      <div class="nav-actions">
+        <!-- Multi-Language Switcher (English, Sinhala, Tamil) -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" onclick="setLanguage('si')">සිංහල</button>
+          <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Change theme">☀</button>
+        <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-<section id="papers">
-<div class="container">
-<div class="section-heading"><div class="small">2000 — 2025</div><h2 data-i18n="papers">Past Papers</h2><p>Select a subject and year, then open the official Department of Examinations archive.</p></div>
-<div class="glass study-card">
-<div class="filter-row">
-<select id="paperSubject"><option value="maths">Combined Mathematics</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="ict">ICT</option></select>
-<select id="paperYear"></select>
-</div>
-<button class="btn btn-primary" id="openPapers" data-i18n="openOfficial">Open Official DoE Archive</button>
-<p class="saved-message" id="paperMessage">Paper and marking-scheme availability depends on the selected subject and year. FUTORIA does not invent or fabricate PDF links.</p>
-</div>
-</div>
-</section>
+  <main class="container">
 
-<section id="tools">
-<div class="container">
-<div class="section-heading"><div class="small">STUDY TOOLBOX</div><h2 data-i18n="tools">Tools</h2><p>Pomodoro, flashcards, calculators, converter, code runner and formulas.</p></div>
-<div class="tool-tabs">
-<button class="tool-tab active" data-tool="pomo">Pomodoro</button>
-<button class="tool-tab" data-tool="cards">Flashcards</button>
-<button class="tool-tab" data-tool="calcs">Calculators</button>
-<button class="tool-tab" data-tool="converter">Converter</button>
-<button class="tool-tab" data-tool="code">Code Runner</button>
-<button class="tool-tab" data-tool="formulas">Formulas</button>
-</div>
+    <!-- STUDENT WELCOME & LIVE A/L COUNTDOWN BANNER -->
+    <div class="glass student-banner">
+      <div class="student-info">
+        <h2><span id="dispStudentName">Scholar</span> <button onclick="openProfileModal()" class="icon-btn" style="width:28px; height:28px; font-size:12px; display:inline-flex;" title="Edit Profile">✎</button></h2>
+        <p><span id="dispStudentStream">Physical Science (Combined Maths)</span> • <strong id="dispTargetYear">A/L 2026</strong></p>
+      </div>
+      <div class="countdown-timer-wrap">
+        <div class="timer-block"><span id="cdDays">00</span><label data-i18n="lbl_days">Days</label></div>
+        <div class="timer-block"><span id="cdHours">00</span><label data-i18n="lbl_hours">Hours</label></div>
+        <div class="timer-block"><span id="cdMins">00</span><label data-i18n="lbl_mins">Mins</label></div>
+        <div class="timer-block"><span id="cdSecs">00</span><label data-i18n="lbl_secs">Secs</label></div>
+      </div>
+    </div>
 
-<div class="glass study-card tool-panel active" id="tool-pomo">
-<h3>Focus Pomodoro</h3><div class="timer-display" id="pomoDisplay">25:00</div>
-<div class="button-row"><button class="btn btn-primary" id="pomoStart">Start</button><button class="btn btn-secondary" id="pomoReset">Reset</button><button class="btn btn-secondary" id="rainBtn">Rain Sound</button></div>
-<p class="saved-message" id="pomoStatus"></p>
-</div>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="tag" data-i18n="hero_tag">ADVANCED LEVEL ACADEMIC ENGINE</div>
+      <h1>Learn Anything.<br><span data-i18n="hero_h1_span">Achieve Everything.</span></h1>
+      <p data-i18n="hero_sub">
+        Welcome to FUTORIA — the high-yield learning engine designed for G.C.E. A/L students to master theory, formulas, and past papers effortlessly.
+      </p>
+      <div class="hero-buttons">
+        <a href="#shortnotes" class="btn btn-primary" data-i18n="btn_explore_notes">Explore Short Notes ↗</a>
+        <a href="#pastpapers" class="btn btn-secondary" data-i18n="btn_past_papers">Past Papers (2000-2025)</a>
+      </div>
+    </section>
 
-<div class="glass study-card tool-panel" id="tool-cards">
-<h3>Study Flashcards</h3>
-<div class="flash-scene" id="flashScene"><div class="flash-inner" id="flashInner"><div class="flash-face" id="flashFront"></div><div class="flash-face flash-back" id="flashBack"></div></div></div>
-<div class="button-row"><button class="btn btn-secondary" id="prevCard">Previous</button><button class="btn btn-primary" id="nextCard">Next Card</button></div>
-<p class="saved-message">Click the card to flip it.</p>
-</div>
+    <!-- 1. COMPREHENSIVE SHORT NOTES (ALL UNITS FOR 4 SUBJECTS) -->
+    <section id="shortnotes">
+      <div class="section-heading">
+        <div class="small" data-i18n="sec_notes_small">HIGH-YIELD REVISION</div>
+        <h2 data-i18n="sec_notes_h2">A/L Complete Short Notes Vault</h2>
+        <p data-i18n="sec_notes_p">Complete, categorized summaries for Combined Maths, Physics, Chemistry, and ICT.</p>
+      </div>
 
-<div class="glass study-card tool-panel" id="tool-calcs">
-<h3>A/L Calculators</h3>
-<div class="calc-grid">
-<div><h3>Quadratic Solver</h3><div class="calc-line">
-<input type="number" id="quadA" value="1" placeholder="a"><input type="number" id="quadB" value="-5" placeholder="b"><input type="number" id="quadC" value="6" placeholder="c"></div>
-<button class="btn btn-primary" id="solveQuad">Solve</button><div class="output" id="quadResult"></div></div>
-<div><h3>Kinematics</h3><div class="calc-line">
-<input type="number" id="kinU" value="0" placeholder="u"><input type="number" id="kinA" value="9.8" placeholder="a"><input type="number" id="kinT" value="4" placeholder="t"></div>
-<button class="btn btn-primary" id="solveMotion">Calculate</button><div class="output" id="kinResult"></div></div>
-</div></div>
+      <input type="text" id="notesSearch" placeholder="Search by unit name, formula or concept..." onkeyup="filterNotes()" />
 
-<div class="glass study-card tool-panel" id="tool-converter">
-<h3>Science Unit Converter</h3>
-<input type="number" id="convValue" value="1">
-<div class="filter-row">
-<select id="convCategory"><option value="pressure">Pressure</option><option value="temperature">Temperature</option><option value="energy">Energy</option></select>
-<div class="calc-line"><select id="convFrom"></select><select id="convTo"></select></div>
-</div>
-<button class="btn btn-primary" id="convertBtn">Convert</button><div class="output" id="convResult"></div>
-</div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="setNoteCategory('all')" data-i18n="all">All Subjects</button>
+        <button class="filter-btn" onclick="setNoteCategory('maths')">Combined Maths</button>
+        <button class="filter-btn" onclick="setNoteCategory('physics')">Physics</button>
+        <button class="filter-btn" onclick="setNoteCategory('chemistry')">Chemistry</button>
+        <button class="filter-btn" onclick="setNoteCategory('ict')">ICT</button>
+      </div>
 
-<div class="glass study-card tool-panel" id="tool-code">
-<h3>HTML / JavaScript Playground</h3>
-<textarea class="editor" id="codeEditor"><h2 style="font-family:sans-serif">FUTORIA Code Runner</h2><button onclick="alert('Code executed!')">Run Test</button></textarea>
-<button class="btn btn-primary" id="runCode">Run Code</button><iframe class="preview" id="codePreview" title="Code preview"></iframe>
-</div>
+      <div class="notes-grid" id="notesContainer"></div>
+    </section>
 
-<div class="glass study-card tool-panel" id="tool-formulas">
-<h3>Quick Formula Vault</h3><div class="formula-grid">
-<div><b>Maths</b><br>v = u + at<br>s = ut + ½at²<br>Quadratic: x = (-b ± √(b²-4ac)) / 2a</div>
-<div><b>Physics</b><br>v = fλ<br>T = 2π√(l/g)<br>F = mv²/r</div>
-<div><b>Chemistry</b><br>PV = nRT<br>pH = -log₁₀[H⁺]<br>ΔG = ΔH - TΔS</div>
-<div><b>ICT</b><br>OSI: 7 layers<br>IPv4: 32 bits<br>2's complement: invert bits and add 1</div>
-</div></div>
-</div>
-</section>
+    <!-- 2. PAST PAPERS & MARKING SCHEMES (2000 - 2025) -->
+    <section id="pastpapers">
+      <div class="section-heading">
+        <div class="small" data-i18n="sec_papers_small">EXAMINATION ARCHIVE</div>
+        <h2 data-i18n="sec_papers_h2">Past Papers & Marking Schemes (2000 - 2025)</h2>
+        <p data-i18n="sec_papers_p">Direct access to Paper I (MCQ), Paper II (Essay), and Official Marking Schemes.</p>
+      </div>
 
-<section id="study">
-<div class="container">
-<div class="section-heading"><div class="small">YOUR PERSONAL WORKSPACE</div><h2 data-i18n="study">Study Space</h2><p>Write private notes and organize your study tasks on this device.</p></div>
-<div class="study-grid">
-<div class="glass study-card"><h3>My Notes</h3><textarea id="noteText" placeholder="Write your study notes here..."></textarea><button class="btn btn-primary" id="saveNote" data-i18n="saveNotes">Save Notes</button><p class="saved-message" id="noteMessage"></p></div>
-<div class="glass study-card"><h3>Study Planner</h3><div class="task-row"><input type="text" id="taskInput" placeholder="Enter a study task..."><button class="btn btn-primary" id="addTask" data-i18n="addTask">Add</button></div><ul id="task-list"></ul></div>
-</div>
-</div>
-</section>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="setPaperSubject('maths')">Combined Maths</button>
+        <button class="filter-btn" onclick="setPaperSubject('physics')">Physics</button>
+        <button class="filter-btn" onclick="setPaperSubject('chemistry')">Chemistry</button>
+        <button class="filter-btn" onclick="setPaperSubject('ict')">ICT</button>
+      </div>
 
-<section id="quiz">
-<div class="container">
-<div class="section-heading"><div class="small">TEST YOUR KNOWLEDGE</div><h2 data-i18n="quiz">Quiz</h2><p>Choose a subject and answer A/L practice questions.</p></div>
-<div class="glass study-card">
-<select id="quizSubject"><option value="maths">Combined Mathematics</option><option value="physics" selected>Physics</option><option value="chemistry">Chemistry</option><option value="ict">ICT</option></select>
-<h3 id="quizSubjectLabel">Physics</h3><div class="quiz-question" id="quizQuestion"></div>
-<div id="quizOptions"></div><p id="quiz-result"></p>
-<div class="button-row" style="justify-content:space-between;align-items:center"><span id="quizScore"></span><button class="btn btn-primary" id="quizNext" data-i18n="next">Next Question</button></div>
-</div>
-</div>
-</section>
-</main>
+      <input type="text" id="paperYearSearch" placeholder="Search examination year (e.g. 2024, 2018, 2005)..." onkeyup="filterPaperYear()" />
 
-<footer><div class="container footer-content"><a href="#home" class="logo">FUTORIA<span>.</span></a><p>Created by Chanuka Sankalpa</p><p>© 2026 FUTORIA. All rights reserved.</p></div></footer>
+      <div class="papers-grid" id="papersContainer"></div>
+    </section>
 
-<script>
+    <!-- 3. STUDY SPACE & PLANNER -->
+    <section id="study">
+      <div class="section-heading">
+        <div class="small" data-i18n="sec_study_small">YOUR PERSONAL WORKSPACE</div>
+        <h2 data-i18n="sec_study_h2">My Study Space</h2>
+        <p data-i18n="sec_study_p">Write notes, set daily study targets, and stay focused with Pomodoro.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass study-card">
+          <h3 data-i18n="card_quick_notes">📝 Quick Study Notes</h3>
+          <p data-i18n="card_quick_notes_p">Write and store important formulas and points on this device.</p>
+          <textarea id="noteText" placeholder="Write your notes here..."></textarea>
+          <button class="btn btn-primary" id="saveNote" data-i18n="btn_save_notes">Save Notes</button>
+          <p id="noteMessage" style="color:var(--muted); font-size:12px; margin-top:8px;"></p>
+        </div>
+
+        <div class="glass study-card">
+          <h3 data-i18n="card_planner">🎯 Study Planner & Tasks</h3>
+          <p data-i18n="card_planner_p">Add tasks to organize your daily syllabus coverage.</p>
+          <div class="task-row">
+            <input type="text" id="taskInput" placeholder="Enter a study target...">
+            <button class="btn btn-primary" id="addTask" data-i18n="btn_add">Add</button>
+          </div>
+          <ul id="task-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOOLS, CALCULATORS & FLASHCARDS -->
+    <section id="tools">
+      <div class="section-heading">
+        <div class="small" data-i18n="sec_tools_small">ACADEMIC UTILITIES</div>
+        <h2 data-i18n="sec_tools_h2">Calculators & Flashcards</h2>
+        <p data-i18n="sec_tools_p">Interactive equation solvers, unit converters, and 3D flashcards.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Quadratic & Kinematics Solvers -->
+        <div class="glass study-card">
+          <h3>⚡ Quadratic Solver (ax² + bx + c = 0)</h3>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+            <input type="number" id="qA" placeholder="a" value="1" />
+            <input type="number" id="qB" placeholder="b" value="-5" />
+            <input type="number" id="qC" placeholder="c" value="6" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="solveQuad()">Solve Roots</button>
+          <p id="quadOut" style="margin-top:12px; font-weight:700; font-family:'JetBrains Mono', monospace; font-size:13px;">Roots: x₁ = 3, x₂ = 2</p>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:18px 0;" />
+
+          <h3>⚡ Kinematics Solver (v = u + at | s = ut + ½at²)</h3>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+            <input type="number" id="kU" placeholder="u (m/s)" value="0" />
+            <input type="number" id="kA" placeholder="a (m/s²)" value="9.8" />
+            <input type="number" id="kT" placeholder="t (s)" value="4" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="solveKin()">Calculate v & s</button>
+          <p id="kinOut" style="margin-top:12px; font-weight:700; font-family:'JetBrains Mono', monospace; font-size:13px;">v = 39.2 m/s | s = 78.4 m</p>
+        </div>
+
+        <!-- 3D Flashcards & Focus Pomodoro -->
+        <div class="glass study-card">
+          <h3>🗂 3D Study Flashcards</h3>
+          <p>Tap card to flip and test memory recall.</p>
+          <div class="flashcard-box" onclick="flipCard()">
+            <div class="flashcard-inner" id="fcInner">
+              <div class="fc-face fc-front">
+                <span class="subj-badge badge-chemistry" id="fcSubj">Chemistry</span>
+                <h4 id="fcFrontText" style="font-size:15px; margin-top:10px;">Tollens' Reagent Test</h4>
+                <p style="font-size:11px; color:var(--muted); margin-top:8px;">Tap to Flip ↻</p>
+              </div>
+              <div class="fc-face fc-back">
+                <p id="fcBackText" style="font-size:13px; line-height:1.6;">Ammoniacal Silver Nitrate [Ag(NH₃)₂]⁺ forms a Silver Mirror with Aldehydes.</p>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:10px; margin-top:14px;">
+            <button class="btn btn-secondary" onclick="prevCard()">← Prev</button>
+            <button class="btn btn-primary" onclick="nextCard()">Next Card →</button>
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:18px 0;" />
+
+          <h3>⏱ Focus Pomodoro Timer</h3>
+          <div class="pomo-time" id="pomoDisp">25:00</div>
+          <div style="display:flex; justify-content:center; gap:10px;">
+            <button class="btn btn-primary" id="pomoToggle" onclick="togglePomo()">Start Focus</button>
+            <button class="btn btn-secondary" onclick="resetPomo()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CODING PLAYGROUND (ICT) -->
+    <section id="code">
+      <div class="section-heading">
+        <div class="small">PRACTICAL SKILLS</div>
+        <h2>HTML & JavaScript Code Runner</h2>
+        <p>Write and test web algorithms in real time.</p>
+      </div>
+      <div class="glass study-card">
+        <textarea class="code-editor" id="codeEditor">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body style="background:#111; color:#38bdf8; font-family:sans-serif; text-align:center; padding:20px;"&gt;
+  &lt;h3&gt;FUTORIA Code Engine&lt;/h3&gt;
+  &lt;button onclick="alert('Code executed successfully!')" style="padding:8px 16px; border-radius:6px; border:none; background:#38bdf8; font-weight:700; cursor:pointer;"&gt;Test Run&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <button class="btn btn-primary" style="margin-bottom:12px;" onclick="runCode()">Run Code ▷</button>
+        <iframe class="code-preview" id="codeFrame"></iframe>
+      </div>
+    </section>
+
+    <!-- 6. QUIZ ARENA -->
+    <section id="quiz">
+      <div class="section-heading">
+        <div class="small" data-i18n="sec_quiz_small">TEST YOUR KNOWLEDGE</div>
+        <h2 data-i18n="sec_quiz_h2">A/L Target MCQ Arena</h2>
+        <p data-i18n="sec_quiz_p">Practice high-probability questions with instant explanations.</p>
+      </div>
+      <div class="glass study-card" style="max-width:680px; margin:auto;">
+        <span class="subj-badge badge-physics" id="quizSubj">Physics</span>
+        <div class="quiz-question" id="quizQuestion">Loading question...</div>
+        <div id="quizOptions"></div>
+        <p id="quiz-result" style="color:var(--muted); font-size:13px; margin-top:12px;"></p>
+        <button class="btn btn-secondary" style="width:100%; margin-top:14px;" onclick="loadNextQuiz()" data-i18n="btn_next_q">Next Question →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <a href="#home" class="logo">FUTORIA<span>.</span></a>
+      <p>Created by Chanuka Sankalpa</p>
+      <p>© 2026 FUTORIA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- 1. MULTI-LANGUAGE (i18n) DICTIONARY ---
+    const i18n = {
+      en: {
+        nav_home: "Home", nav_notes: "Short Notes", nav_papers: "Past Papers",
+        nav_study: "Study Space", nav_tools: "Tools & Calcs", nav_quiz: "Quiz",
+        edit_profile: "Student Profile & Exam Target", edit_profile_sub: "Enter your details to track your personal live A/L countdown.",
+        p_name: "YOUR NAME", p_stream: "SELECT STREAM", p_date: "A/L EXAM TARGET DATE", p_save: "Save & Start Target",
+        lbl_days: "Days", lbl_hours: "Hours", lbl_mins: "Mins", lbl_secs: "Secs",
+        hero_tag: "ADVANCED LEVEL ACADEMIC ENGINE", hero_h1_span: "Achieve Everything.",
+        hero_sub: "Welcome to FUTORIA — the high-yield learning engine designed for G.C.E. A/L students to master theory, formulas, and past papers effortlessly.",
+        btn_explore_notes: "Explore Short Notes ↗", btn_past_papers: "Past Papers (2000-2025)",
+        sec_notes_small: "HIGH-YIELD REVISION", sec_notes_h2: "A/L Complete Short Notes Vault",
+        sec_notes_p: "Complete, categorized summaries for Combined Maths, Physics, Chemistry, and ICT.",
+        all: "All Subjects",
+        sec_papers_small: "EXAMINATION ARCHIVE", sec_papers_h2: "Past Papers & Marking Schemes (2000 - 2025)",
+        sec_papers_p: "Direct access to Paper I (MCQ), Paper II (Essay), and Official Marking Schemes.",
+        sec_study_small: "YOUR PERSONAL WORKSPACE", sec_study_h2: "My Study Space",
+        sec_study_p: "Write notes, set daily study targets, and stay focused with Pomodoro.",
+        card_quick_notes: "📝 Quick Study Notes", card_quick_notes_p: "Write and store important formulas and points on this device.",
+        btn_save_notes: "Save Notes", card_planner: "🎯 Study Planner & Tasks",
+        card_planner_p: "Add tasks to organize your daily syllabus coverage.", btn_add: "Add",
+        sec_tools_small: "ACADEMIC UTILITIES", sec_tools_h2: "Calculators & Flashcards",
+        sec_tools_p: "Interactive equation solvers, unit converters, and 3D flashcards.",
+        sec_quiz_small: "TEST YOUR KNOWLEDGE", sec_quiz_h2: "A/L Target MCQ Arena",
+        sec_quiz_p: "Practice high-probability questions with instant explanations.", btn_next_q: "Next Question →"
+      },
+      si: {
+        nav_home: "මුල් පිටුව", nav_notes: "කෙටි සටහන්", nav_papers: "පසුගිය ප්‍රශ්න පත්‍ර",
+        nav_study: "පාඩම් කාමරය", nav_tools: "ගණක යන්ත්‍ර", nav_quiz: "MCQ පුහුණුව",
+        edit_profile: "ශිෂ්‍ය විස්තර සහ විභාග ඉලක්කය", edit_profile_sub: "ඔබගේ විභාගයට ඉතිරි දින ගණන සජීවීව බලාගැනීමට විස්තර ඇතුළත් කරන්න.",
+        p_name: "ඔබේ නම", p_stream: "විෂය ධාරාව", p_date: "උසස් පෙළ විභාග දිනය", p_save: "තහවුරු කර අරඹන්න",
+        lbl_days: "දින", lbl_hours: "පැය", lbl_mins: "මිනිත්තු", lbl_secs: "තත්පර",
+        hero_tag: "උසස් පෙළ අධ්‍යාපනික මධ්‍යස්ථානය", hero_h1_span: "සෑම ඉලක්කයක්ම ජයගන්න.",
+        hero_sub: "FUTORIA වෙත සාදරයෙන් පිළිගනිමු — උසස් පෙළ විෂය නිර්දේශයේ සියලුම සිද්ධාන්ත, කෙටි සටහන් සහ පසුගිය ප්‍රශ්න පත්‍ර පහසුවෙන් අධ්‍යයනය කරන්න.",
+        btn_explore_notes: "කෙටි සටහන් බලන්න ↗", btn_past_papers: "පසුගිය ප්‍රශ්න පත්‍ර (2000-2025)",
+        sec_notes_small: "විභාග කෙටි සටහන්", sec_notes_h2: "සියලුම විෂය ඒකක කෙටි සටහන්",
+        sec_notes_p: "සංයුක්ත ගණිතය, භෞතික විද්‍යාව, රසායන විද්‍යාව සහ ICT සම්පූර්ණ සටහන්.",
+        all: "සියලුම විෂයන්",
+        sec_papers_small: "විභාග ප්‍රශ්න පත්‍ර එකතුව", sec_papers_h2: "පසුගිය ප්‍රශ්න පත්‍ර සහ ලකුණු දීමේ පටිපාටි (2000 - 2025)",
+        sec_papers_p: "Paper I (MCQ), Paper II (රචනා) සහ Official Marking Schemes වෙත සෘජු ප්‍රවේශය.",
+        sec_study_small: "පුද්ගලික පාඩම් අවකාශය", sec_study_h2: "මගේ පාඩම් කාමරය",
+        sec_study_p: "සටහන් තබාගන්න, දෛනික ඉලක්ක සකසන්න සහ Pomodoro මගින් අවධානය රඳවාගන්න.",
+        card_quick_notes: "📝 ඉක්මන් සටහන්", card_quick_notes_p: "වැදගත් සූත්‍ර සහ කෙටි සටහන් මෙහි ලියා තබාගන්න.",
+        btn_save_notes: "සටහන සුරකින්න", card_planner: "🎯 දෛනික ඉලක්ක සැලසුම්කරු",
+        card_planner_p: "දිනපතා ආවරණය කළ යුතු පාඩම් ලැයිස්තුගත කරන්න.", btn_add: "එකතු කරන්න",
+        sec_tools_small: "අධ්‍යාපනික මෙවලම්", sec_tools_h2: "ගණක යන්ත්‍ර සහ ෆ්ලෑෂ් කාඩ්",
+        sec_tools_p: "ද්විපද සමීකරණ, චලිත සමීකරණ සහ 3D Flashcards.",
+        sec_quiz_small: "දැනුම පරීක්ෂා කරමු", sec_quiz_h2: "උසස් පෙළ ඉලක්කගත MCQ පුහුණුව",
+        sec_quiz_p: "විවරණ සහිත බහුවරණ ප්‍රශ්න පුහුණුව.", btn_next_q: "ඊළඟ ප්‍රශ්නය →"
+      },
+      ta: {
+        nav_home: "முகப்பு", nav_notes: "சுருக்கக் குறிப்புகள்", nav_papers: "கடந்த வினாத்தாள்கள்",
+        nav_study: "படிப்பு அறை", nav_tools: "கருவிகள்", nav_quiz: "MCQ பயிற்சி",
+        edit_profile: "மாணவர் விபரம் & பரீட்சை இலக்கு", edit_profile_sub: "உங்கள் நேரடி A/L பரீட்சை கவுண்ட்டவுனைப் பார்க்க விபரங்களை உள்ளிடவும்.",
+        p_name: "உங்கள் பெயர்", p_stream: "பாடப் பிரிவு", p_date: "பரீட்சை திகதி", p_save: "சேமித்து தொடங்குங்கள்",
+        lbl_days: "நாட்கள்", lbl_hours: "மணி", lbl_mins: "நிமிடம்", lbl_secs: "நொடி",
+        hero_tag: "உயர்தர கல்வி தளம்", hero_h1_span: "அனைத்தையும் வெல்லுங்கள்.",
+        hero_sub: "FUTORIA விற்கு நல்வரவு — க.பொ.த உயர்தர பாடக் குறிப்புகள், கடந்த கால வினாத்தாள்களை எளிதாக படிக்க உதவும் தளம்.",
+        btn_explore_notes: "குறிப்புகளைப் பார்க்க ↗", btn_past_papers: "கடந்த வினாத்தாள்கள் (2000-2025)",
+        sec_notes_small: "சுருக்கக் குறிப்புகள்", sec_notes_h2: "அனைத்து பாட அலகுகளின் குறிப்புகள்",
+        sec_notes_p: "இணைந்த கணிதம், பௌதிகவியல், இரசாயனவியல், ICT குறிப்புகள்.",
+        all: "அனைத்து பாடங்கள்",
+        sec_papers_small: "வினாத்தாள் களஞ்சியம்", sec_papers_h2: "கடந்த கால வினாத்தாள்கள் & விடைக் குறிப்புகள் (2000 - 2025)",
+        sec_papers_p: "Paper I, Paper II மற்றும் அதிகாரப்பூர்வ புள்ளித் திட்டங்கள்.",
+        sec_study_small: "தனிப்பட்ட படிப்பு தளம்", sec_study_h2: "எனது படிப்பு அறை",
+        sec_study_p: "குறிப்புகளை எழுதுங்கள், தினசரி இலக்குகளை திட்டமிடுங்கள்.",
+        card_quick_notes: "📝 விரைவுக் குறிப்புகள்", card_quick_notes_p: "முக்கிய சூத்திரங்களை இங்கே சேமிக்கவும்.",
+        btn_save_notes: "சேமி", card_planner: "🎯 படிப்பு திட்டமிடுபவர்",
+        card_planner_p: "தினசரி படிப்பு பணிகளைச் சேர்க்கவும்.", btn_add: "சேர்",
+        sec_tools_small: "பயன்பாட்டு கருவிகள்", sec_tools_h2: "கால்குலேட்டர்கள் & அட்டைகள்",
+        sec_tools_p: "சமன்பாடுகள் மற்றும் 3D நினைவூட்டல் அட்டைகள்.",
+        sec_quiz_small: "அறிவை சோதிக்கவும்", sec_quiz_h2: "A/L இலக்கு MCQ பயிற்சி",
+        sec_quiz_p: "சரியான விளக்கங்களுடன் கூடிய MCQ கேள்விகள்.", btn_next_q: "அடுத்த கேள்வி →"
+      }
+    };
+
+    let curLang = localStorage.getItem("futoria_lang") || "en";
+
+    function setLanguage(lang) {
+      curLang = lang;
+      localStorage.setItem("futoria_lang", lang);
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.textContent.toLowerCase().includes(lang === 'en' ? 'en' : lang === 'si' ? 'සිං' : 'த'));
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+    }
+
+    // --- 2. STUDENT PROFILE & REAL-TIME EXAM COUNTDOWN ---
+    function openProfileModal() {
+      document.getElementById('profNameInput').value = localStorage.getItem('futoria_stud_name') || 'Kasun Perera';
+      document.getElementById('profStreamInput').value = localStorage.getItem('futoria_stud_stream') || 'Physical Science (Combined Maths)';
+      document.getElementById('profDateInput').value = localStorage.getItem('futoria_stud_date') || '2026-11-25';
+      document.getElementById('profileModal').classList.add('active');
+    }
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('active');
+    }
+    function saveStudentProfile() {
+      const name = document.getElementById('profNameInput').value.trim() || 'Scholar';
+      const stream = document.getElementById('profStreamInput').value;
+      const date = document.getElementById('profDateInput').value || '2026-11-25';
+
+      localStorage.setItem('futoria_stud_name', name);
+      localStorage.setItem('futoria_stud_stream', stream);
+      localStorage.setItem('futoria_stud_date', date);
+
+      updateStudentUI();
+      closeProfileModal();
+    }
+
+    function updateStudentUI() {
+      const name = localStorage.getItem('futoria_stud_name') || 'Scholar';
+      const stream = localStorage.getItem('futoria_stud_stream') || 'Physical Science (Combined Maths)';
+      const date = localStorage.getItem('futoria_stud_date') || '2026-11-25';
+      const yr = new Date(date).getFullYear() || 2026;
+
+      document.getElementById('dispStudentName').textContent = name;
+      document.getElementById('dispStudentStream').textContent = stream;
+      document.getElementById('dispTargetYear').textContent = `A/L ${yr}`;
+    }
+
+    function updateLiveCountdown() {
+      const targetStr = localStorage.getItem('futoria_stud_date') || '2026-11-25';
+      const target = new Date(`${targetStr}T08:30:00`).getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff > 0) {
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cdDays').textContent = d.toString().padStart(2, '0');
+        document.getElementById('cdHours').textContent = h.toString().padStart(2, '0');
+        document.getElementById('cdMins').textContent = m.toString().padStart(2, '0');
+        document.getElementById('cdSecs').textContent = s.toString().padStart(2, '0');
+      } else {
+        document.getElementById('cdDays').textContent = "00";
+        document.getElementById('cdHours').textContent = "00";
+        document.getElementById('cdMins').textContent = "00";
+        document.getElementById('cdSecs').textContent = "00";
+      }
+    }
+    setInterval(updateLiveCountdown, 1000);
+
+    // --- 3. ALL SYLLABUS SHORT NOTES DATABASE ---
+    const notesDB = [
+      // COMBINED MATHS
+      {
+        subj: "maths",
+        title: "Quadratic Equations (ද්විපද ප්‍රකාශන හා මූල)",
+        desc: "Roots x = (-b ± √Δ)/2a, Discriminant Δ = b² - 4ac, Symmetric functions α+β = -b/a, αβ = c/a.",
+        full: `1. Standard Form: ax² + bx + c = 0 (a ≠ 0)
+2. Roots Formula: α, β = (-b ± √Δ) / 2a where Δ = b² - 4ac
+3. Nature of Roots:
+   • Δ > 0: Real and distinct roots
+   • Δ = 0: Real and equal (coincident) roots
+   • Δ < 0: Complex conjugate roots
+4. Symmetric Relations:
+   • α² + β² = (α + β)² - 2αβ
+   • α³ + β³ = (α + β)³ - 3αβ(α + β)
+   • |α - β| = √( (α + β)² - 4αβ )`
+      },
+      {
+        subj: "maths",
+        title: "Limits & Differentiation (අවකලනය)",
+        desc: "Product & Quotient rules, Chain rule, Standard limits lim x→0 (sinx/x) = 1, Maxima & Minima points.",
+        full: `1. Standard Limits:
+   • lim(x→0) [sin x / x] = 1 (x in radians)
+   • lim(x→0) [tan x / x] = 1
+   • lim(x→a) [(xⁿ - aⁿ) / (x - a)] = n aⁿ⁻¹
+2. Core Derivative Rules:
+   • Product: d/dx (uv) = u(dv/dx) + v(du/dx)
+   • Quotient: d/dx (u/v) = [v(du/dx) - u(dv/dx)] / v²
+   • Chain: dy/dx = (dy/du) · (du/dx)
+3. Turning Points:
+   • Local Max: dy/dx = 0 and d²y/dx² < 0
+   • Local Min: dy/dx = 0 and d²y/dx² > 0`
+      },
+      {
+        subj: "maths",
+        title: "Integration Techniques (අනුකලනය)",
+        desc: "Integration by parts (ILATE), Partial fractions, Trigonometric substitutions & Standard integrals.",
+        full: `1. Integration by Parts:
+   ∫ u (dv/dx) dx = u v - ∫ v (du/dx) dx
+2. Standard Forms:
+   • ∫ (1 / √(a² - x²)) dx = sin⁻¹(x/a) + C
+   • ∫ (1 / (a² + x²)) dx = (1/a) tan⁻¹(x/a) + C
+   • ∫ [f'(x) / f(x)] dx = ln|f(x)| + C
+   • ∫ f'(x) [f(x)]ⁿ dx = [f(x)]ⁿ⁺¹ / (n + 1) + C`
+      },
+      {
+        subj: "maths",
+        title: "Coplanar Forces & Equilibrium (සමතල බල පද්ධති)",
+        desc: "Resultant of forces R = √(X² + Y²), Varignon's Theorem of moments, Lami's Theorem for 3 forces.",
+        full: `1. Resultant Formulation:
+   • X = Σ Fx, Y = Σ Fy, R = √(X² + Y²), tan θ = Y / X
+2. Varignon's Theorem:
+   The moment of the resultant of coplanar forces about any point equals the algebraic sum of the moments of individual forces about that same point.
+3. Lami's Theorem:
+   P / sin α = Q / sin β = R / sin γ`
+      },
+      {
+        subj: "maths",
+        title: "Projectiles Motion (ප්‍රක්ෂිප්ත චලිතය)",
+        desc: "Trajectory y = x tanθ - (gx² / 2u²cos²θ), Time of flight T = 2usinθ/g, Maximum Range R = u²sin2θ/g.",
+        full: `1. Motion Parameters:
+   • Time of flight T = (2 u sin θ) / g
+   • Maximum Height H = (u² sin² θ) / (2g)
+   • Horizontal Range R = (u² sin 2θ) / g (Maximum at θ = 45°)
+2. Velocity at any time t:
+   • vx = u cos θ, vy = u sin θ - gt
+   • Speed v = √(vx² + vy²)`
+      },
+
+      // PHYSICS
+      {
+        subj: "physics",
+        title: "Mechanics & Newton's Laws (යාන්ත්‍ර විද්‍යාව)",
+        desc: "F = ma, Momentum conservation, Circular motion a = v²/r = rω², Work-Energy & Power.",
+        full: `1. Newton's 2nd Law: F = dp/dt = ma (for constant mass)
+2. Conservation of Linear Momentum:
+   m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂
+3. Circular Dynamics:
+   • Centripetal acceleration a = v²/r = rω²
+   • Centripetal force F = mv²/r = mrω²
+4. Rotational Motion:
+   • Torque τ = I α | Angular Momentum L = I ω`
+      },
+      {
+        subj: "physics",
+        title: "Waves, Oscillations & Doppler Effect (තරංග හා දෝලන)",
+        desc: "SHM equation a = -ω²x, Doppler formula f' = f(v ± v₀)/(v ∓ vₛ), Stretched string wave velocity v = √(T/μ).",
+        full: `1. Simple Harmonic Motion (SHM):
+   • Acceleration: a = -ω² x
+   • Velocity: v = ± ω √(A² - x²)
+   • Period: T = 2π / ω
+2. Doppler Effect:
+   f' = f [ (v ± v_observer) / (v ∓ v_source) ]
+   (Upper signs for approach, lower for recession)
+3. Wave Speed in String: v = √(T / μ)`
+      },
+      {
+        subj: "physics",
+        title: "Current Electricity & Circuits (ධාරා විද්‍යුතය)",
+        desc: "Kirchhoff's Laws (KCL, KVL), Potentiometer, Wheatstone Bridge, Internal resistance E = V + Ir.",
+        full: `1. Kirchhoff's Laws:
+   • KCL: Σ I = 0 (Junction rule)
+   • KVL: Σ E = Σ (IR) (Loop rule)
+2. Potentiometer:
+   • Potential gradient k = V / L = constant
+   • Comparing EMFs: E₁ / E₂ = l₁ / l₂
+3. Power dissipated: P = VI = I²R = V²/R`
+      },
+
+      // CHEMISTRY
+      {
+        subj: "chemistry",
+        title: "Atomic Structure & Periodic Trends (පරමාණුක ව්‍යුහය)",
+        desc: "Quantum numbers (n, l, ml, ms), 1st Ionization Energy trends, Electronegativity & Shielding effect.",
+        full: `1. Quantum Numbers:
+   • Principal (n): Shell size & energy
+   • Azimuthal (l): Shape (0=s, 1=p, 2=d, 3=f)
+   • Magnetic (ml): -l to +l
+   • Spin (ms): +½, -½
+2. Periodic Trends:
+   • Ionization Energy: Increases across period, decreases down group (Exceptions: Be > B and N > O).
+   • Electronegativity: Increases across period, decreases down group.`
+      },
+      {
+        subj: "chemistry",
+        title: "Organic Reactions & Mechanisms (කාබනික රසායනය)",
+        desc: "Markovnikov addition, Benzene electrophilic substitutions, Tollens & Fehling tests, Grignard reagents.",
+        full: `1. Benzene Reactions:
+   • Nitration: Conc. HNO₃ + Conc. H₂SO₄ (55°C) -> Nitrobenzene
+   • Alkylation: CH₃Cl / Anhydrous AlCl₃ -> Toluene
+2. Distinction Tests:
+   • Aldehydes: Tollens' Reagent (Ag mirror), Fehling's (Red Cu₂O ppt)
+   • 1° Amines: Carbylamine test produces foul-smelling isocyanide.`
+      },
+      {
+        subj: "chemistry",
+        title: "Chemical & Ionic Equilibrium (රසායනික සමතුලිතතාව)",
+        desc: "Kc & Kp relationship Kp = Kc(RT)^Δn, Le Chatelier's principle, Buffer pH = pKa + log([A⁻]/[HA]).",
+        full: `1. Kc & Kp Relation:
+   Kp = Kc (RT)^Δn (Δn = gas products - gas reactants)
+2. Buffer Solutions (Henderson-Hasselbalch):
+   pH = pKa + log₁₀ ( [Conjugate Base] / [Weak Acid] )
+3. Solubility Product (Ksp):
+   For AxBy ⇌ x A^(y+) + y B^(x-), Ksp = [A^(y+)]^x [B^(x-)]^y`
+      },
+
+      // ICT
+      {
+        subj: "ict",
+        title: "Data Representation & Logic (දත්ත නිරූපණය)",
+        desc: "2's Complement representation, Boolean algebra, De Morgan's laws, Karnaugh Maps (K-Maps).",
+        full: `1. 2's Complement of signed numbers:
+   Invert all bits (1's complement) and add 1.
+   Range for n bits: -2^(n-1) to +(2^(n-1) - 1).
+2. De Morgan's Laws:
+   • (A · B)' = A' + B'
+   • (A + B)' = A' · B'
+3. K-Maps:
+   Group adjacent 1s in powers of 2 (1, 2, 4, 8, 16) to minimize logic gates.`
+      },
+      {
+        subj: "ict",
+        title: "Computer Networks & OSI Model (පරිගණක ජාල)",
+        desc: "OSI 7 Layers, TCP vs UDP, IPv4 Subnetting & CIDR notation, Routing protocols.",
+        full: `1. OSI 7 Layers:
+   Application -> Presentation -> Session -> Transport -> Network -> Data Link -> Physical
+2. Subnetting & CIDR:
+   • /24 = 256 IPs (254 usable hosts)
+   • /28 = 16 IPs (14 usable hosts)`
+      },
+      {
+        subj: "ict",
+        title: "Database Systems & SQL (දත්ත සමුදාය හා SQL)",
+        desc: "ER-Diagrams, Normalization (1NF, 2NF, 3NF), Primary & Foreign keys, Core SQL queries.",
+        full: `1. Normalization:
+   • 1NF: Atomic values, eliminate repeating groups.
+   • 2NF: In 1NF + remove partial dependencies on composite primary key.
+   • 3NF: In 2NF + remove transitive dependencies.
+2. Standard SQL:
+   SELECT * FROM students WHERE marks >= 75 ORDER BY marks DESC;`
+      }
+    ];
+
+    let curNoteSubj = 'all';
+
+    function renderNotes() {
+      const container = document.getElementById('notesContainer');
+      const q = (document.getElementById('notesSearch').value || '').toLowerCase();
+      container.innerHTML = '';
+
+      const filtered = notesDB.filter(n => {
+        const mSubj = curNoteSubj === 'all' || n.subj === curNoteSubj;
+        const mQuery = n.title.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q);
+        return mSubj && mQuery;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="grid-column:1/-1; color:var(--muted); text-align:center; padding:20px;">No notes found.</p>`;
+        return;
+      }
+
+      filtered.forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'glass note-card';
+        card.innerHTML = `
+          <div>
+            <span class="subj-badge badge-${note.subj}">${note.subj.toUpperCase()}</span>
+            <h3>${note.title}</h3>
+            <p>${note.desc}</p>
+          </div>
+          <button class="btn btn-secondary" style="width:100%;" onclick="openNoteModal('${note.title.replace(/'/g, "\\'")}', '${note.subj}', '${encodeURIComponent(note.full)}')">Read Full Summary ↗</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function setNoteCategory(subj) {
+      curNoteSubj = subj;
+      document.querySelectorAll('#shortnotes .filter-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderNotes();
+    }
+
+    function filterNotes() { renderNotes(); }
+
+    function openNoteModal(title, subj, encoded) {
+      document.getElementById('modalNoteTitle').textContent = title;
+      const b = document.getElementById('modalSubjBadge');
+      b.textContent = subj.toUpperCase();
+      b.className = `subj-badge badge-${subj}`;
+      document.getElementById('modalNoteContent').textContent = decodeURIComponent(encoded);
+      document.getElementById('noteModal').classList.add('active');
+    }
+    function closeNoteModal() {
+      document.getElementById('noteModal').classList.remove('active');
+    }
+
+    // --- 4. PAST PAPERS & MARKING SCHEMES (2000 - 2025) ARCHIVE ---
+    let curPaperSubj = 'maths';
+
+    function renderPapers() {
+      const container = document.getElementById('papersContainer');
+      const q = (document.getElementById('paperYearSearch').value || '').trim();
+      container.innerHTML = '';
+
+      const names = {
+        maths: "Combined Mathematics",
+        physics: "Physics",
+        chemistry: "Chemistry",
+        ict: "ICT"
+      };
+
+      const start = 2025;
+      const end = curPaperSubj === 'ict' ? 2011 : 2000;
+
+      for (let yr = start; yr >= end; yr--) {
+        if (q && !yr.toString().includes(q)) continue;
+
+        const card = document.createElement('div');
+        card.className = 'glass paper-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="paper-year">${yr}</div>
+            <span class="subj-badge badge-${curPaperSubj}">${names[curPaperSubj]}</span>
+          </div>
+          <p style="color:var(--muted); font-size:11px;">G.C.E. Advanced Level Official Examination</p>
+          <div class="paper-links">
+            <a href="https://www.google.com/search?q=AL+${yr}+${encodeURIComponent(names[curPaperSubj])}+Paper+I+English+Sinhala+Tamil" target="_blank" class="p-link">Paper I (MCQ)</a>
+            <a href="https://www.google.com/search?q=AL+${yr}+${encodeURIComponent(names[curPaperSubj])}+Paper+II+English+Sinhala+Tamil" target="_blank" class="p-link">Paper II (Essay)</a>
+            <a href="https://www.google.com/search?q=AL+${yr}+${encodeURIComponent(names[curPaperSubj])}+Official+Marking+Scheme+DoENets" target="_blank" class="p-link p-link-marking">Official Marking Scheme</a>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function setPaperSubject(subj) {
+      curPaperSubj = subj;
+      document.querySelectorAll('#pastpapers .filter-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderPapers();
+    }
+    function filterPaperYear() { renderPapers(); }
+
+    // --- 5. STUDY SPACE & PLANNER TASKS ---
+    const noteText = document.getElementById("noteText");
+    const saveNote = document.getElementById("saveNote");
+    const noteMessage = document.getElementById("noteMessage");
+    noteText.value = localStorage.getItem("futoria-notes") || "";
+    saveNote.addEventListener("click", () => {
+      localStorage.setItem("futoria-notes", noteText.value);
+      noteMessage.textContent = "✓ Notes saved securely on this device.";
+      setTimeout(() => noteMessage.textContent = "", 3000);
+    });
+
+    const taskInput = document.getElementById("taskInput");
+    const addTask = document.getElementById("addTask");
+    const taskList = document.getElementById("task-list");
+    let tasks = JSON.parse(localStorage.getItem("futoria-tasks") || "[]");
+
+    function saveTasks() { localStorage.setItem("futoria-tasks", JSON.stringify(tasks)); }
+    function showTasks() {
+      taskList.innerHTML = "";
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        const del = document.createElement("button");
+        span.textContent = task;
+        del.textContent = "×";
+        del.className = "delete-task";
+        del.addEventListener("click", () => {
+          tasks.splice(index, 1);
+          saveTasks();
+          showTasks();
+        });
+        li.appendChild(span);
+        li.appendChild(del);
+        taskList.appendChild(li);
+      });
+    }
+    addTask.addEventListener("click", () => {
+      const task = taskInput.value.trim();
+      if (!task) return;
+      tasks.push(task);
+      saveTasks();
+      showTasks();
+      taskInput.value = "";
+    });
+    taskInput.addEventListener("keydown", e => { if (e.key === "Enter") addTask.click(); });
+    showTasks();
+
+    // --- 6. CALCULATORS ---
+    function solveQuad() {
+      const a = parseFloat(document.getElementById('qA').value);
+      const b = parseFloat(document.getElementById('qB').value);
+      const c = parseFloat(document.getElementById('qC').value);
+      const out = document.getElementById('quadOut');
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+        out.textContent = "Please enter valid coefficients (a ≠ 0).";
+        return;
+      }
+      const disc = b * b - 4 * a * c;
+      if (disc > 0) {
+        const x1 = ((-b + Math.sqrt(disc)) / (2 * a)).toFixed(3);
+        const x2 = ((-b - Math.sqrt(disc)) / (2 * a)).toFixed(3);
+        out.textContent = `Roots: x₁ = ${x1}, x₂ = ${x2} (Real & Distinct)`;
+      } else if (disc === 0) {
+        const x = (-b / (2 * a)).toFixed(3);
+        out.textContent = `Equal Roots: x₁ = x₂ = ${x}`;
+      } else {
+        const re = (-b / (2 * a)).toFixed(3);
+        const im = (Math.sqrt(-disc) / (2 * a)).toFixed(3);
+        out.textContent = `Complex: ${re} ± ${im}i`;
+      }
+    }
+
+    function solveKin() {
+      const u = parseFloat(document.getElementById('kU').value);
+      const a = parseFloat(document.getElementById('kA').value);
+      const t = parseFloat(document.getElementById('kT').value);
+      const out = document.getElementById('kinOut');
+
+      if (isNaN(u) || isNaN(a) || isNaN(t)) {
+        out.textContent = "Enter valid motion numbers.";
+        return;
+      }
+      const v = (u + a * t).toFixed(2);
+      const s = (u * t + 0.5 * a * t * t).toFixed(2);
+      out.textContent = `v = ${v} m/s | s = ${s} m`;
+    }
+
+    // --- 7. 3D FLASHCARDS ---
+    const flashcards = [
+      { subj: "chemistry", f: "Tollens' Reagent Test", b: "Ammoniacal Silver Nitrate [Ag(NH₃)₂]⁺ forms a Silver Mirror with Aldehydes." },
+      { subj: "physics", f: "Doppler Effect Formula", b: "f' = f [ (v ± v₀) / (v ∓ vₛ) ] (Upper signs for approach)" },
+      { subj: "maths", f: "Integral of 1/(a² + x²)", b: "∫ [1/(a² + x²)] dx = (1/a) tan⁻¹(x/a) + C" },
+      { subj: "ict", f: "De Morgan's Theorem", b: "(A · B)' = A' + B'  and  (A + B)' = A' · B'" }
+    ];
+    let fcIndex = 0;
+
+    function renderCard() {
+      const c = flashcards[fcIndex];
+      const s = document.getElementById('fcSubj');
+      s.textContent = c.subj.toUpperCase();
+      s.className = `subj-badge badge-${c.subj}`;
+      document.getElementById('fcFrontText').textContent = c.f;
+      document.getElementById('fcBackText').textContent = c.b;
+      document.getElementById('fcInner').classList.remove('flipped');
+    }
+    function flipCard() { document.getElementById('fcInner').classList.toggle('flipped'); }
+    function nextCard() { fcIndex = (fcIndex + 1) % flashcards.length; renderCard(); }
+    function prevCard() { fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length; renderCard(); }
+
+    // --- 8. POMODORO TIMER ---
+    let pomoTime = 25 * 60;
+    let pomoInterval = null;
+
+    function togglePomo() {
+      const btn = document.getElementById('pomoToggle');
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        btn.textContent = "Start Focus";
+      } else {
+        pomoInterval = setInterval(() => {
+          if (pomoTime > 0) {
+            pomoTime--;
+            updatePomoDisp();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            alert("Pomodoro Session Complete! Well done!");
+            resetPomo();
+          }
+        }, 1000);
+        btn.textContent = "Pause";
+      }
+    }
+    function resetPomo() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoTime = 25 * 60;
+      updatePomoDisp();
+      document.getElementById('pomoToggle').textContent = "Start Focus";
+    }
+    function updatePomoDisp() {
+      const m = Math.floor(pomoTime / 60).toString().padStart(2, '0');
+      const s = (pomoTime % 60).toString().padStart(2, '0');
+      document.getElementById('pomoDisp').textContent = `${m}:${s}`;
+    }
+
+    // --- 9. LIVE CODE RUNNER ---
+    function runCode() {
+      const code = document.getElementById('codeEditor').value;
+      document.getElementById('codeFrame').srcdoc = code;
+    }
+
+    // --- 10. MCQ QUIZ ENGINE ---
+    const quizList = [
+      {
+        subj: "physics",
+        q: "What is the SI unit of velocity?",
+        opts: ["Newton (N)", "Metre per second (m/s)", "Joule (J)", "Watt (W)"],
+        ans: 1,
+        exp: "Velocity is displacement per unit time, hence unit is m/s."
+      },
+      {
+        subj: "maths",
+        q: "What is the derivative of ln(sec x + tan x)?",
+        opts: ["sec x", "tan x", "sec² x", "sec x tan x"],
+        ans: 0,
+        exp: "d/dx [ln(sec x + tan x)] = (sec x tan x + sec² x)/(sec x + tan x) = sec x."
+      },
+      {
+        subj: "chemistry",
+        q: "Which functional group gives a silver mirror with Tollens' Reagent?",
+        opts: ["Ketones", "Aldehydes", "Esters", "Alcohols"],
+        ans: 1,
+        exp: "Aldehydes are readily oxidized by Tollens' reagent [Ag(NH₃)₂]⁺ to form metallic silver."
+      },
+      {
+        subj: "ict",
+        q: "In IPv4, how many usable host addresses are in a /28 subnet?",
+        opts: ["16", "14", "30", "12"],
+        ans: 1,
+        exp: "Total IPs = 2^(32-28) = 16. Usable hosts = 16 - 2 = 14."
+      }
+    ];
+    let curQuiz = 0;
+
+    function renderQuiz() {
+      const item = quizList[curQuiz];
+      const s = document.getElementById('quizSubj');
+      s.textContent = item.subj.toUpperCase();
+      s.className = `subj-badge badge-${item.subj}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      const opts = document.getElementById('quizOptions');
+      opts.innerHTML = '';
+      document.getElementById('quiz-result').textContent = "";
+
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.onclick = () => {
+          document.querySelectorAll('#quizOptions .option').forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === item.ans) b.classList.add('correct');
+            if (idx === i && i !== item.ans) b.classList.add('wrong');
+          });
+          document.getElementById('quiz-result').textContent = i === item.ans ? `✓ Correct! ${item.exp}` : `✗ Not quite. ${item.exp}`;
+        };
+        opts.appendChild(btn);
+      });
+    }
+    function loadNextQuiz() {
+      curQuiz = (curQuiz + 1) % quizList.length;
+      renderQuiz();
+    }
+
+    // --- 11. THEME & MENU TOGGLE ---
+    const themeBtn = document.getElementById("themeBtn");
+    if (localStorage.getItem("futoria-theme") === "light") {
+      document.body.classList.add("light");
+      themeBtn.textContent = "☾";
+    }
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      localStorage.setItem("futoria-theme", isLight ? "light" : "dark");
+      themeBtn.textContent = isLight ? "☾" : "☀";
+    });
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    document.querySelectorAll(".nav-links a").forEach(l => l.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // --- 12. INITIALIZATION ---
+    window.addEventListener("DOMContentLoaded", () => {
+      setLanguage(curLang);
+      updateStudentUI();
+      updateLiveCountdown();
+      renderNotes();
+      renderPapers();
+      renderCard();
+      renderQuiz();
+      runCode();
+    });
+  </script>
+</body>
+</html>
