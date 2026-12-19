@@ -3,26 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>FUTORIA | Cyber Study Hub</title>
+  <title>FUTORIA | Ultimate Cyber Study Platform</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
-    /* ================= 1. GLOBAL RESET ================= */
+    /* ================= 1. THEME VARIABLES (DARK / LIGHT) ================= */
+    :root {
+      --bg: #070709;
+      --bg-gradient: radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.04), transparent 40%),
+                     radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.03), transparent 40%);
+      --container-bg: rgba(18, 18, 22, 0.88);
+      --sidebar-bg: rgba(12, 12, 15, 0.75);
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.07);
+      --card-hover: rgba(255, 255, 255, 0.15);
+      --dark-card: #000000;
+      --text: #f4f4f5;
+      --text-muted: #71717a;
+      --primary: #ffffff;
+      --primary-inverse: #000000;
+      --input-bg: rgba(0, 0, 0, 0.4);
+      --bottom-nav-bg: rgba(14, 14, 18, 0.95);
+    }
+
+    body.light-mode {
+      --bg: #eef0f4;
+      --bg-gradient: radial-gradient(circle at 0% 0%, rgba(0, 0, 0, 0.04), transparent 40%),
+                     radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.03), transparent 40%);
+      --container-bg: rgba(255, 255, 255, 0.92);
+      --sidebar-bg: rgba(245, 246, 250, 0.85);
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --card-hover: rgba(0, 0, 0, 0.18);
+      --dark-card: #18181b;
+      --text: #09090b;
+      --text-muted: #64748b;
+      --primary: #000000;
+      --primary-inverse: #ffffff;
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --bottom-nav-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    /* GLOBAL RESET */
     * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+      margin: 0; padding: 0; box-sizing: border-box;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: #08080a;
-      background-image: 
-        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.04), transparent 40%),
-        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.03), transparent 40%);
-      color: #f4f4f5;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -31,16 +65,11 @@
       overflow-x: hidden;
     }
 
-    /* ================= 2. INTRO ANIMATION ================= */
+    /* INTRO SPLASH */
     #cyberIntro {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: #050507;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: #050507; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; z-index: 9999;
       transition: opacity 0.7s ease, visibility 0.7s;
     }
     .intro-icon {
@@ -49,125 +78,121 @@
       justify-content: center; font-size: 26px; font-weight: 800;
       box-shadow: 0 0 35px rgba(255, 255, 255, 0.6);
     }
-    .intro-title { font-size: 34px; font-weight: 800; letter-spacing: 2px; margin-top: 14px; }
-    .intro-sub { font-size: 11px; letter-spacing: 3px; color: #71717a; text-transform: uppercase; margin-top: 6px; text-align: center; }
+    .intro-title { font-size: 34px; font-weight: 800; letter-spacing: 2px; margin-top: 14px; color: #fff; }
+    .intro-sub { font-size: 11px; letter-spacing: 3px; color: #71717a; text-transform: uppercase; margin-top: 6px; }
 
-    /* ================= 3. DESKTOP WRAPPER ================= */
+    /* DASHBOARD FRAME */
     .dashboard-container {
-      width: 100%;
-      max-width: 1440px;
-      background: rgba(18, 18, 22, 0.85);
-      backdrop-filter: blur(40px);
-      -webkit-backdrop-filter: blur(40px);
-      border-radius: 32px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      min-height: 92vh;
-      overflow: hidden;
+      width: 100%; max-width: 1440px;
+      background: var(--container-bg); backdrop-filter: blur(40px);
+      border-radius: 32px; border: 1px solid var(--card-border);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+      display: grid; grid-template-columns: 260px 1fr;
+      min-height: 92vh; overflow: hidden;
     }
 
-    /* SIDEBAR (Desktop) */
+    /* SIDEBAR */
     .sidebar {
-      background: rgba(12, 12, 15, 0.7);
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 30px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+      background: var(--sidebar-bg); border-right: 1px solid var(--card-border);
+      padding: 30px 22px; display: flex; flex-direction: column; gap: 18px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      background: #fff; color: #000; width: 36px; height: 36px;
+      background: var(--primary); color: var(--primary-inverse); width: 36px; height: 36px;
       border-radius: 12px; display: flex; align-items: center;
       justify-content: center; font-weight: 800; font-size: 18px;
     }
     .brand h2 { font-size: 20px; font-weight: 800; }
+
+    /* XP & LEVEL BADGE */
+    .user-xp-box {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      padding: 12px; border-radius: 14px;
+    }
+    .xp-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
+    .xp-bar-wrap {
+      width: 100%; height: 6px; background: rgba(120,120,120,0.2);
+      border-radius: 10px; margin-top: 8px; overflow: hidden;
+    }
+    .xp-progress { width: 40%; height: 100%; background: #3b82f6; border-radius: 10px; transition: width 0.4s; }
+
     .side-nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-btn {
-      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-      background: transparent; border: none; color: #71717a; font-weight: 600;
-      font-size: 14px; border-radius: 14px; cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 12px; padding: 11px 15px;
+      background: transparent; border: none; color: var(--text-muted); font-weight: 600;
+      font-size: 13.5px; border-radius: 12px; cursor: pointer; text-align: left;
       transition: 0.2s; width: 100%;
     }
-    .nav-btn:hover, .nav-btn.active { background: #fff; color: #000; }
+    .nav-btn:hover, .nav-btn.active { background: var(--primary); color: var(--primary-inverse); }
 
     .countdown-card {
-      margin-top: auto; background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07); padding: 14px;
+      margin-top: auto; background: var(--card-bg);
+      border: 1px solid var(--card-border); padding: 14px;
       border-radius: 16px; text-align: center;
     }
-    .countdown-card small { color: #71717a; font-size: 10px; font-weight: 700; }
+    .countdown-card small { color: var(--text-muted); font-size: 10px; font-weight: 700; }
     .countdown-card h3 { font-size: 18px; margin-top: 4px; }
 
     /* MAIN CONTENT */
     .main-content {
-      padding: 35px 40px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 25px;
+      padding: 30px 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 22px;
     }
 
     .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 15px;
     }
     .welcome-text h1 { font-size: 26px; font-weight: 800; }
-    .welcome-text p { color: #71717a; font-size: 13px; margin-top: 2px; }
+    .welcome-text p { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+
+    .top-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* THEME TOGGLE BUTTON */
+    .theme-toggle-btn {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      color: var(--text); padding: 8px 14px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    }
+    .theme-toggle-btn:hover { border-color: var(--card-hover); }
 
     .tab-content { display: none; flex-direction: column; gap: 20px; }
     .tab-content.active { display: flex; }
 
-    /* BENTO GRID */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
+    /* CARDS & BENTO */
+    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 24px;
-      padding: 22px;
-      transition: 0.3s;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 22px; transition: 0.3s;
     }
+    .card:hover { border-color: var(--card-hover); }
     .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
     }
     .card-header h3 { font-size: 15px; font-weight: 700; }
 
     /* DARK CARD */
-    .dark-card { background: #000; border-color: rgba(255, 255, 255, 0.12); }
+    .dark-card { background: var(--dark-card); color: #ffffff !important; border-color: rgba(255,255,255,0.12); }
+    .dark-card h3, .dark-card h2, .dark-card h4 { color: #ffffff !important; }
+    .dark-card p { color: #a1a1aa !important; }
     .main-stat h2 { font-size: 40px; font-weight: 800; }
-    .main-stat p { color: #71717a; font-size: 12px; margin: 4px 0 16px; }
+    .main-stat p { font-size: 12px; margin: 4px 0 16px; }
     .stat-mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .mini-card { background: #141417; border-radius: 12px; padding: 10px 4px; text-align: center; }
-    .mini-card h4 { font-size: 16px; }
-    .mini-card p { font-size: 10px; color: #71717a; }
+    .mini-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 4px; text-align: center; }
 
     /* GRAPH */
     .graph-card { grid-column: span 2; }
     .chart-wrapper { height: 180px; width: 100%; position: relative; }
     .chart-toggles button {
-      background: rgba(255, 255, 255, 0.06); border: none; color: #a1a1aa;
+      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-muted);
       padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .chart-toggles button.active { background: #fff; color: #000; }
+    .chart-toggles button.active { background: var(--primary); color: var(--primary-inverse); }
 
-    /* CIRCLE PROGRESS */
+    /* PROGRESS CIRCLE */
     .circle-box { position: relative; width: 110px; height: 110px; margin: 5px auto; }
     .radial-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .circle-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 9; }
+    .circle-bg { fill: none; stroke: var(--card-border); stroke-width: 9; }
     .circle-progress {
-      fill: none; stroke: #fff; stroke-width: 9; stroke-dasharray: 251.2;
+      fill: none; stroke: var(--primary); stroke-width: 9; stroke-dasharray: 251.2;
       stroke-dashoffset: 251.2; stroke-linecap: round; transition: stroke-dashoffset 0.6s ease;
     }
     .circle-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
@@ -176,206 +201,173 @@
     .timer-display h1 { font-size: 44px; font-weight: 800; text-align: center; margin: 10px 0 16px; }
     .timer-controls { display: flex; justify-content: center; gap: 8px; }
     .btn-ctrl {
-      background: #fff; color: #000; border: none; padding: 10px 18px;
+      background: var(--primary); color: var(--primary-inverse); border: none; padding: 9px 16px;
       border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 13px;
     }
-    .btn-ctrl.sec { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .btn-ctrl.sec { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text); }
 
     .audio-pill {
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255, 255, 255, 0.04); padding: 10px 14px;
+      background: var(--card-bg); border: 1px solid var(--card-border); padding: 10px 14px;
       border-radius: 12px; margin-top: 15px; font-size: 13px;
     }
 
     /* GOALS */
     .goals-list { display: flex; flex-direction: column; gap: 8px; }
     .goal-item {
-      display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.03);
-      padding: 10px 12px; border-radius: 12px; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; background: var(--card-bg);
+      border: 1px solid var(--card-border); padding: 10px 12px; border-radius: 12px; font-size: 13px; cursor: pointer;
     }
 
     /* TASKS KANBAN */
     .tasks-card-wide { grid-column: span 3; }
     .task-cards-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
     .task-item {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--card-bg); border: 1px solid var(--card-border);
       padding: 14px; border-radius: 14px; display: flex; flex-direction: column;
       justify-content: space-between; min-height: 90px;
     }
     .task-top { display: flex; justify-content: space-between; }
-    .task-close { cursor: pointer; color: #71717a; padding: 2px 6px; }
+    .task-close { cursor: pointer; color: var(--text-muted); }
     .task-title { font-size: 13px; font-weight: 700; margin: 8px 0; }
 
-    /* QUIZ ARENA */
+    /* ================= 2. 3D FLIP FLASHCARDS ================= */
+    .flashcard-section {
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .flashcard-perspective {
+      perspective: 1000px; width: 100%; max-width: 550px; height: 260px; cursor: pointer;
+    }
+    .flashcard-inner {
+      width: 100%; height: 100%; position: relative;
+      transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+      border-radius: 24px; padding: 30px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg); background: var(--dark-card); color: #fff;
+    }
+    .flashcard-face small { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #38bdf8; font-weight: 800; margin-bottom: 12px; }
+    .flashcard-face h3 { font-size: 20px; font-weight: 700; line-height: 1.4; }
+
+    /* ================= 3. SCIENCE UNIT CONVERTER ================= */
+    .converter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .conv-box {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .conv-input {
+      background: var(--input-bg); border: 1px solid var(--card-border);
+      padding: 10px; border-radius: 10px; color: var(--text); font-size: 14px; outline: none; width: 100%;
+    }
+    .conv-res-text { font-size: 12px; color: #10b981; font-weight: 700; }
+
+    /* ================= 4. IN-BROWSER CODE PLAYGROUND ================= */
+    .code-sandbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .editor-pane, .preview-pane {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .code-area {
+      width: 100%; height: 260px; background: #000; color: #38bdf8; font-family: monospace;
+      padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); outline: none; font-size: 13px; resize: none;
+    }
+    .preview-frame {
+      width: 100%; height: 260px; background: #fff; border-radius: 12px; border: none;
+    }
+
+    /* QUIZ & SOLVERS COMMON */
     .quiz-card {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 24px; padding: 24px;
     }
     .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
     .quiz-opt-btn {
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #fff; padding: 14px; border-radius: 14px; font-size: 14px;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      color: var(--text); padding: 14px; border-radius: 14px; font-size: 14px;
       font-weight: 600; cursor: pointer; text-align: left; transition: 0.2s;
     }
     .quiz-opt-btn.correct { background: #10b981 !important; color: #000 !important; }
     .quiz-opt-btn.wrong { background: #ef4444 !important; color: #fff !important; }
-    .quiz-explanation {
-      background: rgba(255, 255, 255, 0.04); border-left: 3px solid #fff;
-      padding: 12px; border-radius: 8px; font-size: 13px; color: #aaa; margin-top: 15px; display: none;
-    }
 
-    /* SOLVERS */
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .calc-box {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 20px; padding: 20px;
     }
     .input-row { display: flex; gap: 10px; margin: 12px 0; }
     .cyber-input {
-      background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 12px; border-radius: 10px; color: #fff; font-size: 14px; width: 100%; outline: none;
-    }
-    .calc-result {
-      background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 10px;
-      font-size: 13px; color: #10b981; font-weight: 700; margin-top: 12px; min-height: 42px;
+      background: var(--input-bg); border: 1px solid var(--card-border);
+      padding: 12px; border-radius: 10px; color: var(--text); font-size: 14px; width: 100%; outline: none;
     }
 
     /* FORMULA VAULT */
     .vault-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
     .v-btn {
-      background: rgba(255, 255, 255, 0.05); border: none; color: #888;
+      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-muted);
       padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .v-btn.active { background: #fff; color: #000; }
+    .v-btn.active { background: var(--primary); color: var(--primary-inverse); }
     .formula-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .formula-card {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--card-bg); border: 1px solid var(--card-border);
       padding: 16px; border-radius: 16px;
     }
-    .formula-card h4 { font-size: 14px; color: #fff; margin-bottom: 6px; }
     .formula-card code {
-      background: #000; padding: 6px 10px; border-radius: 8px; display: block;
-      font-size: 13px; color: #38bdf8; font-family: monospace; word-break: break-word;
+      background: var(--dark-card); padding: 6px 10px; border-radius: 8px; display: block;
+      font-size: 13px; color: #38bdf8; font-family: monospace; word-break: break-word; margin-top: 6px;
     }
 
     /* FOOTER */
     .futoria-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 20px;
+      border-top: 1px solid var(--card-border); padding-top: 20px;
       margin-top: 10px; display: flex; justify-content: space-between;
-      align-items: center; color: #71717a; font-size: 12px;
+      align-items: center; color: var(--text-muted); font-size: 12px;
     }
-    .futoria-footer strong { color: #f4f4f5; }
+    .futoria-footer strong { color: var(--text); }
 
     /* TOAST */
     #toastBox {
-      position: fixed; bottom: 85px; right: 20px; background: #fff; color: #000;
+      position: fixed; bottom: 85px; right: 20px; background: var(--primary); color: var(--primary-inverse);
       padding: 10px 18px; border-radius: 12px; font-size: 12px; font-weight: 700;
       opacity: 0; transform: translateY(50px); transition: 0.3s; z-index: 999;
     }
     #toastBox.show { opacity: 1; transform: translateY(0); }
 
-    /* ================= 4. MOBILE BOTTOM APP BAR ================= */
+    /* MOBILE BOTTOM APP BAR */
     .mobile-bottom-nav {
-      display: none;
-      position: fixed;
-      bottom: 0; left: 0;
-      width: 100%;
-      height: 65px;
-      background: rgba(14, 14, 18, 0.95);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      z-index: 900;
-      justify-content: space-around;
-      align-items: center;
-      padding: 0 10px;
+      display: none; position: fixed; bottom: 0; left: 0; width: 100%; height: 65px;
+      background: var(--bottom-nav-bg); backdrop-filter: blur(25px);
+      border-top: 1px solid var(--card-border); z-index: 900;
+      justify-content: space-around; align-items: center; padding: 0 5px;
     }
     .mob-tab-btn {
-      background: transparent;
-      border: none;
-      color: #71717a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      flex: 1;
-      padding: 8px 0;
-      transition: 0.2s;
+      background: transparent; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700; cursor: pointer; flex: 1; padding: 8px 0;
     }
-    .mob-tab-btn .mob-icon { font-size: 18px; }
-    .mob-tab-btn.active { color: #ffffff; }
+    .mob-tab-btn.active { color: var(--primary); }
 
-    /* ================= 5. FULL MOBILE RESPONSIVE MEDIA QUERIES ================= */
-    @media (max-width: 900px) {
-      body {
-        padding: 0;
-        align-items: flex-start;
-      }
-      .dashboard-container {
-        grid-template-columns: 1fr;
-        border-radius: 0;
-        border: none;
-        min-height: 100vh;
-      }
+    /* RESPONSIVE */
+    @media (max-width: 950px) {
+      body { padding: 0; align-items: flex-start; }
+      .dashboard-container { grid-template-columns: 1fr; border-radius: 0; border: none; min-height: 100vh; }
       .sidebar { display: none; }
-      
-      .main-content {
-        padding: 20px 16px 85px 16px; /* 85px buffer for bottom nav */
-      }
-
-      .mobile-bottom-nav {
-        display: flex;
-      }
-
-      .bento-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+      .main-content { padding: 20px 16px 85px 16px; }
+      .mobile-bottom-nav { display: flex; }
+      .bento-grid, .converter-grid, .code-sandbox-grid, .quiz-options, .calc-grid, .formula-list { grid-template-columns: 1fr; }
       .graph-card, .tasks-card-wide { grid-column: span 1; }
-
-      .task-cards-list {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .quiz-options, .calc-grid, .formula-list {
-        grid-template-columns: 1fr;
-      }
-
-      .input-row {
-        flex-direction: column;
-      }
-
-      .top-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .top-bar-right {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .futoria-footer {
-        flex-direction: column;
-        gap: 6px;
-        text-align: center;
-        padding-bottom: 10px;
-      }
-    }
-
-    @media (max-width: 500px) {
-      .task-cards-list {
-        grid-template-columns: 1fr;
-      }
-      .stat-mini-cards {
-        gap: 6px;
-      }
-      .mini-card h4 { font-size: 14px; }
-      .main-stat h2 { font-size: 36px; }
+      .task-cards-list { grid-template-columns: 1fr 1fr; }
+      .top-bar { flex-direction: column; align-items: flex-start; }
+      .top-actions { width: 100%; justify-content: space-between; }
+      .input-row { flex-direction: column; }
+      .futoria-footer { flex-direction: column; gap: 6px; text-align: center; }
     }
   </style>
 </head>
@@ -385,7 +377,7 @@
   <div id="cyberIntro">
     <div class="intro-icon">⚡</div>
     <div class="intro-title">FUTORIA</div>
-    <div class="intro-sub">Next-Gen Study & Utility Platform</div>
+    <div class="intro-sub">Ultimate Student Command Center</div>
   </div>
 
   <div class="dashboard-container">
@@ -397,8 +389,22 @@
         <h2>FUTORIA</h2>
       </div>
 
+      <!-- XP BADGE -->
+      <div class="user-xp-box">
+        <div class="xp-top">
+          <span id="userLevelText">Level 1: Scholar</span>
+          <span id="userXpText">150 XP</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-progress" id="xpProgressBar"></div>
+        </div>
+      </div>
+
       <nav class="side-nav">
         <button class="nav-btn active" id="d-btn-dashboard" onclick="switchTab('dashboard')">⊞ Dashboard</button>
+        <button class="nav-btn" id="d-btn-flashcards" onclick="switchTab('flashcards')">🃏 Flashcards (Flip)</button>
+        <button class="nav-btn" id="d-btn-converter" onclick="switchTab('converter')">⚖️ Unit Converter</button>
+        <button class="nav-btn" id="d-btn-code" onclick="switchTab('code')">💻 Code Sandbox</button>
         <button class="nav-btn" id="d-btn-quiz" onclick="switchTab('quiz')">🧠 MCQ Practice</button>
         <button class="nav-btn" id="d-btn-calcs" onclick="switchTab('calcs')">🧮 Solvers & Tools</button>
         <button class="nav-btn" id="d-btn-vault" onclick="switchTab('vault')">📚 Formula Vault</button>
@@ -413,15 +419,18 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
       
-      <!-- TOP BAR -->
+      <!-- TOP BAR WITH THEME SWITCH -->
       <header class="top-bar">
         <div class="welcome-text">
           <h1>Hi, Chanuka! 🚀</h1>
-          <p id="topBarSub">Mobile Cyber Command Center</p>
+          <p id="topBarSub">Cybernetic Learning Hub</p>
         </div>
-        <div class="top-bar-right" style="display:flex; gap:10px; align-items:center;">
-          <div style="background:rgba(255,255,255,0.05); padding:8px 12px; border-radius:12px; font-size:12px; font-weight:700;" id="liveClock">00:00:00</div>
-          <button class="btn-ctrl" onclick="addNewTask()">+ Add Task</button>
+        <div class="top-actions">
+          <button class="theme-toggle-btn" onclick="toggleTheme()">
+            <span id="themeIcon">☀</span> <span id="themeText">Light</span>
+          </button>
+          <div style="background:var(--card-bg); border:1px solid var(--card-border); padding:8px 12px; border-radius:12px; font-size:12px; font-weight:700;" id="liveClock">00:00:00</div>
+          <button class="btn-ctrl" onclick="addNewTask()">+ Task</button>
         </div>
       </header>
 
@@ -432,7 +441,7 @@
           <!-- STATS -->
           <div class="card dark-card">
             <div class="card-header">
-              <h3>Study Overview</h3>
+              <h3>Weekly Summary</h3>
               <span style="font-size: 11px; background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 6px;">Live</span>
             </div>
             <div class="main-stat">
@@ -473,12 +482,12 @@
                 <p>Achieved</p>
               </div>
             </div>
-            <p style="text-align: center; font-size: 11px; color: #71717a; margin-top: 5px;">Synchronized with targets</p>
+            <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 5px;">Synchronized with targets</p>
           </div>
 
-          <!-- TIMER & AMBIENT AUDIO -->
+          <!-- TIMER -->
           <div class="card">
-            <div class="card-header"><h3>Focus Timer</h3><span style="font-size:11px; color:#10b981;">● Active</span></div>
+            <div class="card-header"><h3>Focus Timer</h3><span style="font-size:11px; color:#10b981;">● +50 XP</span></div>
             <div class="timer-display"><h1 id="timer">25:00</h1></div>
             <div class="timer-controls">
               <button class="btn-ctrl" onclick="startTimer()">Start</button>
@@ -487,7 +496,7 @@
             </div>
             <div class="audio-pill">
               <span>🎧 Rain Audio (Focus)</span>
-              <button class="btn-ctrl sec" style="padding:5px 12px; font-size:11px;" id="audioBtn" onclick="toggleRainSound()">Play</button>
+              <button class="btn-ctrl sec" style="padding:4px 10px; font-size:11px;" id="audioBtn" onclick="toggleRainSound()">Play</button>
             </div>
           </div>
 
@@ -495,7 +504,7 @@
           <div class="card">
             <div class="card-header">
               <h3>Weekly Targets</h3>
-              <span id="goalCountBadge" style="font-size: 11px; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 6px;">1/3</span>
+              <span id="goalCountBadge" style="font-size: 11px; background: rgba(120,120,120,0.15); padding: 2px 8px; border-radius: 6px;">1/3</span>
             </div>
             <div class="goals-list" id="goalsList">
               <label class="goal-item"><input type="checkbox" checked onchange="updateProgress()"> C.Maths Pure Paper 2022</label>
@@ -508,7 +517,7 @@
           <div class="card tasks-card-wide">
             <div class="card-header">
               <h3>Tasks In Process (<span id="taskLiveCount">2</span>)</h3>
-              <button onclick="addNewTask()" style="background:transparent; border: 1px dashed rgba(255,255,255,0.3); color:#fff; padding:4px 12px; border-radius:8px; cursor:pointer; font-size:12px;">+ Add</button>
+              <button onclick="addNewTask()" style="background:transparent; border: 1px dashed var(--card-border); color:var(--text); padding:4px 12px; border-radius:8px; cursor:pointer; font-size:12px;">+ Add</button>
             </div>
             <div class="task-cards-list" id="tasksContainer"></div>
           </div>
@@ -516,7 +525,86 @@
 
       </div>
 
-      <!-- ================= 2. TAB: MCQ PRACTICE ARENA ================= -->
+      <!-- ================= 2. TAB: 3D FLIP FLASHCARDS ================= -->
+      <div class="tab-content" id="tab-flashcards">
+        <div class="flashcard-section">
+          <div>
+            <h2 style="font-size:22px; text-align:center;">Interactive Spaced Flashcards</h2>
+            <p style="font-size:13px; color:var(--text-muted); text-align:center; margin-top:4px;">Click the card to flip between Question and Answer.</p>
+          </div>
+
+          <div class="flashcard-perspective" onclick="flipCard()">
+            <div class="flashcard-inner" id="flashcardInner">
+              <div class="flashcard-face flashcard-front">
+                <small id="fcSubject">PHYSICS</small>
+                <h3 id="fcFrontText">What is the Principle of Conservation of Linear Momentum?</h3>
+                <span style="font-size:11px; color:var(--text-muted); margin-top:15px;">(Click to reveal answer ↻)</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <small>CORRECT ANSWER</small>
+                <h3 id="fcBackText">In the absence of an external resultant force, the total momentum of a system remains constant.</h3>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px;">
+            <button class="btn-ctrl sec" onclick="prevCard()">← Previous</button>
+            <button class="btn-ctrl" onclick="nextCard()">Next Card →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 3. TAB: SCIENCE UNIT CONVERTER ================= -->
+      <div class="tab-content" id="tab-converter">
+        <div class="converter-grid">
+          
+          <div class="conv-box">
+            <h4>💨 Pressure Converter</h4>
+            <label style="font-size:11px; color:var(--text-muted);">Pascals (Pa):</label>
+            <input type="number" id="inputPa" class="conv-input" placeholder="e.g. 101325" oninput="convertPressure('pa')">
+            <div class="conv-res-text" id="resPressure">1 atm = 101,325 Pa = 760 mmHg</div>
+          </div>
+
+          <div class="conv-box">
+            <h4>⚡ Energy Converter</h4>
+            <label style="font-size:11px; color:var(--text-muted);">Joules (J):</label>
+            <input type="number" id="inputJoule" class="conv-input" placeholder="e.g. 100" oninput="convertEnergy('j')">
+            <div class="conv-res-text" id="resEnergy">1 eV = 1.602 × 10⁻¹⁹ J</div>
+          </div>
+
+          <div class="conv-box">
+            <h4>🌡 Temperature Converter</h4>
+            <label style="font-size:11px; color:var(--text-muted);">Celsius (°C):</label>
+            <input type="number" id="inputCelsius" class="conv-input" placeholder="e.g. 25" oninput="convertTemp('c')">
+            <div class="conv-res-text" id="resTemp">25 °C = 298.15 K</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= 4. TAB: IN-BROWSER CODE PLAYGROUND ================= -->
+      <div class="tab-content" id="tab-code">
+        <div class="code-sandbox-grid">
+          
+          <div class="editor-pane">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>HTML / JS Code Sandbox</h4>
+              <button class="btn-ctrl" onclick="runSandboxCode()">▶ Run Code</button>
+            </div>
+            <textarea class="code-area" id="sandboxCode">&lt;h2 style="color:#0284c7;"&gt;Hello from FUTORIA Sandbox!&lt;/h2&gt;
+&lt;p&gt;Type any HTML/JS here and press Run Code.&lt;/p&gt;
+&lt;button onclick="alert('Working 🚀')"&gt;Click Me&lt;/button&gt;</textarea>
+          </div>
+
+          <div class="preview-pane">
+            <h4>Live Result Output</h4>
+            <iframe class="preview-frame" id="sandboxPreview"></iframe>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= 5. TAB: MCQ PRACTICE ARENA ================= -->
       <div class="tab-content" id="tab-quiz">
         <div class="quiz-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
@@ -524,12 +612,10 @@
               <span style="font-size:11px; color:#38bdf8; font-weight:700;" id="quizSubjectTag">PHYSICS MODULE</span>
               <h2 style="font-size:18px; margin-top:5px; line-height:1.4;" id="quizQuestion">Loading question...</h2>
             </div>
-            <div style="background:rgba(255,255,255,0.1); padding:6px 12px; border-radius:10px; font-weight:800; font-size:13px; white-space:nowrap;" id="quizScoreText">0/0</div>
+            <div style="background:rgba(120,120,120,0.15); padding:6px 12px; border-radius:10px; font-weight:800; font-size:13px;" id="quizScoreText">0/0</div>
           </div>
 
           <div class="quiz-options" id="quizOptions"></div>
-
-          <div class="quiz-explanation" id="quizExplanation"></div>
 
           <div style="display:flex; justify-content:flex-end; margin-top:15px;">
             <button class="btn-ctrl" onclick="loadNextQuestion()">Next Question →</button>
@@ -537,38 +623,38 @@
         </div>
       </div>
 
-      <!-- ================= 3. TAB: SOLVERS & CALCULATORS ================= -->
+      <!-- ================= 6. TAB: SOLVERS & CALCULATORS ================= -->
       <div class="tab-content" id="tab-calcs">
         <div class="calc-grid">
           
           <div class="calc-box">
             <h3>📐 Quadratic Solver</h3>
-            <p style="font-size:12px; color:#71717a; margin-top:2px;">ax² + bx + c = 0</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">ax² + bx + c = 0</p>
             <div class="input-row">
               <input type="number" id="quadA" placeholder="a" class="cyber-input">
               <input type="number" id="quadB" placeholder="b" class="cyber-input">
               <input type="number" id="quadC" placeholder="c" class="cyber-input">
             </div>
             <button class="btn-ctrl" style="width:100%;" onclick="solveQuadratic()">Solve Equation</button>
-            <div class="calc-result" id="quadResult">Enter coefficients to solve.</div>
+            <div style="font-size:13px; color:#10b981; font-weight:700; margin-top:12px;" id="quadResult">Enter coefficients to solve.</div>
           </div>
 
           <div class="calc-box">
             <h3>⚡ Physics Motion Solver</h3>
-            <p style="font-size:12px; color:#71717a; margin-top:2px;">v = u + at & s = ut + ½at²</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">v = u + at & s = ut + ½at²</p>
             <div class="input-row">
               <input type="number" id="initU" placeholder="u (m/s)" class="cyber-input">
               <input type="number" id="accA" placeholder="a (m/s²)" class="cyber-input">
               <input type="number" id="timeT" placeholder="t (s)" class="cyber-input">
             </div>
             <button class="btn-ctrl" style="width:100%;" onclick="solveKinematics()">Calculate Motion</button>
-            <div class="calc-result" id="motionResult">Enter u, a, t to calculate.</div>
+            <div style="font-size:13px; color:#10b981; font-weight:700; margin-top:12px;" id="motionResult">Enter u, a, t to calculate.</div>
           </div>
 
         </div>
       </div>
 
-      <!-- ================= 4. TAB: MASTER FORMULA VAULT ================= -->
+      <!-- ================= 7. TAB: MASTER FORMULA VAULT ================= -->
       <div class="tab-content" id="tab-vault">
         <div class="vault-tabs">
           <button class="v-btn active" onclick="filterVault('math')">C. Maths</button>
@@ -576,7 +662,6 @@
           <button class="v-btn" onclick="filterVault('chem')">Chemistry</button>
           <button class="v-btn" onclick="filterVault('ict')">ICT</button>
         </div>
-
         <div class="formula-list" id="formulaContainer"></div>
       </div>
 
@@ -589,23 +674,25 @@
     </main>
   </div>
 
-  <!-- ================= MOBILE BOTTOM APP NAVIGATION ================= -->
+  <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="mobile-bottom-nav">
     <button class="mob-tab-btn active" id="m-btn-dashboard" onclick="switchTab('dashboard')">
-      <span class="mob-icon">⊞</span>
-      <span>Home</span>
+      <span>⊞</span><span>Home</span>
+    </button>
+    <button class="mob-tab-btn" id="m-btn-flashcards" onclick="switchTab('flashcards')">
+      <span>🃏</span><span>Cards</span>
+    </button>
+    <button class="mob-tab-btn" id="m-btn-converter" onclick="switchTab('converter')">
+      <span>⚖️</span><span>Units</span>
+    </button>
+    <button class="mob-tab-btn" id="m-btn-code" onclick="switchTab('code')">
+      <span>💻</span><span>Code</span>
     </button>
     <button class="mob-tab-btn" id="m-btn-quiz" onclick="switchTab('quiz')">
-      <span class="mob-icon">🧠</span>
-      <span>MCQ</span>
-    </button>
-    <button class="mob-tab-btn" id="m-btn-calcs" onclick="switchTab('calcs')">
-      <span class="mob-icon">🧮</span>
-      <span>Solvers</span>
+      <span>🧠</span><span>MCQ</span>
     </button>
     <button class="mob-tab-btn" id="m-btn-vault" onclick="switchTab('vault')">
-      <span class="mob-icon">📚</span>
-      <span>Vault</span>
+      <span>📚</span><span>Vault</span>
     </button>
   </nav>
 
@@ -619,15 +706,50 @@
         const intro = document.getElementById('cyberIntro');
         intro.style.opacity = '0';
         setTimeout(() => intro.style.display = 'none', 700);
-      }, 1000);
+      }, 900);
+      runSandboxCode();
     });
 
-    // 2. LIVE CLOCK
+    // 2. THEME SWITCHER (DARK / LIGHT)
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('themeIcon').innerText = isLight ? '☾' : '☀';
+      document.getElementById('themeText').innerText = isLight ? 'Dark' : 'Light';
+      localStorage.setItem('futoria_theme', isLight ? 'light' : 'dark');
+      showToast(isLight ? "Light Mode Activated ☀" : "Dark Mode Activated ☾");
+    }
+
+    if (localStorage.getItem('futoria_theme') === 'light') {
+      document.body.classList.add('light-mode');
+      document.getElementById('themeIcon').innerText = '☾';
+      document.getElementById('themeText').innerText = 'Dark';
+    }
+
+    // 3. XP & GAMIFICATION
+    let userXp = parseInt(localStorage.getItem('futoria_xp')) || 150;
+    function addXp(amount, reason) {
+      userXp += amount;
+      localStorage.setItem('futoria_xp', userXp);
+      updateXpUI();
+      showToast(`+${amount} XP! (${reason}) 🌟`);
+    }
+
+    function updateXpUI() {
+      const level = Math.floor(userXp / 200) + 1;
+      const progress = (userXp % 200) / 2;
+      document.getElementById('userLevelText').innerText = `Level ${level}: Scholar`;
+      document.getElementById('userXpText').innerText = `${userXp} XP`;
+      document.getElementById('xpProgressBar').style.width = `${progress}%`;
+    }
+    updateXpUI();
+
+    // 4. LIVE CLOCK
     setInterval(() => {
       document.getElementById('liveClock').innerText = new Date().toLocaleTimeString();
     }, 1000);
 
-    // 3. TOAST
+    // 5. TOAST
     function showToast(msg) {
       const t = document.getElementById('toastBox');
       t.innerText = msg;
@@ -635,7 +757,7 @@
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // 4. TAB NAVIGATION (SYNCS DESKTOP & MOBILE)
+    // 6. TAB NAVIGATION
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
@@ -649,35 +771,111 @@
       const mBtn = document.getElementById(`m-btn-${tabId}`);
       if (mBtn) mBtn.classList.add('active');
 
-      const subs = {
-        'dashboard': 'Mobile Cyber Command Center',
-        'quiz': 'Practice real exam standard A/L MCQ questions.',
-        'calcs': 'Solve complex mathematical & physics problems in seconds.',
-        'vault': 'Instant cheat-sheet for crucial A/L exam formulas.'
-      };
-      document.getElementById('topBarSub').innerText = subs[tabId];
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 5. CHART.JS
+    // 7. FLASHCARDS 3D FLIP LOGIC
+    const flashcards = [
+      {
+        sub: "PHYSICS",
+        q: "What is the Principle of Conservation of Linear Momentum?",
+        a: "In the absence of an external resultant force, the total linear momentum of a system remains conserved."
+      },
+      {
+        sub: "CHEMISTRY",
+        q: "What is Tollens' Reagent and what does it test for?",
+        a: "Ammoniacal Silver Nitrate [Ag(NH3)2]+. It oxidizes Aldehydes and forms a Silver Mirror precipitate."
+      },
+      {
+        sub: "C. MATHS",
+        q: "What is the derivative of e^(ax) * cos(bx)?",
+        a: "e^(ax) * [a cos(bx) - b sin(bx)] (Using Product Rule & Chain Rule)."
+      },
+      {
+        sub: "ICT",
+        q: "What are the 3 normalization stages in relational databases?",
+        a: "1NF (Eliminate repeating groups), 2NF (Eliminate partial dependency), 3NF (Eliminate transitive dependency)."
+      }
+    ];
+    let currentCardIdx = 0;
+
+    function flipCard() {
+      document.getElementById('flashcardInner').classList.toggle('flipped');
+    }
+
+    function renderCard() {
+      document.getElementById('flashcardInner').classList.remove('flipped');
+      const c = flashcards[currentCardIdx];
+      document.getElementById('fcSubject').innerText = c.sub;
+      document.getElementById('fcFrontText').innerText = c.q;
+      document.getElementById('fcBackText').innerText = c.a;
+    }
+
+    function nextCard() {
+      currentCardIdx = (currentCardIdx + 1) % flashcards.length;
+      renderCard();
+      addXp(10, "Reviewed Card");
+    }
+
+    function prevCard() {
+      currentCardIdx = (currentCardIdx - 1 + flashcards.length) % flashcards.length;
+      renderCard();
+    }
+    renderCard();
+
+    // 8. UNIT CONVERTERS
+    function convertPressure(type) {
+      const pa = parseFloat(document.getElementById('inputPa').value);
+      if (!isNaN(pa)) {
+        const atm = (pa / 101325).toFixed(4);
+        const mmhg = (pa / 133.322).toFixed(2);
+        const bar = (pa / 100000).toFixed(4);
+        document.getElementById('resPressure').innerText = `${atm} atm | ${mmhg} mmHg | ${bar} bar`;
+      }
+    }
+
+    function convertEnergy(type) {
+      const j = parseFloat(document.getElementById('inputJoule').value);
+      if (!isNaN(j)) {
+        const ev = (j / 1.602e-19).toExponential(3);
+        const cal = (j / 4.184).toFixed(2);
+        document.getElementById('resEnergy').innerText = `${ev} eV | ${cal} cal`;
+      }
+    }
+
+    function convertTemp(type) {
+      const c = parseFloat(document.getElementById('inputCelsius').value);
+      if (!isNaN(c)) {
+        const k = (c + 273.15).toFixed(2);
+        const f = ((c * 9/5) + 32).toFixed(2);
+        document.getElementById('resTemp').innerText = `${k} K | ${f} °F`;
+      }
+    }
+
+    // 9. LIVE CODE SANDBOX
+    function runSandboxCode() {
+      const code = document.getElementById('sandboxCode').value;
+      const iframe = document.getElementById('sandboxPreview');
+      iframe.srcdoc = code;
+      showToast("Code Executed! 💻");
+      addXp(15, "Code Tested");
+    }
+
+    // 10. CHART.JS
     let chart;
     const ctx = document.getElementById('studyChart').getContext('2d');
-    const grad = ctx.createLinearGradient(0, 0, 0, 160);
-    grad.addColorStop(0, "rgba(255, 255, 255, 0.2)");
-    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
-
     chart = new Chart(ctx, {
       type: 'line',
       data: {
         labels: ["M", "T", "W", "T", "F", "S", "S"],
         datasets: [{
           data: [4.5, 6, 3.5, 7, 5, 8.5, 6],
-          borderColor: '#ffffff',
+          borderColor: '#38bdf8',
           borderWidth: 2,
           tension: 0.4,
           fill: true,
-          backgroundColor: grad,
-          pointBackgroundColor: '#ffffff'
+          backgroundColor: 'rgba(56, 189, 248, 0.1)',
+          pointBackgroundColor: '#38bdf8'
         }]
       },
       options: {
@@ -685,7 +883,7 @@
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { color: '#71717a' } },
-          y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#71717a' } }
+          y: { grid: { color: 'rgba(120,120,120,0.1)' }, ticks: { color: '#71717a' } }
         }
       }
     });
@@ -703,10 +901,9 @@
         document.getElementById('totalHours').innerText = "138";
       }
       chart.update();
-      showToast(`Switched to: ${mode.toUpperCase()}`);
     }
 
-    // 6. PROGRESS CIRCLE
+    // 11. PROGRESS CIRCLE & GOALS
     function updateProgress() {
       const all = document.querySelectorAll('#goalsList input');
       const checked = document.querySelectorAll('#goalsList input:checked');
@@ -715,9 +912,10 @@
       document.getElementById('percentText').innerText = pct + "%";
       document.getElementById('statGoalCount').innerText = `${checked.length}/${all.length}`;
       document.getElementById('goalCountBadge').innerText = `${checked.length}/${all.length}`;
+      addXp(20, "Goal Progress");
     }
 
-    // 7. TIMER & FOCUS AUDIO
+    // 12. TIMER & AUDIO
     let timeLeft = 25 * 60, timerInterval = null;
     function startTimer() {
       if (!timerInterval) {
@@ -730,7 +928,8 @@
             document.getElementById('timer').innerText = `${m}:${s}`;
           } else {
             clearInterval(timerInterval);
-            alert("Focus session complete! 🎉");
+            addXp(50, "Focus Session Complete");
+            alert("Focus session complete! +50 XP 🎉");
           }
         }, 1000);
       }
@@ -760,7 +959,7 @@
         filter.connect(audioCtx.destination);
         noiseNode.start();
         btn.innerText = "Stop";
-        showToast("Rain Audio Playing 🌧️");
+        showToast("Rain Sound Playing 🌧️");
       } else {
         audioCtx.close();
         audioCtx = null;
@@ -769,7 +968,7 @@
       }
     }
 
-    // 8. TASKS
+    // 13. TASKS
     let tasks = JSON.parse(localStorage.getItem('futoria_tasks')) || [
       { id: 1, title: "Pure Maths Integration 2023", date: "Today", icon: "📐" },
       { id: 2, title: "Physics Gravitational Field", date: "Tomorrow", icon: "⚡" }
@@ -783,7 +982,7 @@
         d.innerHTML = `
           <div class="task-top"><span>${t.icon}</span><span class="task-close" onclick="delTask(${t.id})">✕</span></div>
           <div class="task-title">${t.title}</div>
-          <div style="font-size:11px; color:#71717a;">${t.date}</div>
+          <div style="font-size:11px; color:var(--text-muted);">${t.date}</div>
         `;
         box.appendChild(d);
       });
@@ -795,49 +994,31 @@
       if (val && val.trim()) {
         tasks.push({ id: Date.now(), title: val.trim(), date: "Upcoming", icon: "📚" });
         renderTasks();
-        showToast("Task added!");
+        addXp(15, "Task Added");
       }
     }
-    function delTask(id) { tasks = tasks.filter(x => x.id !== id); renderTasks(); showToast("Task removed"); }
+    function delTask(id) { tasks = tasks.filter(x => x.id !== id); renderTasks(); }
 
-    // 9. MCQ QUIZ
+    // 14. MCQ QUIZ
     const quizBank = [
       {
         sub: "PHYSICS",
         q: "වස්තුවක් u ප්‍රවේගයෙන් සිරස්ව ඉහළට දැමූ විට එහි උපරිම උස කුමක්ද?",
         options: ["u / g", "u² / 2g", "2u / g", "u² / g"],
-        correct: 1,
-        exp: "v² = u² - 2gs. උපරිම උසේදී v = 0 බැවින්, s = u² / 2g වේ."
+        correct: 1
       },
       {
         sub: "COMBINED MATHS",
         q: "d/dx (sin² x) හි අවකලනය කුමක්ද?",
         options: ["cos² x", "2 sin x", "sin 2x", "2 cos x"],
-        correct: 2,
-        exp: "2 sin x . cos x = sin 2x වේ."
-      },
-      {
-        sub: "CHEMISTRY",
-        q: "පරිපූර්ණ වායු සමීකරණයේ R හි SI ඒකකය කුමක්ද?",
-        options: ["J mol⁻¹ K⁻¹", "N m K", "cal mol⁻¹", "L atm K⁻¹"],
-        correct: 0,
-        exp: "R = PV / nT. ඒකකය Joules per mole per Kelvin (J mol⁻¹ K⁻¹)."
-      },
-      {
-        sub: "ICT",
-        q: "පහත ඒවායින් Class C IP ලිපිනයක් වන්නේ කුමක්ද?",
-        options: ["10.0.0.1", "172.16.0.1", "192.168.1.1", "224.0.0.1"],
-        correct: 2,
-        exp: "Class C පරාසය 192.0.0.0 සිට 223.255.255.255 දක්වා වේ."
+        correct: 2
       }
     ];
-
     let currentQ = 0, score = 0, totalAnswered = 0;
     function loadNextQuestion() {
       const q = quizBank[currentQ];
       document.getElementById('quizSubjectTag').innerText = q.sub + " MODULE";
       document.getElementById('quizQuestion').innerText = q.q;
-      document.getElementById('quizExplanation').style.display = 'none';
 
       const optBox = document.getElementById('quizOptions');
       optBox.innerHTML = '';
@@ -845,95 +1026,64 @@
         const b = document.createElement('button');
         b.className = 'quiz-opt-btn';
         b.innerText = `${idx + 1}.  ${opt}`;
-        b.onclick = () => checkAnswer(idx, b);
+        b.onclick = () => {
+          totalAnswered++;
+          if (idx === q.correct) {
+            b.classList.add('correct');
+            score++;
+            addXp(30, "MCQ Correct");
+          } else {
+            b.classList.add('wrong');
+          }
+          document.querySelectorAll('.quiz-opt-btn').forEach(btn => btn.disabled = true);
+          document.getElementById('quizScoreText').innerText = `${score}/${totalAnswered}`;
+        };
         optBox.appendChild(b);
       });
       currentQ = (currentQ + 1) % quizBank.length;
     }
 
-    function checkAnswer(chosen, btn) {
-      const q = quizBank[(currentQ - 1 + quizBank.length) % quizBank.length];
-      const buttons = document.querySelectorAll('.quiz-opt-btn');
-      buttons.forEach(b => b.disabled = true);
-      totalAnswered++;
-
-      if (chosen === q.correct) {
-        btn.classList.add('correct');
-        score++;
-        showToast("Correct Answer! 🎉");
-      } else {
-        btn.classList.add('wrong');
-        buttons[q.correct].classList.add('correct');
-        showToast("Incorrect!");
-      }
-      document.getElementById('quizScoreText').innerText = `${score}/${totalAnswered}`;
-      const exp = document.getElementById('quizExplanation');
-      exp.innerText = "💡 පැහැදිලි කිරීම: " + q.exp;
-      exp.style.display = 'block';
-    }
-
-    // 10. SOLVERS
+    // 15. SOLVERS
     function solveQuadratic() {
       const a = parseFloat(document.getElementById('quadA').value);
       const b = parseFloat(document.getElementById('quadB').value);
       const c = parseFloat(document.getElementById('quadC').value);
       const res = document.getElementById('quadResult');
-
-      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
-        res.innerText = "Enter valid a, b, c (a ≠ 0).";
-        return;
-      }
-      const disc = b * b - 4 * a * c;
-      if (disc > 0) {
-        const x1 = ((-b + Math.sqrt(disc)) / (2 * a)).toFixed(2);
-        const x2 = ((-b - Math.sqrt(disc)) / (2 * a)).toFixed(2);
-        res.innerText = `Roots: x₁ = ${x1} , x₂ = ${x2}`;
-      } else if (disc === 0) {
-        res.innerText = `Root: x = ${(-b / (2 * a)).toFixed(2)}`;
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) { res.innerText = "Enter valid a, b, c."; return; }
+      const d = b * b - 4 * a * c;
+      if (d >= 0) {
+        res.innerText = `Roots: x₁ = ${((-b + Math.sqrt(d))/(2*a)).toFixed(2)} , x₂ = ${((-b - Math.sqrt(d))/(2*a)).toFixed(2)}`;
       } else {
-        const r = (-b / (2 * a)).toFixed(2);
-        const im = (Math.sqrt(-disc) / (2 * a)).toFixed(2);
-        res.innerText = `Complex: ${r} ± ${im}i`;
+        res.innerText = `Complex Roots: ${(-b/(2*a)).toFixed(2)} ± ${(Math.sqrt(-d)/(2*a)).toFixed(2)}i`;
       }
+      addXp(10, "Solver Used");
     }
 
     function solveKinematics() {
       const u = parseFloat(document.getElementById('initU').value);
       const a = parseFloat(document.getElementById('accA').value);
       const t = parseFloat(document.getElementById('timeT').value);
-      const res = document.getElementById('motionResult');
-
-      if (isNaN(u) || isNaN(a) || isNaN(t)) {
-        res.innerText = "Enter valid values.";
-        return;
-      }
-      const v = (u + a * t).toFixed(2);
-      const s = (u * t + 0.5 * a * t * t).toFixed(2);
-      res.innerText = `v = ${v} m/s | s = ${s} m`;
+      if (isNaN(u) || isNaN(a) || isNaN(t)) return;
+      document.getElementById('motionResult').innerText = `v = ${(u + a*t).toFixed(2)} m/s | s = ${(u*t + 0.5*a*t*t).toFixed(2)} m`;
+      addXp(10, "Physics Solved");
     }
 
-    // 11. FORMULA VAULT
+    // 16. FORMULA VAULT
     const formulas = {
       math: [
         { title: "Sin Addition", f: "sin(A ± B) = sinA cosB ± cosA sinB" },
-        { title: "Cos Addition", f: "cos(A ± B) = cosA cosB ∓ sinA sinB" },
-        { title: "Integration by Parts", f: "∫ u dv = uv - ∫ v du" },
-        { title: "Derivative", f: "d/dx(tan x) = sec² x" }
+        { title: "Integration by Parts", f: "∫ u dv = uv - ∫ v du" }
       ],
       phy: [
         { title: "SHM Time Period", f: "T = 2π √(l / g)" },
-        { title: "Doppler Effect", f: "f' = f [v ± v_o] / [v ∓ v_s]" },
-        { title: "Electric Field", f: "E = Q / (4πε₀r²)" },
-        { title: "Newton's 2nd Law", f: "F = dp/dt = ma" }
+        { title: "Doppler Effect", f: "f' = f [v ± v_o] / [v ∓ v_s]" }
       ],
       chem: [
         { title: "Ideal Gas", f: "P V = n R T" },
-        { title: "Equilibrium", f: "Kc = [C]^c [D]^d / ([A]^a [B]^b)" },
         { title: "pH Formula", f: "pH = -log₁₀[H⁺]" }
       ],
       ict: [
         { title: "De Morgan 1", f: "(A . B)' = A' + B'" },
-        { title: "De Morgan 2", f: "(A + B)' = A' . B'" },
         { title: "SQL Select", f: "SELECT col FROM tab WHERE cond;" }
       ]
     };
@@ -941,7 +1091,6 @@
     function filterVault(subject) {
       document.querySelectorAll('.v-btn').forEach(b => b.classList.remove('active'));
       event.target.classList.add('active');
-
       const box = document.getElementById('formulaContainer');
       box.innerHTML = '';
       formulas[subject].forEach(item => {
@@ -952,7 +1101,7 @@
       });
     }
 
-    // 12. EXAM COUNTDOWN
+    // 17. EXAM COUNTDOWN
     function calcCountdown() {
       const diff = new Date("2026-11-25").getTime() - new Date().getTime();
       const days = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
