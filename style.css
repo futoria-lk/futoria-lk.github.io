@@ -6,9 +6,11 @@
 }
 
 body {
-  background: #ebebeb;
-  background-image: radial-gradient(circle at top right, #f7f7f7, #dcdcdc);
-  color: #111111;
+  background: #0f0f11;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(255, 255, 255, 0.03) 0px, transparent 50%);
+  color: #f1f1f1;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -16,30 +18,30 @@ body {
   padding: 20px;
 }
 
-/* Wrapper Dashboard Frame */
+/* Outer Glass Container */
 .dashboard-container {
   width: 100%;
-  max-width: 1400px;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border-radius: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.08);
+  max-width: 1440px;
+  background: rgba(22, 22, 26, 0.85);
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
   display: grid;
   grid-template-columns: 260px 1fr;
-  min-height: 90vh;
+  min-height: 92vh;
   overflow: hidden;
 }
 
 /* SIDEBAR */
 .sidebar {
-  background: rgba(255, 255, 255, 0.5);
-  border-right: 1px solid rgba(0, 0, 0, 0.05);
-  padding: 35px 25px;
+  background: rgba(15, 15, 18, 0.6);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 35px 22px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 28px;
 }
 
 .brand {
@@ -49,15 +51,15 @@ body {
 }
 
 .brand-icon {
-  background: #111;
-  color: #fff;
+  background: #fff;
+  color: #000;
   width: 36px;
   height: 36px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-weight: 800;
 }
 
 .brand h2 {
@@ -69,7 +71,7 @@ body {
 .side-nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .nav-item {
@@ -78,22 +80,22 @@ body {
   gap: 14px;
   padding: 12px 16px;
   text-decoration: none;
-  color: #666;
+  color: #888;
   font-weight: 600;
   font-size: 14px;
   border-radius: 14px;
-  transition: all 0.2s ease;
+  transition: 0.2s ease;
 }
 
 .nav-item:hover, .nav-item.active {
-  background: #111;
-  color: #fff;
+  background: #ffffff;
+  color: #000000;
 }
 
 .section-title {
   font-size: 11px;
   font-weight: 700;
-  color: #999;
+  color: #666;
   letter-spacing: 1.5px;
   margin-bottom: 12px;
 }
@@ -103,9 +105,17 @@ body {
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  color: #555;
-  padding: 6px 0;
+  color: #aaa;
+  padding: 8px 10px;
   font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tag-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
 }
 
 .dot {
@@ -113,13 +123,30 @@ body {
   height: 8px;
   border-radius: 50%;
 }
-.dot.math { background: #000; }
-.dot.phy { background: #888; }
-.dot.chem { background: #bbb; }
-.dot.ict { background: #333; }
+.dot.math { background: #3b82f6; }
+.dot.phy { background: #ec4899; }
+.dot.chem { background: #10b981; }
+.dot.ict { background: #f59e0b; }
 
-.sidebar-footer {
-  margin-top: auto;
+.countdown-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.countdown-box small {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.countdown-box h3 {
+  font-size: 20px;
+  margin-top: 5px;
+  color: #fff;
 }
 
 /* MAIN CONTENT */
@@ -128,24 +155,22 @@ body {
   overflow-y: auto;
 }
 
-/* TOP BAR */
 .top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .welcome-text h1 {
   font-size: 28px;
   font-weight: 800;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
 }
 
 .welcome-text p {
   color: #777;
   font-size: 14px;
-  margin-top: 4px;
 }
 
 .header-actions {
@@ -155,8 +180,8 @@ body {
 }
 
 .btn-create {
-  background: #111;
-  color: #fff;
+  background: #ffffff;
+  color: #000;
   border: none;
   padding: 12px 22px;
   border-radius: 14px;
@@ -167,49 +192,47 @@ body {
 
 .btn-create:hover {
   transform: translateY(-2px);
-  background: #333;
+  background: #e2e2e2;
 }
 
 .profile-badge {
   width: 44px;
   height: 44px;
-  background: #111;
-  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 14px;
 }
 
 /* BENTO GRID */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 20px;
 }
 
-/* CARD BASE */
 .card {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
   padding: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
   position: relative;
-  transition: transform 0.2s ease;
+  transition: 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
 .card-header h3 {
@@ -217,18 +240,27 @@ body {
   font-weight: 700;
 }
 
-/* 1. OVERALL STATS (DARK CARD) */
-.dark-card {
-  background: #111111;
-  color: #ffffff;
+.card-subtitle {
+  font-size: 11px;
+  color: #777;
 }
 
-.dark-card .card-header h3 {
-  color: #fff;
+/* STATS CARD */
+.dark-card {
+  background: #000000;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.badge-dark {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .main-stat h2 {
-  font-size: 42px;
+  font-size: 44px;
   font-weight: 800;
   line-height: 1;
 }
@@ -242,68 +274,64 @@ body {
 .stat-mini-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 8px;
 }
 
 .mini-card {
-  background: #1e1e1e;
-  border-radius: 16px;
-  padding: 14px 8px;
+  background: #141416;
+  border-radius: 14px;
+  padding: 12px 6px;
   text-align: center;
 }
 
 .mini-card h4 {
-  font-size: 18px;
+  font-size: 16px;
   margin: 4px 0 2px;
 }
 
 .mini-card p {
-  font-size: 11px;
-  color: #888;
+  font-size: 10px;
+  color: #777;
 }
 
-/* 2. GRAPH CARD */
-.legend {
+/* GRAPH CARD */
+.graph-card {
+  grid-column: span 2;
+}
+
+.chart-toggles {
   display: flex;
-  gap: 14px;
-  font-size: 12px;
-  color: #666;
-  margin-top: 5px;
+  gap: 6px;
 }
 
-.badge {
-  background: #111;
-  color: #fff;
-  font-size: 11px;
-  padding: 4px 8px;
-  border-radius: 8px;
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  color: #aaa;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 12px;
   font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.graph-svg-container {
-  margin-top: 15px;
+.toggle-btn.active, .toggle-btn:hover {
+  background: #ffffff;
+  color: #000;
 }
 
-.line-chart {
+.chart-wrapper {
+  height: 200px;
   width: 100%;
-  height: 90px;
 }
 
-.graph-days {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #888;
-  font-weight: 600;
-  padding: 0 5px;
-}
-
-/* 3. CIRCULAR PROGRESS */
+/* CIRCLE PROGRESS */
 .circle-box {
   position: relative;
-  width: 130px;
-  height: 130px;
-  margin: 0 auto;
+  width: 120px;
+  height: 120px;
+  margin: 10px auto;
 }
 
 .radial-svg {
@@ -314,18 +342,18 @@ body {
 
 .circle-bg {
   fill: none;
-  stroke: #e5e5e5;
+  stroke: rgba(255, 255, 255, 0.08);
   stroke-width: 9;
 }
 
 .circle-progress {
   fill: none;
-  stroke: #111;
+  stroke: #ffffff;
   stroke-width: 9;
   stroke-dasharray: 251.2;
-  stroke-dashoffset: 70;
+  stroke-dashoffset: 251.2;
   stroke-linecap: round;
-  transition: stroke-dashoffset 1s ease;
+  transition: stroke-dashoffset 0.6s ease;
 }
 
 .circle-text {
@@ -349,25 +377,34 @@ body {
 .circle-sub {
   text-align: center;
   font-size: 12px;
-  color: #666;
-  margin-top: 10px;
+  color: #777;
 }
 
-/* 4. POMODORO TIMER */
-.timer-card {
-  text-align: center;
-  grid-column: span 1;
+/* TIMER CARD */
+.timer-mode-pills {
+  display: flex;
+  gap: 6px;
 }
 
-.status-indicator {
+.mode-pill {
   font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  color: #999;
+}
+
+.mode-pill.active {
+  background: #fff;
+  color: #000;
   font-weight: 700;
-  color: #27ae60;
 }
 
 .timer-display h1 {
   font-size: 54px;
   font-weight: 800;
+  text-align: center;
   margin: 15px 0 20px;
   letter-spacing: -2px;
 }
@@ -379,8 +416,8 @@ body {
 }
 
 .btn-ctrl {
-  background: #111;
-  color: #fff;
+  background: #fff;
+  color: #000;
   border: none;
   padding: 10px 18px;
   border-radius: 12px;
@@ -389,66 +426,121 @@ body {
 }
 
 .btn-ctrl.secondary {
-  background: #777;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
 }
 
 .btn-ctrl.outline {
   background: transparent;
-  border: 1px solid #111;
-  color: #111;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
 }
 
-/* 5. TASKS LIST (WIDE CARD) */
+/* GOALS LIST */
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.goal-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.goal-item input {
+  accent-color: #ffffff;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.goal-item.done span {
+  text-decoration: line-through;
+  color: #666;
+}
+
+.tag-count {
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+/* NOTES */
+.notes-card textarea {
+  width: 100%;
+  height: 130px;
+  background: transparent;
+  border: none;
+  color: #ddd;
+  resize: none;
+  font-size: 13px;
+  outline: none;
+  line-height: 1.6;
+}
+
+.auto-save-tag {
+  font-size: 11px;
+  color: #10b981;
+}
+
+/* TASK KANBAN */
 .tasks-card-wide {
-  grid-column: span 2;
+  grid-column: span 3;
 }
 
 .btn-add-inline {
   background: transparent;
-  border: 1px dashed #444;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: #ccc;
   padding: 6px 14px;
   border-radius: 10px;
   cursor: pointer;
-  font-weight: 600;
+  font-size: 12px;
 }
 
 .task-cards-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  margin-top: 10px;
+  margin-top: 15px;
 }
 
 .task-item {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   padding: 16px;
-  border-radius: 18px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 110px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
 }
 
 .task-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-}
-
-.task-icon {
-  font-size: 18px;
 }
 
 .task-close {
   cursor: pointer;
-  color: #aaa;
-  font-weight: 700;
+  color: #666;
 }
 
 .task-close:hover {
-  color: #ff3333;
+  color: #ef4444;
 }
 
 .task-title {
@@ -459,22 +551,13 @@ body {
 
 .task-footer {
   font-size: 11px;
-  color: #888;
-  font-weight: 600;
+  color: #777;
 }
 
-/* Responsive adjustments */
 @media (max-width: 1050px) {
-  .dashboard-container {
-    grid-template-columns: 1fr;
-  }
-  .sidebar {
-    display: none;
-  }
-  .bento-grid {
-    grid-template-columns: 1fr;
-  }
-  .tasks-card-wide {
-    grid-column: span 1;
-  }
+  .dashboard-container { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .graph-card, .tasks-card-wide { grid-column: span 1; }
+  .task-cards-list { grid-template-columns: 1fr 1fr; }
 }
