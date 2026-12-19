@@ -78,6 +78,86 @@ timerReset?.addEventListener("click", () => {
 
 renderTimer();
 
+// Study Planner (localStorage)
+const PLANNER_KEY = "futoria-study-plans";
+const plannerForm = document.getElementById("plannerForm");
+const plannerList = document.getElementById("plannerList");
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+let plans = [];
+try {
+  plans = JSON.parse(localStorage.getItem(PLANNER_KEY) || "[]");
+  if (!Array.isArray(plans)) plans = [];
+} catch {
+  plans = [];
+}
+
+function savePlans() {
+  localStorage.setItem(PLANNER_KEY, JSON.stringify(plans));
+}
+
+function renderPlans() {
+  if (!plannerList) return;
+  if (plans.length === 0) {
+    plannerList.innerHTML = `<p class="meta" style="margin:0.25rem 0;">No study tasks yet. Add your first session above.</p>`;
+    return;
+  }
+  plannerList.innerHTML = plans
+    .map(
+      (p, i) => `
+      <div class="plan-item ${p.done ? "done" : ""}">
+        <div class="plan-meta">
+          <strong>${escapeHtml(p.task)}</strong>
+          <span class="plan-badge">${escapeHtml(p.subject)} &bull; ${escapeHtml(p.time)}</span>
+        </div>
+        <div class="plan-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="toggle" data-index="${i}">${p.done ? "Undo" : "Done"}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="delete" data-index="${i}">Delete</button>
+        </div>
+      </div>`
+    )
+    .join("");
+}
+
+plannerList?.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const idx = Number(btn.dataset.index);
+  if (!Number.isInteger(idx) || !plans[idx]) return;
+  if (btn.dataset.action === "toggle") {
+    plans[idx].done = !plans[idx].done;
+    savePlans();
+    renderPlans();
+  } else if (btn.dataset.action === "delete") {
+    plans.splice(idx, 1);
+    savePlans();
+    renderPlans();
+  }
+});
+
+plannerForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const subject = document.getElementById("planSubject")?.value || "Combined Maths";
+  const task = document.getElementById("planTask")?.value.trim();
+  const time = document.getElementById("planTime")?.value.trim();
+  if (!task || !time) return;
+  plans.unshift({ subject, task, time, done: false });
+  savePlans();
+  renderPlans();
+  plannerForm.reset();
+  showToast("Study task added.");
+});
+
+renderPlans();
+
 // Auth modal (demo / localStorage)
 const authModal = document.getElementById("authModal");
 const openLoginBtn = document.getElementById("openLoginBtn");
