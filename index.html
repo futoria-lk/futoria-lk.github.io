@@ -13,6 +13,7 @@
       <nav class="nav">
         <a href="#subjects">A/L Subjects</a>
         <a href="#study-tools">Study Tools</a>
+        <a href="#study-planner">Planner</a>
         <a href="#online-tools">Free Tools</a>
         <a href="#resources">Resources</a>
       </nav>
@@ -30,11 +31,11 @@
       <p class="eyebrow">WELCOME TO THE FUTURE</p>
       <h1>Learn Anything.<br />Achieve Everything.</h1>
       <p class="subtitle">
-        One platform for G.C.E. Advanced Level subjects, active recall workflows, free browser utilities, and curated study resources.
+        One platform for G.C.E. Advanced Level subjects, active recall workflows, daily study plans, free browser utilities, and curated resources.
       </p>
       <div class="hero-actions">
         <a href="#subjects" class="btn btn-primary">Explore FUTORIA &#8599;</a>
-        <a href="#resources" class="btn btn-ghost">Open Resources</a>
+        <a href="#study-planner" class="btn btn-ghost">Open Planner</a>
       </div>
     </section>
 
@@ -91,6 +92,27 @@
           <p>Track sign errors, unit conversions, and MCQ traps before timed revisions.</p>
           <button class="btn btn-primary btn-sm" type="button" data-toast="Ready to review mistakes.">Open Checklist</button>
         </article>
+      </div>
+    </section>
+
+    <section id="study-planner" class="section">
+      <div class="section-head">
+        <h2>Study Planner</h2>
+        <span class="meta">Daily Schedule</span>
+      </div>
+      <div class="glass planner-box">
+        <form id="plannerForm" class="planner-form">
+          <select id="planSubject" aria-label="Subject">
+            <option value="Combined Maths">Combined Maths</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="ICT">ICT</option>
+          </select>
+          <input id="planTask" type="text" placeholder="e.g., Organic mechanisms / Past paper 2023" required />
+          <input id="planTime" type="text" placeholder="e.g., 7:00 PM - 9:00 PM" required />
+          <button type="submit" class="btn btn-primary btn-sm">Add Plan</button>
+        </form>
+        <div id="plannerList" class="planner-list"></div>
       </div>
     </section>
 
