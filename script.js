@@ -77,6 +77,8 @@ timerReset?.addEventListener("click", () => {
 });
 
 renderTimer();
+
+// Auth modal (demo / localStorage)
 const authModal = document.getElementById("authModal");
 const openLoginBtn = document.getElementById("openLoginBtn");
 const closeLoginBtn = document.getElementById("closeLoginBtn");
@@ -96,7 +98,7 @@ function openAuth() {
   if (saved) {
     localStorage.removeItem(AUTH_KEY);
     syncAuthButton();
-    if (typeof showToast === "function") showToast("Signed out.");
+    showToast("Signed out.");
     return;
   }
   authModal?.classList.add("open");
@@ -115,6 +117,12 @@ authModal?.addEventListener("click", (e) => {
   if (e.target === authModal) closeAuth();
 });
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && authModal?.classList.contains("open")) {
+    closeAuth();
+  }
+});
+
 loginForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   const email = document.getElementById("authEmail")?.value.trim();
@@ -122,14 +130,14 @@ loginForm?.addEventListener("submit", (e) => {
   localStorage.setItem(AUTH_KEY, email);
   syncAuthButton();
   closeAuth();
-  if (typeof showToast === "function") showToast(`Signed in as ${email}`);
+  showToast(`Signed in as ${email}`);
 });
 
 googleDemoBtn?.addEventListener("click", () => {
   localStorage.setItem(AUTH_KEY, "student@futoria.lk");
   syncAuthButton();
   closeAuth();
-  if (typeof showToast === "function") showToast("Signed in with Google (demo).");
+  showToast("Signed in with Google (demo).");
 });
 
 syncAuthButton();
