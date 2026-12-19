@@ -17,7 +17,2169 @@
       --sidebar-bg: rgba(12, 12, 15, 0.75);
       --card-bg: rgba(255, 255, 255, 0.03);
       --card-border: rgba(255, 255, 255, 0.07);
-      --card-hover: rgba(255, 255, 255, 0.15);
+      --card-hover: rgba(255, 255, 255, 0.15);<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FUTORIA | Advanced Level Ultimate Academic Platform</title>
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js for Interactive Study Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME DEFINITIONS (Bento Glassmorphism Theme)
+       ========================================================================== */
+    :root {
+      --bg: #070709;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+                          radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+      --container-bg: rgba(18, 18, 22, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-hover: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --text-main: #f4f4f7;
+      --text-muted: #8e8e9f;
+      --accent: #ffffff;
+      --accent-glow: rgba(255, 255, 255, 0.18);
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --glass-blur: blur(20px);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #eef0f4;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(0, 0, 0, 0.03) 0%, transparent 40%),
+                          radial-gradient(circle at 85% 85%, rgba(0, 0, 0, 0.02) 0%, transparent 40%);
+      --container-bg: rgba(255, 255, 255, 0.92);
+      --card-bg: rgba(0, 0, 0, 0.03);
+      --card-hover: rgba(0, 0, 0, 0.06);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --text-main: #0c0c0e;
+      --text-muted: #646473;
+      --accent: #111113;
+      --accent-glow: rgba(0, 0, 0, 0.12);
+      --danger: #dc2626;
+      --success: #059669;
+      --warning: #d97706;
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 100px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* Cyber Intro Screen */
+    #cyber-intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #050507;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .intro-logo {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: 12px;
+      color: #fff;
+      text-transform: uppercase;
+      animation: pulseGlow 1.8s infinite alternate;
+    }
+    .intro-sub {
+      font-size: 0.9rem;
+      letter-spacing: 4px;
+      color: #888;
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+    .intro-bar {
+      width: 180px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 24px;
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+    .intro-bar::after {
+      content: '';
+      position: absolute;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      animation: barLoad 1.4s ease forwards;
+    }
+    @keyframes barLoad {
+      to { left: 0%; }
+    }
+    @keyframes pulseGlow {
+      from { text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+      to { text-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.4); }
+    }
+
+    /* Main Container */
+    .app-wrapper {
+      width: 100%;
+      max-width: 1260px;
+      background: var(--container-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      background: var(--text-main);
+      color: var(--bg);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .brand-text h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Language Switcher Buttons */
+    .lang-switcher {
+      display: flex;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .lang-btn.active {
+      background: var(--text-main);
+      color: var(--bg);
+    }
+
+    /* Theme Toggle & Stats Pill */
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .icon-btn:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .xp-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: var(--radius-lg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .nav-tab:hover {
+      color: var(--text-main);
+      background: var(--card-hover);
+    }
+    .nav-tab.active {
+      background: var(--text-main);
+      color: var(--bg);
+      border-color: var(--text-main);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    /* ==========================================================================
+       TAB SECTIONS & BENTO GRID LAYOUTS
+       ========================================================================== */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .bento-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    [data-theme="light"] .bento-card:hover {
+      border-color: rgba(0, 0, 0, 0.16);
+    }
+
+    /* Common Card Headers */
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .card-head h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: var(--card-hover);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      color: var(--text-muted);
+    }
+
+    /* Dashboard Specific Elements */
+    .col-8 { grid-column: span 8; }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    .hero-stat-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    [data-theme="light"] .hero-stat-card {
+      background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.01) 100%);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .countdown-box {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .countdown-unit {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 65px;
+    }
+    .countdown-unit span {
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      display: block;
+    }
+    .countdown-unit label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Pomodoro Timer */
+    .timer-display {
+      font-size: 3.2rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+      margin: 16px 0;
+      letter-spacing: 2px;
+    }
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      background: var(--text-main);
+      color: var(--bg);
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+    .btn-secondary:hover {
+      background: var(--card-hover);
+    }
+
+    /* Tasks / Checklist */
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      transition: var(--transition);
+    }
+    .task-item:hover {
+      background: var(--card-hover);
+    }
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .task-checkbox {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       SHORT NOTES VAULT (ALL UNITS)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--text-main);
+      background: var(--card-hover);
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: var(--radius-lg);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--text-main);
+      background: var(--card-hover);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .note-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .note-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--text-main);
+    }
+    .note-subject-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .tag-maths { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .tag-physics { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+    .tag-chemistry { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
+    .tag-ict { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+
+    .note-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .note-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Modal for Reader */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       PAST PAPERS ARCHIVE (2000 - 2025)
+       ========================================================================== */
+    .papers-table-wrapper {
+      overflow-x: auto;
+    }
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .paper-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+    }
+    .paper-card:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+    .paper-year {
+      font-size: 1.3rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .paper-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .paper-btn {
+      padding: 8px;
+      font-size: 0.78rem;
+      text-align: center;
+      background: var(--card-hover);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .paper-btn:hover {
+      background: var(--text-main);
+      color: var(--bg);
+    }
+    .marking-btn {
+      grid-column: span 2;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #10b981;
+    }
+    .marking-btn:hover {
+      background: #10b981;
+      color: #000;
+    }
+
+    /* ==========================================================================
+       QUIZ / MCQ ARENA
+       ========================================================================== */
+    .quiz-question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .quiz-opt {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .quiz-opt:hover {
+      background: var(--card-hover);
+      border-color: var(--text-main);
+    }
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ==========================================================================
+       FLASHCARDS 3D FLIP
+       ========================================================================== */
+    .flashcard-scene {
+      perspective: 1000px;
+      min-height: 220px;
+      cursor: pointer;
+    }
+    .flashcard {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: var(--radius-lg);
+    }
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+      background: var(--card-hover);
+      border-color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       CALCULATORS & FORMULA VAULT
+       ========================================================================== */
+    .calc-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .calc-input-group label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .calc-input {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       CODE RUNNER
+       ========================================================================== */
+    .code-editor {
+      width: 100%;
+      height: 180px;
+      background: #09090d;
+      color: #38bdf8;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .code-preview {
+      width: 100%;
+      height: 180px;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .app-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .app-footer .creator-tag {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--container-bg);
+      backdrop-filter: var(--glass-blur);
+      border-top: 1px solid var(--card-border);
+      padding: 8px 12px;
+      z-index: 9998;
+      justify-content: space-around;
+    }
+    .mob-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .mob-tab-btn.active {
+      color: var(--text-main);
+    }
+    .mob-tab-btn i {
+      font-size: 1.1rem;
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 900px) {
+      .col-8, .col-4, .col-6 { grid-column: span 12; }
+      .app-wrapper { padding: 20px 16px; }
+      .mobile-nav { display: flex; }
+      body { padding-bottom: 90px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cyber Intro Splash Screen -->
+  <div id="cyber-intro">
+    <div class="intro-logo">FUTORIA</div>
+    <div class="intro-sub">A/L Academic Engine & Resource Vault</div>
+    <div class="intro-bar"></div>
+  </div>
+
+  <!-- Note Reader Modal -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeNoteModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalSubjectTag" class="note-subject-tag tag-maths" style="margin-top: 8px;">Subject</div>
+      <h2 id="modalNoteTitle" style="font-size: 1.4rem; margin: 10px 0;">Unit Title</h2>
+      <div id="modalNoteBody" style="line-height: 1.7; color: var(--text-muted); font-size: 0.95rem; white-space: pre-line;">
+        Full Unit Notes Content...
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <div class="app-wrapper">
+
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand-section">
+        <div class="brand-logo">F</div>
+        <div class="brand-text">
+          <h1>FUTORIA</h1>
+          <p id="sub-header-text">G.C.E. A/L Ultimate Academic Super-App</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Multi-Language Selector -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" onclick="setLanguage('si')">සිංහල</button>
+          <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+        </div>
+
+        <!-- XP Level Pill -->
+        <div class="xp-pill">
+          <i class="fa-solid fa-bolt" style="color:#eab308;"></i>
+          <span id="userLevelText">Level 1</span>
+          <span style="color:var(--text-muted); font-size:0.75rem;">(<span id="userXp">120</span> XP)</span>
+        </div>
+
+        <!-- Dark/Light Mode Switcher -->
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme" id="themeBtn">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" onclick="switchTab('dashboard')"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="tab_dashboard">Dashboard</span></button>
+      <button class="nav-tab" onclick="switchTab('shortnotes')"><i class="fa-solid fa-book-open"></i> <span data-i18n="tab_notes">Short Notes (All Units)</span></button>
+      <button class="nav-tab" onclick="switchTab('pastpapers')"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="tab_papers">Past Papers (2000-2025)</span></button>
+      <button class="nav-tab" onclick="switchTab('quiz')"><i class="fa-solid fa-brain"></i> <span data-i18n="tab_quiz">MCQ Arena</span></button>
+      <button class="nav-tab" onclick="switchTab('vault')"><i class="fa-solid fa-square-root-variable"></i> <span data-i18n="tab_vault">Formula Vault</span></button>
+      <button class="nav-tab" onclick="switchTab('flashcards')"><i class="fa-solid fa-layer-group"></i> <span data-i18n="tab_cards">Flashcards</span></button>
+      <button class="nav-tab" onclick="switchTab('calcs')"><i class="fa-solid fa-calculator"></i> <span data-i18n="tab_calcs">Calculators</span></button>
+      <button class="nav-tab" onclick="switchTab('converter')"><i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-i18n="tab_converter">Converter</span></button>
+      <button class="nav-tab" onclick="switchTab('code')"><i class="fa-solid fa-code"></i> <span data-i18n="tab_code">Code Runner</span></button>
+    </nav>
+
+    <!-- ==========================================================================
+         TAB 1: DASHBOARD
+         ========================================================================== -->
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="bento-grid">
+        
+        <!-- Hero Overview Card -->
+        <div class="bento-card hero-stat-card col-8">
+          <div class="card-head">
+            <div>
+              <span class="card-badge" data-i18n="al_target">A/L EXAM TARGET 2026</span>
+              <h2 style="font-size:1.6rem; font-weight:800; margin-top:8px;" data-i18n="welcome_title">Welcome back, Scholar</h2>
+              <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;" data-i18n="welcome_sub">Consistent daily problem solving is the key to island rank.</p>
+            </div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-unit"><span id="cd-days">184</span><label data-i18n="days">Days</label></div>
+            <div class="countdown-unit"><span id="cd-hours">14</span><label data-i18n="hours">Hours</label></div>
+            <div class="countdown-unit"><span id="cd-mins">32</span><label data-i18n="mins">Mins</label></div>
+            <div class="countdown-unit"><span id="cd-secs">08</span><label data-i18n="secs">Secs</label></div>
+          </div>
+        </div>
+
+        <!-- Pomodoro Study Timer -->
+        <div class="bento-card col-4">
+          <div class="card-head">
+            <h3 data-i18n="pomo_title"><i class="fa-solid fa-clock"></i> Focus Pomodoro</h3>
+            <button class="icon-btn" style="width:32px; height:32px;" onclick="toggleRainSound()" title="Ambient Rain Audio"><i class="fa-solid fa-cloud-rain" id="rainIcon"></i></button>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="btn" onclick="toggleTimer()" id="timerToggleBtn"><i class="fa-solid fa-play"></i> <span data-i18n="start">Start</span></button>
+            <button class="btn btn-secondary" onclick="resetTimer()"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Study Analytics Chart -->
+        <div class="bento-card col-8">
+          <div class="card-head">
+            <h3 data-i18n="analytics_title"><i class="fa-solid fa-chart-line"></i> Study Performance Analytics</h3>
+            <div style="display:flex; gap:6px;">
+              <button class="filter-btn active" onclick="updateChartRange('week')" data-i18n="week">Week</button>
+              <button class="filter-btn" onclick="updateChartRange('month')" data-i18n="month">Month</button>
+            </div>
+          </div>
+          <div style="height: 220px; width: 100%;">
+            <canvas id="studyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Quick Syllabus Tasks -->
+        <div class="bento-card col-4">
+          <div class="card-head">
+            <h3 data-i18n="tasks_title"><i class="fa-solid fa-list-check"></i> Study Checklist</h3>
+            <button class="btn-secondary" style="padding:4px 8px; font-size:0.75rem; border-radius:var(--radius-sm);" onclick="addNewTask()">+ Add</button>
+          </div>
+          <div id="taskList">
+            <div class="task-item">
+              <div class="task-left">
+                <input type="checkbox" class="task-checkbox" onchange="completeTask(this)" />
+                <span style="font-size:0.85rem;">Combined Maths Integration Paper</span>
+              </div>
+            </div>
+            <div class="task-item">
+              <div class="task-left">
+                <input type="checkbox" class="task-checkbox" onchange="completeTask(this)" />
+                <span style="font-size:0.85rem;">Physics Electronics Logic Gates</span>
+              </div>
+            </div>
+            <div class="task-item">
+              <div class="task-left">
+                <input type="checkbox" class="task-checkbox" onchange="completeTask(this)" />
+                <span style="font-size:0.85rem;">Chemistry Organic Reaction Conversions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 2: SHORT NOTES (ALL UNITS FOR 4 SUBJECTS)
+         ========================================================================== -->
+    <div class="tab-content" id="tab-shortnotes">
+      <div class="card-head">
+        <div>
+          <h2 style="font-size:1.4rem; font-weight:800;" data-i18n="notes_heading">A/L Syllabus Complete Short Notes</h2>
+          <p style="color:var(--text-muted); font-size:0.88rem;" data-i18n="notes_subheading">Every unit categorized and summarized for high-yield revision.</p>
+        </div>
+      </div>
+
+      <!-- Filters & Search -->
+      <input type="text" class="search-input" id="noteSearchInput" placeholder="Search by unit name, formula, or keyword..." onkeyup="filterNotes()" />
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterNoteSubject('all')" data-i18n="all">All Subjects</button>
+        <button class="filter-btn" onclick="filterNoteSubject('maths')">Combined Maths</button>
+        <button class="filter-btn" onclick="filterNoteSubject('physics')">Physics</button>
+        <button class="filter-btn" onclick="filterNoteSubject('chemistry')">Chemistry</button>
+        <button class="filter-btn" onclick="filterNoteSubject('ict')">ICT</button>
+      </div>
+
+      <div class="notes-grid" id="notesContainer">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 3: PAST PAPERS & MARKING SCHEMES (2000 - 2025)
+         ========================================================================== -->
+    <div class="tab-content" id="tab-pastpapers">
+      <div class="card-head">
+        <div>
+          <h2 style="font-size:1.4rem; font-weight:800;" data-i18n="papers_heading">Past Papers & Marking Schemes (2000 - 2025)</h2>
+          <p style="color:var(--text-muted); font-size:0.88rem;" data-i18n="papers_subheading">Original G.C.E. A/L examination papers with official marking keys.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPapersSubject('maths')">Combined Maths</button>
+        <button class="filter-btn" onclick="filterPapersSubject('physics')">Physics</button>
+        <button class="filter-btn" onclick="filterPapersSubject('chemistry')">Chemistry</button>
+        <button class="filter-btn" onclick="filterPapersSubject('ict')">ICT</button>
+      </div>
+
+      <input type="text" class="search-input" id="paperSearchInput" placeholder="Search by year (e.g. 2024, 2019, 2015)..." onkeyup="filterPaperYear()" />
+
+      <div class="papers-grid" id="papersContainer">
+        <!-- Rendered dynamically by JS from 2025 down to 2000 -->
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 4: MCQ ARENA (QUIZ)
+         ========================================================================== -->
+    <div class="tab-content" id="tab-quiz">
+      <div class="bento-card" style="max-width:720px; margin:0 auto;">
+        <div class="card-head">
+          <h3 data-i18n="quiz_arena_title"><i class="fa-solid fa-gamepad"></i> A/L Target MCQ Arena</h3>
+          <span class="card-badge" id="quizProgress">Question 1/5</span>
+        </div>
+        <div class="quiz-question" id="quizQuestionText">Loading Question...</div>
+        <div class="quiz-options" id="quizOptionsContainer"></div>
+        <div id="quizExplanation" style="display:none; font-size:0.86rem; padding:12px; background:var(--card-hover); border-radius:var(--radius-md); margin-bottom:16px;"></div>
+        <button class="btn" style="width:100%; justify-content:center;" onclick="nextQuizQuestion()" id="quizNextBtn" data-i18n="next_question">Next Question</button>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 5: FORMULA VAULT
+         ========================================================================== -->
+    <div class="tab-content" id="tab-vault">
+      <div class="card-head">
+        <h2 style="font-size:1.4rem; font-weight:800;" data-i18n="vault_title">Ultimate Formula & Equations Vault</h2>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card col-6">
+          <div class="note-subject-tag tag-maths">Combined Maths</div>
+          <h3 style="margin-bottom:12px;">Integration & Differentiation</h3>
+          <ul style="color:var(--text-muted); font-size:0.88rem; line-height:2; padding-left:20px;">
+            <li><code>d/dx (sin x) = cos x</code></li>
+            <li><code>d/dx (tan x) = sec² x</code></li>
+            <li><code>∫ (1 / √(a² - x²)) dx = sin⁻¹(x/a) + C</code></li>
+            <li><code>∫ (1 / (a² + x²)) dx = (1/a) tan⁻¹(x/a) + C</code></li>
+            <li><code>∫ e^(ax) dx = (1/a) e^(ax) + C</code></li>
+          </ul>
+        </div>
+        <div class="bento-card col-6">
+          <div class="note-subject-tag tag-physics">Physics</div>
+          <h3 style="margin-bottom:12px;">Mechanics & Waves</h3>
+          <ul style="color:var(--text-muted); font-size:0.88rem; line-height:2; padding-left:20px;">
+            <li><code>v = u + at | s = ut + ½at² | v² = u² + 2as</code></li>
+            <li><code>T = 2π √(l/g) (Simple Pendulum)</code></li>
+            <li><code>v = f λ | v = √(T/μ) (Transverse Waves)</code></li>
+            <li><code>f' = f [ (v ± v₀) / (v ∓ vₛ) ] (Doppler Effect)</code></li>
+          </ul>
+        </div>
+        <div class="bento-card col-6">
+          <div class="note-subject-tag tag-chemistry">Chemistry</div>
+          <h3 style="margin-bottom:12px;">Thermodynamics & Kinetics</h3>
+          <ul style="color:var(--text-muted); font-size:0.88rem; line-height:2; padding-left:20px;">
+            <li><code>ΔG = ΔH - TΔS (Gibbs Free Energy)</code></li>
+            <li><code>PV = nRT | (P + a n²/V²)(V - nb) = nRT</code></li>
+            <li><code>pH = -log₁₀[H⁺] | pH + pOH = 14 (at 25°C)</code></li>
+            <li><code>k = A e^(-Ea / RT) (Arrhenius Equation)</code></li>
+          </ul>
+        </div>
+        <div class="bento-card col-6">
+          <div class="note-subject-tag tag-ict">ICT</div>
+          <h3 style="margin-bottom:12px;">Data, Logic & Networking</h3>
+          <ul style="color:var(--text-muted); font-size:0.88rem; line-height:2; padding-left:20px;">
+            <li><code>De Morgan's: (A · B)' = A' + B' | (A + B)' = A' · B'</code></li>
+            <li><code>OSI 7 Layers: Physical, Data Link, Network, Transport, Session, Presentation, Application</code></li>
+            <li><code>IPv4: 32-bit | IPv6: 128-bit address</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 6: FLASHCARDS
+         ========================================================================== -->
+    <div class="tab-content" id="tab-flashcards">
+      <div style="max-width:540px; margin:0 auto; text-align:center;">
+        <div class="card-head" style="justify-content:center; margin-bottom:12px;">
+          <h3 data-i18n="cards_title">Interactive 3D Study Flashcards</h3>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:20px;">Tap or click the card to flip and reveal the answer.</p>
+
+        <div class="flashcard-scene" onclick="flipCurrentCard()">
+          <div class="flashcard" id="activeFlashcard">
+            <div class="card-face card-face-front">
+              <span class="note-subject-tag tag-chemistry" id="fcSubject">Chemistry</span>
+              <h3 id="fcFront" style="font-size:1.25rem;">Tollens' Reagent Test</h3>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:12px;">Tap to Flip <i class="fa-solid fa-rotate"></i></p>
+            </div>
+            <div class="card-face card-face-back">
+              <p id="fcBack" style="font-size:0.95rem; line-height:1.6;">Ammoniacal Silver Nitrate [Ag(NH₃)₂]⁺ gives a Silver Mirror with Aldehydes upon gentle warming.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; margin-top:20px;">
+          <button class="btn btn-secondary" onclick="prevFlashcard()"><i class="fa-solid fa-arrow-left"></i></button>
+          <button class="btn" onclick="nextFlashcard()"><i class="fa-solid fa-arrow-right"></i> Next Card</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 7: CALCULATORS
+         ========================================================================== -->
+    <div class="tab-content" id="tab-calcs">
+      <div class="bento-grid">
+        <!-- Quadratic Equation Solver -->
+        <div class="bento-card col-6">
+          <div class="card-head">
+            <h3>Quadratic Solver (ax² + bx + c = 0)</h3>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div class="calc-input-group">
+              <label>a</label>
+              <input type="number" id="quadA" class="calc-input" value="1" />
+            </div>
+            <div class="calc-input-group">
+              <label>b</label>
+              <input type="number" id="quadB" class="calc-input" value="-5" />
+            </div>
+            <div class="calc-input-group">
+              <label>c</label>
+              <input type="number" id="quadC" class="calc-input" value="6" />
+            </div>
+          </div>
+          <button class="btn" style="width:100%; justify-content:center; margin-top:8px;" onclick="solveQuadratic()">Solve Equation</button>
+          <div id="quadResult" style="margin-top:14px; font-weight:700; font-family:'JetBrains Mono', monospace; font-size:0.95rem;">Roots: x₁ = 3, x₂ = 2</div>
+        </div>
+
+        <!-- Kinematics Motion Solver -->
+        <div class="bento-card col-6">
+          <div class="card-head">
+            <h3>Physics Kinematics Solver</h3>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div class="calc-input-group">
+              <label>Initial Vel (u) m/s</label>
+              <input type="number" id="kinU" class="calc-input" value="0" />
+            </div>
+            <div class="calc-input-group">
+              <label>Accel (a) m/s²</label>
+              <input type="number" id="kinA" class="calc-input" value="9.8" />
+            </div>
+            <div class="calc-input-group">
+              <label>Time (t) s</label>
+              <input type="number" id="kinT" class="calc-input" value="4" />
+            </div>
+          </div>
+          <button class="btn" style="width:100%; justify-content:center; margin-top:8px;" onclick="solveKinematics()">Calculate Final Vel & Disp</button>
+          <div id="kinResult" style="margin-top:14px; font-weight:700; font-family:'JetBrains Mono', monospace; font-size:0.95rem;">v = 39.2 m/s | s = 78.4 m</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 8: CONVERTER
+         ========================================================================== -->
+    <div class="tab-content" id="tab-converter">
+      <div class="bento-card" style="max-width:620px; margin:0 auto;">
+        <div class="card-head">
+          <h3>Science Unit Converter</h3>
+        </div>
+        <div class="calc-input-group">
+          <label>Value</label>
+          <input type="number" id="convValue" class="calc-input" value="1" oninput="convertUnits()" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div class="calc-input-group">
+            <label>From</label>
+            <select id="convFrom" class="calc-input" onchange="convertUnits()">
+              <option value="atm">Atmospheres (atm)</option>
+              <option value="pa">Pascals (Pa)</option>
+              <option value="bar">Bar</option>
+              <option value="c">Celsius (°C)</option>
+              <option value="k">Kelvin (K)</option>
+              <option value="j">Joules (J)</option>
+              <option value="ev">Electron-Volts (eV)</option>
+            </select>
+          </div>
+          <div class="calc-input-group">
+            <label>To</label>
+            <select id="convTo" class="calc-input" onchange="convertUnits()">
+              <option value="pa">Pascals (Pa)</option>
+              <option value="atm">Atmospheres (atm)</option>
+              <option value="bar">Bar</option>
+              <option value="k">Kelvin (K)</option>
+              <option value="c">Celsius (°C)</option>
+              <option value="ev">Electron-Volts (eV)</option>
+              <option value="j">Joules (J)</option>
+            </select>
+          </div>
+        </div>
+        <div id="convResult" style="font-size:1.2rem; font-weight:800; font-family:'JetBrains Mono', monospace; text-align:center; padding:16px; background:var(--card-hover); border-radius:var(--radius-md);">
+          1 atm = 101,325 Pa
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         TAB 9: CODE RUNNER (ICT)
+         ========================================================================== -->
+    <div class="tab-content" id="tab-code">
+      <div class="card-head">
+        <h3>Live HTML & JavaScript Code Playground</h3>
+        <button class="btn" onclick="executeCode()"><i class="fa-solid fa-play"></i> Run Code</button>
+      </div>
+      <textarea class="code-editor" id="codeEditor">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body style="background:#111; color:#10b981; font-family:sans-serif; text-align:center; padding:30px;"&gt;
+  &lt;h2&gt;Hello from FUTORIA Code Playground!&lt;/h2&gt;
+  &lt;p&gt;A/L ICT HTML & JS Interactive Engine.&lt;/p&gt;
+  &lt;button onclick="alert('Algorithm executed!')" style="padding:10px 18px; border-radius:8px; border:none; background:#10b981; color:#000; font-weight:700; cursor:pointer;"&gt;Click Me&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      <iframe class="code-preview" id="codePreview"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div>Created by <span class="creator-tag">Chanuka Sankalpa</span></div>
+      <div>&copy; 2026 FUTORIA. All rights reserved.</div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Bottom App Bar -->
+  <div class="mobile-nav">
+    <button class="mob-tab-btn active" onclick="switchTab('dashboard')"><i class="fa-solid fa-gauge"></i><span>Dash</span></button>
+    <button class="mob-tab-btn" onclick="switchTab('shortnotes')"><i class="fa-solid fa-book"></i><span>Notes</span></button>
+    <button class="mob-tab-btn" onclick="switchTab('pastpapers')"><i class="fa-solid fa-file-lines"></i><span>Papers</span></button>
+    <button class="mob-tab-btn" onclick="switchTab('quiz')"><i class="fa-solid fa-brain"></i><span>Quiz</span></button>
+    <button class="mob-tab-btn" onclick="switchTab('vault')"><i class="fa-solid fa-cube"></i><span>Vault</span></button>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APP LOGIC
+       ========================================================================== -->
+  <script>
+    // --- 1. Cyber Intro Screen Dismissal ---
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const intro = document.getElementById('cyber-intro');
+        if (intro) {
+          intro.style.opacity = '0';
+          setTimeout(() => intro.style.display = 'none', 800);
+        }
+      }, 1200);
+    });
+
+    // --- 2. Multi-Language (i18n) Translations ---
+    const translations = {
+      en: {
+        tab_dashboard: "Dashboard",
+        tab_notes: "Short Notes (All Units)",
+        tab_papers: "Past Papers (2000-2025)",
+        tab_quiz: "MCQ Arena",
+        tab_vault: "Formula Vault",
+        tab_cards: "Flashcards",
+        tab_calcs: "Calculators",
+        tab_converter: "Converter",
+        tab_code: "Code Runner",
+        al_target: "A/L EXAM TARGET 2026",
+        welcome_title: "Welcome back, Scholar",
+        welcome_sub: "Consistent daily problem solving is the key to island rank.",
+        days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
+        pomo_title: "Focus Pomodoro",
+        start: "Start", pause: "Pause",
+        analytics_title: "Study Performance Analytics",
+        week: "Week", month: "Month",
+        tasks_title: "Study Checklist",
+        notes_heading: "A/L Syllabus Complete Short Notes",
+        notes_subheading: "Every unit categorized and summarized for high-yield revision.",
+        papers_heading: "Past Papers & Marking Schemes (2000 - 2025)",
+        papers_subheading: "Original G.C.E. A/L examination papers with official marking keys.",
+        all: "All Subjects",
+        quiz_arena_title: "A/L Target MCQ Arena",
+        next_question: "Next Question",
+        vault_title: "Ultimate Formula & Equations Vault",
+        cards_title: "Interactive 3D Study Flashcards",
+      },
+      si: {
+        tab_dashboard: "ප්‍රධාන පුවරුව",
+        tab_notes: "කෙටි සටහන් (සියලුම පාඩම්)",
+        tab_papers: "පසුගිය ප්‍රශ්න පත්‍ර (2000-2025)",
+        tab_quiz: "MCQ පුහුණුව",
+        tab_vault: "සූත්‍ර එකතුව",
+        tab_cards: "ෆ්ලෑෂ් කාඩ්",
+        tab_calcs: "ගණක යන්ත්‍ර",
+        tab_converter: "ඒකක පරිවර්තකය",
+        tab_code: "කෝඩින් රනර්",
+        al_target: "උසස් පෙළ විභාග ඉලක්කය 2026",
+        welcome_title: "ආයුබෝවන්, විභාග ජයග්‍රාහකයා",
+        welcome_sub: "දිනපතා පුහුණුව දිවයිනේ ප්‍රථම ස්ථානය කරා යන මාවතයි.",
+        days: "දින", hours: "පැය", mins: "මිනිත්තු", secs: "තත්පර",
+        pomo_title: "පොමොඩෝරෝ ටයිමරය",
+        start: "අරඹන්න", pause: "නවත්වන්න",
+        analytics_title: "පාඩම් විශ්ලේෂණ ප්‍රස්ථාරය",
+        week: "සතිය", month: "මාසය",
+        tasks_title: "දෛනික ඉලක්ක ලැයිස්තුව",
+        notes_heading: "උසස් පෙළ සියලුම විෂය ඒකක කෙටි සටහන්",
+        notes_subheading: "ඉහළ ප්‍රතිඵලයක් සඳහා සෑම පාඩමක්ම සංක්ෂිප්තව මෙහි ඇතුළත්ය.",
+        papers_heading: "පසුගිය ප්‍රශ්න පත්‍ර සහ ලකුණු දීමේ පටිපාටි (2000 - 2025)",
+        papers_subheading: "අ.පො.ස. උසස් පෙළ නිල විභාග ප්‍රශ්න පත්‍ර සහ Marking Schemes.",
+        all: "සියලුම විෂයන්",
+        quiz_arena_title: "A/L ඉලක්කගත MCQ පුහුණු පිටිය",
+        next_question: "ඊළඟ ප්‍රශ්නය",
+        vault_title: "විද්‍යා/ගණිත සියලුම සූත්‍ර එකතුව",
+        cards_title: "3D අන්තර්ක්‍රියාකාරී ෆ්ලෑෂ් කාඩ්පත්",
+      },
+      ta: {
+        tab_dashboard: "டாஷ்போர்டு",
+        tab_notes: "சுருக்கக் குறிப்புகள்",
+        tab_papers: "கடந்த கால வினாத்தாள்கள் (2000-2025)",
+        tab_quiz: "MCQ பயிற்சி",
+        tab_vault: "சூத்திர பெட்டகம்",
+        tab_cards: "அட்டை நினைவூட்டல்",
+        tab_calcs: "கால்குலேட்டர்",
+        tab_converter: "அலகு மாற்றி",
+        tab_code: "குறியீடு இயக்கி",
+        al_target: "A/L பரீட்சை இலக்கு 2026",
+        welcome_title: "மீண்டும் வருக, சாதனையாளரே",
+        welcome_sub: "தினசரி தொடர் பயிற்சியே தீவு தரவரிசைக்கான திறவுகோல்.",
+        days: "நாட்கள்", hours: "மணி", mins: "நிமிடம்", secs: "நொடி",
+        pomo_title: "கவன போமோடோரோ",
+        start: "தொடங்கு", pause: "நிறுத்து",
+        analytics_title: "கற்றல் பகுப்பாய்வு",
+        week: "வாரம்", month: "மாதம்",
+        tasks_title: "படிப்பு சரிபார்ப்புப் பட்டியல்",
+        notes_heading: "A/L பாடத்திட்ட சுருக்கக் குறிப்புகள்",
+        notes_subheading: "அனைத்து அலகுகளும் விரிவான முறையில் தொகுக்கப்பட்டுள்ளன.",
+        papers_heading: "கடந்த கால வினாத்தாள்கள் & விடைக் குறிப்புகள் (2000 - 2025)",
+        papers_subheading: "அதிகாரப்பூர்வ க.பொ.த உயர்தர வினாத்தாள்கள் மற்றும் புள்ளித் திட்டங்கள்.",
+        all: "அனைத்து பாடங்களும்",
+        quiz_arena_title: "A/L இலக்கு MCQ பயிற்சி களம்",
+        next_question: "அடுத்த கேள்வி",
+        vault_title: "அனைத்து சூத்திரங்களின் களஞ்சியம்",
+        cards_title: "3D நினைவூட்டல் அட்டைகள்",
+      }
+    };
+
+    let currentLang = localStorage.getItem('futoria_lang') || 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('futoria_lang', lang);
+
+      // Update button states
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang === 'en' ? 'en' : lang === 'si' ? 'සිං' : 'த'));
+      });
+
+      // Update UI elements with data-i18n tags
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    // --- 3. Theme Toggle Engine ---
+    function toggleTheme() {
+      const isLight = document.body.getAttribute('data-theme') === 'light';
+      const newTheme = isLight ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('futoria_theme', newTheme);
+      document.getElementById('themeBtn').innerHTML = newTheme === 'light' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    }
+
+    // Initialize Theme
+    const savedTheme = localStorage.getItem('futoria_theme') || 'dark';
+    document.body.setAttribute('data-theme', savedTheme);
+    if (savedTheme === 'light') {
+      document.getElementById('themeBtn').innerHTML = '<i class="fa-solid fa-sun"></i>';
+    }
+
+    // --- 4. Navigation Tab Switcher ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.nav-tab, .mob-tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const targetTab = document.getElementById(`tab-${tabId}`);
+      if (targetTab) targetTab.classList.add('active');
+
+      document.querySelectorAll(`.nav-tab[onclick*="${tabId}"], .mob-tab-btn[onclick*="${tabId}"]`).forEach(btn => {
+        btn.classList.add('active');
+      });
+
+      if (tabId === 'code') executeCode();
+    }
+
+    // --- 5. Short Notes Comprehensive Database (Combined Maths, Physics, Chemistry, ICT) ---
+    const shortNotesDatabase = [
+      // COMBINED MATHS - PURE
+      {
+        subject: 'maths',
+        title: 'Quadratic Equations & Roots (ද්විපද ප්‍රකාශන හා මූල)',
+        desc: 'Formula: x = (-b ± √(b² - 4ac)) / 2a. Discriminant Δ = b² - 4ac. Sum of roots α+β = -b/a, Product αβ = c/a.',
+        fullNotes: `1. Standard Form: ax² + bx + c = 0 (a ≠ 0)
+2. Roots: α, β = (-b ± √Δ) / 2a where Δ = b² - 4ac
+3. Nature of Roots:
+   • Δ > 0: Real and distinct roots
+   • Δ = 0: Real and coincident (equal) roots
+   • Δ < 0: Complex conjugate roots
+4. Symmetric Functions of Roots:
+   • α² + β² = (α + β)² - 2αβ = (b²/a²) - 2(c/a)
+   • α³ + β³ = (α + β)³ - 3αβ(α + β)`
+      },
+      {
+        subject: 'maths',
+        title: 'Limits & Differentiation (අවකලනය)',
+        desc: 'Core rules: Product rule, Quotient rule, Chain rule, Standard limits (lim x→0 sinx/x = 1), and parametric derivatives.',
+        fullNotes: `1. Standard Limits:
+   • lim(x→0) (sin x / x) = 1 (x in radians)
+   • lim(x→0) (tan x / x) = 1
+   • lim(x→a) (xⁿ - aⁿ)/(x - a) = n aⁿ⁻¹
+2. Differentiation Rules:
+   • Product Rule: d/dx (uv) = u(dv/dx) + v(du/dx)
+   • Quotient Rule: d/dx (u/v) = [v(du/dx) - u(dv/dx)] / v²
+   • Chain Rule: dy/dx = (dy/du) · (du/dx)
+3. Higher Order & Turning Points:
+   • Maximum: dy/dx = 0 and d²y/dx² < 0
+   • Minimum: dy/dx = 0 and d²y/dx² > 0
+   • Inflection: d²y/dx² = 0 with concavity change.`
+      },
+      {
+        subject: 'maths',
+        title: 'Integration Techniques (අනුකලනය)',
+        desc: 'Integration by parts, partial fractions, trigonometric substitutions, and definite integrals properties.',
+        fullNotes: `1. Integration by Parts:
+   ∫ u (dv/dx) dx = u v - ∫ v (du/dx) dx (Follow ILATE rule)
+2. Standard Forms:
+   • ∫ (1 / √(a² - x²)) dx = sin⁻¹(x/a) + C
+   • ∫ (1 / (a² + x²)) dx = (1/a) tan⁻¹(x/a) + C
+   • ∫ (f'(x) / f(x)) dx = ln|f(x)| + C
+   • ∫ f'(x) [f(x)]ⁿ dx = [f(x)]ⁿ⁺¹ / (n + 1) + C (n ≠ -1)`
+      },
+      // COMBINED MATHS - APPLIED
+      {
+        subject: 'maths',
+        title: 'Coplanar Forces & Equilibrium (සමතල බල පද්ධති)',
+        desc: 'Resultant of coplanar forces, Varignon’s theorem of moments, 3-force equilibrium, and Lami’s Theorem.',
+        fullNotes: `1. Resultant of Coplanar Forces:
+   • X = Σ Fx, Y = Σ Fy
+   • Resultant R = √(X² + Y²), tan θ = Y / X
+   • Moment of Resultant about any point O: G = Σ M_O (Varignon's Theorem)
+2. Equilibrium Conditions:
+   • X = 0, Y = 0, and G = 0
+3. Lami's Theorem for 3 Concurrent Forces:
+   P / sin α = Q / sin β = R / sin γ`
+      },
+      {
+        subject: 'maths',
+        title: 'Rectilinear Motion & Projectiles (ප්‍රක්ෂිප්ත චලිතය)',
+        desc: 'Equations of motion under gravity, projectile trajectory y = x tanθ - (gx² / 2u²cos²θ), maximum height and range.',
+        fullNotes: `1. Kinematics under uniform acceleration:
+   • v = u + at | s = ut + ½ at² | v² = u² + 2as
+2. Projectile Motion (Angle θ to horizontal):
+   • Time of flight T = (2 u sin θ) / g
+   • Maximum Height H = (u² sin² θ) / (2g)
+   • Horizontal Range R = (u² sin 2θ) / g (Maximum at θ = 45°)`
+      },
+
+      // PHYSICS
+      {
+        subject: 'physics',
+        title: 'Mechanics & Newton’s Laws (යාන්ත්‍ර විද්‍යාව)',
+        desc: 'F = ma, Momentum conservation, Circular motion (a = v²/r = ω²r), Work-Energy theorem, and Center of Gravity.',
+        fullNotes: `1. Newton's 2nd Law: F = dp/dt = m(dv/dt) = ma (for constant mass).
+2. Conservation of Linear Momentum:
+   m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (in absence of external forces).
+3. Circular Motion:
+   • Centripetal acceleration a = v²/r = rω²
+   • Centripetal force F = mv²/r = mrω²
+4. Rotational Dynamics:
+   • Torque τ = I α (where I = Moment of Inertia)
+   • Angular Momentum L = I ω`
+      },
+      {
+        subject: 'physics',
+        title: 'Oscillations & Waves (දෝලන හා තරංග)',
+        desc: 'SHM equation d²x/dt² = -ω²x, Resonance, Doppler Effect f\' = f(v ± v₀)/(v ∓ vₛ), and Stationary waves.',
+        fullNotes: `1. Simple Harmonic Motion (SHM):
+   • Acceleration: a = -ω² x
+   • Velocity: v = ± ω √(A² - x²)
+   • Periodic Time: T = 2π / ω
+2. Doppler Effect:
+   f' = f [ (v ± u_o) / (v ∓ u_s) ]
+   (Upper signs: approaching, Lower signs: receding)
+3. Stationary Waves in Stretched Strings:
+   v = √(T / μ) where μ = mass per unit length.`
+      },
+      {
+        subject: 'physics',
+        title: 'Current Electricity & Circuits (ධාරා විද්‍යුතය)',
+        desc: 'Ohm’s law, Kirchhoff’s laws (KCL, KVL), Potentiometer, Wheatstone bridge, and Internal resistance of cells.',
+        fullNotes: `1. Kirchhoff's Current Law (KCL): Σ I = 0 at any junction.
+2. Kirchhoff's Voltage Law (KVL): Σ E = Σ (IR) in any closed loop.
+3. Potentiometer Principle:
+   • Potential gradient k = V / L = constant
+   • Comparing EMFs: E₁ / E₂ = l₁ / l₂
+4. Power dissipated: P = VI = I²R = V²/R`
+      },
+
+      // CHEMISTRY
+      {
+        subject: 'chemistry',
+        title: 'Atomic Structure & Periodic Trends (පරමාණුක ව්‍යුහය)',
+        desc: 'Quantum numbers (n, l, ml, ms), Electronegativity, Ionization Energy trends across periods and down groups.',
+        fullNotes: `1. Quantum Numbers:
+   • Principal (n): Shell size & energy level
+   • Azimuthal (l): Subshell shape (0=s, 1=p, 2=d, 3=f)
+   • Magnetic (ml): -l to +l (Orbital orientation)
+   • Spin (ms): +½ or -½
+2. Periodic Trends:
+   • 1st Ionization Energy: Increases across a period, decreases down a group (Exceptions: Be > B and N > O due to subshell stability).
+   • Electronegativity: Increases across period, decreases down group.`
+      },
+      {
+        subject: 'chemistry',
+        title: 'Organic Chemistry Roadmap (කාබනික රසායනය)',
+        desc: 'Nucleophilic substitution (SN1/SN2), Electrophilic addition, Grignard reagents, Diazonium salts, and distinction tests.',
+        fullNotes: `1. Alkenes Electrophilic Addition:
+   • Markovnikov's Rule: H adds to carbon with more H atoms.
+2. Benzene Electrophilic Substitution:
+   • Nitration: Conc. HNO₃ + Conc. H₂SO₄ (50°C-60°C) -> Nitrobenzene
+   • Alkylation: CH₃Cl / Anhydrous AlCl₃ -> Toluene
+3. Functional Group Tests:
+   • Aldehydes: Tollens' Reagent (Silver mirror), Fehling's (Red Cu₂O ppt)
+   • Primary Amines: Carbylamine test / Nitrous acid test (N₂ gas evolved with aliphatic).`
+      },
+      {
+        subject: 'chemistry',
+        title: 'Chemical & Ionic Equilibrium (රසායනික සමතුලිතතාව)',
+        desc: 'Le Chatelier’s principle, Kc & Kp relationship (Kp = Kc(RT)^Δn), Buffer solutions pH = pKa + log([A-]/[HA]).',
+        fullNotes: `1. Equilibrium Constants:
+   Kp = Kc (RT)^Δn where Δn = moles of gaseous products - reactants.
+2. Henderson-Hasselbalch Equation for Acidic Buffers:
+   pH = pKa + log₁₀ ( [Conjugate Base] / [Weak Acid] )
+3. Solubility Product (Ksp):
+   For salt AxBy ⇌ x A^(y+) + y B^(x-), Ksp = [A^(y+)]^x [B^(x-)]^y`
+      },
+
+      // ICT
+      {
+        subject: 'ict',
+        title: 'Data Representation & Logic (දත්ත නිරූපණය)',
+        desc: 'Binary, Octal, Hexadecimal conversions, 2’s Complement representation, Karnaugh Maps (K-Map), and Boolean algebra.',
+        fullNotes: `1. 2's Complement of signed numbers:
+   • Invert bits (1's complement) and add 1.
+   • Range for n bits: -2^(n-1) to +(2^(n-1) - 1).
+2. De Morgan's Laws:
+   • (A · B)' = A' + B'
+   • (A + B)' = A' · B'
+3. Karnaugh Maps (K-Maps):
+   Group adjacent 1s in powers of 2 (1, 2, 4, 8, 16) to minimize boolean expressions.`
+      },
+      {
+        subject: 'ict',
+        title: 'Networking & OSI Model (පරිගණක ජාල)',
+        desc: 'OSI 7 Layers vs TCP/IP model, IP addressing (IPv4 Classes, Subnetting CIDR), Protocols (HTTP, DNS, DHCP, TCP, UDP).',
+        fullNotes: `1. OSI 7 Layers:
+   Application -> Presentation -> Session -> Transport -> Network -> Data Link -> Physical
+2. Subnetting & CIDR:
+   • Class A: /8 (255.0.0.0)
+   • Class B: /16 (255.255.0.0)
+   • Class C: /24 (255.255.255.0)
+3. TCP vs UDP:
+   • TCP: Connection-oriented, reliable, 3-way handshake.
+   • UDP: Connectionless, fast, best-effort (e.g. DNS, streaming).`
+      },
+      {
+        subject: 'ict',
+        title: 'Database Systems & SQL (දත්ත සමුදාය හා SQL)',
+        desc: 'ER-Diagrams, Normalization (1NF, 2NF, 3NF), DDL vs DML commands, Primary key, Foreign key, and SQL Joins.',
+        fullNotes: `1. Normalization:
+   • 1NF: Eliminate repeating groups, atomic attributes.
+   • 2NF: In 1NF + remove partial dependencies on composite keys.
+   • 3NF: In 2NF + remove transitive dependencies.
+2. Essential SQL:
+   • SELECT name, marks FROM students WHERE marks >= 75 ORDER BY marks DESC;
+   • INSERT INTO students VALUES (1, 'Kamal', 88);
+   • UPDATE students SET marks = 90 WHERE id = 1;`
+      }
+    ];
+
+    let currentNoteFilter = 'all';
+
+    function renderNotes() {
+      const container = document.getElementById('notesContainer');
+      const query = (document.getElementById('noteSearchInput').value || '').toLowerCase();
+      container.innerHTML = '';
+
+      const filtered = shortNotesDatabase.filter(note => {
+        const matchesSubject = currentNoteFilter === 'all' || note.subject === currentNoteFilter;
+        const matchesSearch = note.title.toLowerCase().includes(query) || note.desc.toLowerCase().includes(query);
+        return matchesSubject && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:30px;">No notes found matching your search.</p>`;
+        return;
+      }
+
+      filtered.forEach((note, idx) => {
+        const card = document.createElement('div');
+        card.className = 'note-card';
+        card.innerHTML = `
+          <div>
+            <span class="note-subject-tag tag-${note.subject}">${note.subject.toUpperCase()}</span>
+            <h4>${note.title}</h4>
+            <p>${note.desc}</p>
+          </div>
+          <button class="btn btn-secondary" style="width:100%; justify-content:center; font-size:0.8rem;" onclick="openNoteModal('${note.title.replace(/'/g, "\\'")}', '${note.subject}', '${encodeURIComponent(note.fullNotes)}')">
+            <i class="fa-solid fa-expand"></i> Read Full Unit Note
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterNoteSubject(subj) {
+      currentNoteFilter = subj;
+      document.querySelectorAll('#tab-shortnotes .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderNotes();
+    }
+
+    function filterNotes() {
+      renderNotes();
+    }
+
+    function openNoteModal(title, subject, encodedContent) {
+      document.getElementById('modalNoteTitle').textContent = title;
+      const tag = document.getElementById('modalSubjectTag');
+      tag.textContent = subject.toUpperCase();
+      tag.className = `note-subject-tag tag-${subject}`;
+      document.getElementById('modalNoteBody').textContent = decodeURIComponent(encodedContent);
+      document.getElementById('noteModal').classList.add('active');
+    }
+
+    function closeNoteModal() {
+      document.getElementById('noteModal').classList.remove('active');
+    }
+
+    // --- 6. Past Papers (2000 - 2025) Database Generator ---
+    let currentPaperSubject = 'maths';
+
+    function renderPastPapers() {
+      const container = document.getElementById('papersContainer');
+      const query = (document.getElementById('paperSearchInput').value || '').trim();
+      container.innerHTML = '';
+
+      const subjectNames = {
+        maths: 'Combined Mathematics',
+        physics: 'Physics',
+        chemistry: 'Chemistry',
+        ict: 'ICT'
+      };
+
+      const startYear = 2025;
+      const endYear = currentPaperSubject === 'ict' ? 2011 : 2000; // ICT syllabus introduced in A/L in 2011
+
+      for (let year = startYear; year >= endYear; year--) {
+        if (query && !year.toString().includes(query)) continue;
+
+        const card = document.createElement('div');
+        card.className = 'paper-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="paper-year">${year}</div>
+            <span class="note-subject-tag tag-${currentPaperSubject}">${subjectNames[currentPaperSubject]}</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">G.C.E. Advanced Level Official Papers</div>
+          <div class="paper-actions">
+            <a href="https://www.google.com/search?q=AL+${year}+${encodeURIComponent(subjectNames[currentPaperSubject])}+Paper+I+Sinhala+English+Tamil" target="_blank" class="paper-btn"><i class="fa-solid fa-file"></i> Paper I (MCQ)</a>
+            <a href="https://www.google.com/search?q=AL+${year}+${encodeURIComponent(subjectNames[currentPaperSubject])}+Paper+II+Sinhala+English+Tamil" target="_blank" class="paper-btn"><i class="fa-solid fa-file-pen"></i> Paper II (Essay)</a>
+            <a href="https://www.google.com/search?q=AL+${year}+${encodeURIComponent(subjectNames[currentPaperSubject])}+Official+Marking+Scheme+DoENets" target="_blank" class="paper-btn marking-btn"><i class="fa-solid fa-square-check"></i> Official Marking Scheme</a>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function filterPapersSubject(subj) {
+      currentPaperSubject = subj;
+      document.querySelectorAll('#tab-pastpapers .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderPastPapers();
+    }
+
+    function filterPaperYear() {
+      renderPastPapers();
+    }
+
+    // --- 7. Interactive Chart.js Study Analytics ---
+    let studyChartInstance = null;
+
+    function initChart() {
+      const ctx = document.getElementById('studyChart').getContext('2d');
+      const isLight = document.body.getAttribute('data-theme') === 'light';
+
+      studyChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Study Hours',
+            data: [4.5, 6.0, 5.2, 7.5, 6.8, 8.5, 9.0],
+            borderColor: isLight ? '#111' : '#fff',
+            backgroundColor: isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)',
+            tension: 0.35,
+            fill: true,
+            pointBackgroundColor: isLight ? '#111' : '#fff',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' } },
+            y: { grid: { color: isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' }, min: 0 }
+          }
+        }
+      });
+    }
+
+    function updateChartRange(range) {
+      document.querySelectorAll('#tab-dashboard .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('onclick').includes(`'${range}'`));
+      });
+
+      if (!studyChartInstance) return;
+
+      if (range === 'week') {
+        studyChartInstance.data.labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        studyChartInstance.data.datasets[0].data = [4.5, 6.0, 5.2, 7.5, 6.8, 8.5, 9.0];
+      } else {
+        studyChartInstance.data.labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+        studyChartInstance.data.datasets[0].data = [32, 41, 38, 48];
+      }
+      studyChartInstance.update();
+    }
+
+    // --- 8. Pomodoro Timer & Synthesized Rain Audio (Web Audio API) ---
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let audioCtx = null;
+    let rainNoiseNode = null;
+    let isRainPlaying = false;
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>${translations[currentLang].start}</span>`;
+      } else {
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            addXp(50);
+            alert("Pomodoro Focus Session Completed! +50 XP");
+            resetTimer();
+          }
+        }, 1000);
+        btn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>${translations[currentLang].pause}</span>`;
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 25 * 60;
+      updateTimerDisplay();
+      document.getElementById('timerToggleBtn').innerHTML = `<i class="fa-solid fa-play"></i> <span>${translations[currentLang].start}</span>`;
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const s = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleRainSound() {
+      if (isRainPlaying) {
+        if (rainNoiseNode) rainNoiseNode.stop();
+        isRainPlaying = false;
+        document.getElementById('rainIcon').style.color = 'var(--text-main)';
+      } else {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const bufferSize = audioCtx.sampleRate * 2;
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            output[i] = Math.random() * 2 - 1;
+          }
+
+          const whiteNoise = audioCtx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 800;
+
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.15;
+
+          whiteNoise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          whiteNoise.start(0);
+          rainNoiseNode = whiteNoise;
+          isRainPlaying = true;
+          document.getElementById('rainIcon').style.color = '#38bdf8';
+        } catch (e) {
+          console.warn("Web Audio API not supported", e);
+        }
+      }
+    }
+
+    // --- 9. Gamified XP Engine ---
+    let userXp = parseInt(localStorage.getItem('futoria_xp')) || 120;
+
+    function addXp(points) {
+      userXp += points;
+      localStorage.setItem('futoria_xp', userXp);
+      updateXpUI();
+    }
+
+    function updateXpUI() {
+      const level = Math.floor(userXp / 100) + 1;
+      document.getElementById('userXp').textContent = userXp;
+      document.getElementById('userLevelText').textContent = `Level ${level}`;
+    }
+
+    // --- 10. Study Tasks / Checklist ---
+    function completeTask(checkbox) {
+      const text = checkbox.nextElementSibling;
+      if (checkbox.checked) {
+        text.style.textDecoration = 'line-through';
+        text.style.opacity = '0.5';
+        addXp(20);
+      } else {
+        text.style.textDecoration = 'none';
+        text.style.opacity = '1';
+      }
+    }
+
+    function addNewTask() {
+      const title = prompt("Enter your study task:");
+      if (!title) return;
+      const list = document.getElementById('taskList');
+      const item = document.createElement('div');
+      item.className = 'task-item';
+      item.innerHTML = `
+        <div class="task-left">
+          <input type="checkbox" class="task-checkbox" onchange="completeTask(this)" />
+          <span style="font-size:0.85rem;">${title}</span>
+        </div>
+      `;
+      list.prepend(item);
+    }
+
+    // --- 11. MCQ Quiz Arena Engine ---
+    const quizData = [
+      {
+        q: "What is the result of differentiating y = ln(sec x + tan x) with respect to x?",
+        opts: ["sec x", "tan x", "sec² x", "sec x tan x"],
+        ans: 0,
+        exp: "d/dx [ln(sec x + tan x)] = (sec x tan x + sec² x) / (sec x + tan x) = sec x."
+      },
+      {
+        q: "Which reagent specifically gives a silver mirror with aliphatic and aromatic aldehydes?",
+        opts: ["Fehling's Solution", "Tollens' Reagent", "Brady's Reagent", "Lucas Reagent"],
+        ans: 1,
+        exp: "Tollens' Reagent [Ag(NH₃)₂]⁺ oxidizes both aliphatic and aromatic aldehydes to form Ag mirror."
+      },
+      {
+        q: "In an ideal simple pendulum of length L, if the length is quadrupled (4L), its period T will be:",
+        opts: ["Halved (T/2)", "Doubled (2T)", "Quadrupled (4T)", "Unchanged"],
+        ans: 1,
+        exp: "Since T = 2π√(L/g), when L becomes 4L, T' = 2π√(4L/g) = 2T."
+      },
+      {
+        q: "In IPv4 subnetting, how many usable host addresses are available in a /28 subnet?",
+        opts: ["16", "14", "30", "12"],
+        ans: 1,
+        exp: "Host bits = 32 - 28 = 4. Total IPs = 2⁴ = 16. Usable hosts = 16 - 2 = 14 (subtracting Network and Broadcast)."
+      }
+    ];
+
+    let currentQuizIdx = 0;
+
+    function renderQuiz() {
+      const q = quizData[currentQuizIdx];
+      document.getElementById('quizProgress').textContent = `Question ${currentQuizIdx + 1}/${quizData.length}`;
+      document.getElementById('quizQuestionText').textContent = q.q;
+      const optsContainer = document.getElementById('quizOptionsContainer');
+      optsContainer.innerHTML = '';
+      document.getElementById('quizExplanation').style.display = 'none';
+
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => selectQuizAnswer(idx);
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(selected) {
+      const q = quizData[currentQuizIdx];
+      const buttons = document.querySelectorAll('.quiz-opt');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.ans) btn.classList.add('correct');
+        if (idx === selected && selected !== q.ans) btn.classList.add('wrong');
+      });
+
+      const exp = document.getElementById('quizExplanation');
+      exp.innerHTML = `<strong>Explanation:</strong> ${q.exp}`;
+      exp.style.display = 'block';
+
+      if (selected === q.ans) addXp(25);
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIdx = (currentQuizIdx + 1) % quizData.length;
+      renderQuiz();
+    }
+
+    // --- 12. Flashcards 3D Flip Engine ---
+    const flashcardsList = [
+      {
+        subject: 'chemistry',
+        front: "Tollens' Reagent Test",
+        back: "Ammoniacal Silver Nitrate [Ag(NH₃)₂]⁺ gives a Silver Mirror with Aldehydes."
+      },
+      {
+        subject: 'physics',
+        front: "Doppler Effect Formula",
+        back: "f' = f [ (v ± v₀) / (v ∓ vₛ) ] where upper signs represent relative approach."
+      },
+      {
+        subject: 'maths',
+        front: "Integration of 1 / (a² + x²)",
+        back: "∫ [1 / (a² + x²)] dx = (1/a) tan⁻¹(x/a) + C"
+      },
+      {
+        subject: 'ict',
+        front: "De Morgan's Theorem",
+        back: "(A · B)' = A' + B'  and  (A + B)' = A' · B'"
+      }
+    ];
+
+    let currentCardIdx = 0;
+
+    function renderFlashcard() {
+      const card = flashcardsList[currentCardIdx];
+      const tag = document.getElementById('fcSubject');
+      tag.textContent = card.subject.toUpperCase();
+      tag.className = `note-subject-tag tag-${card.subject}`;
+      document.getElementById('fcFront').textContent = card.front;
+      document.getElementById('fcBack').textContent = card.back;
+      document.getElementById('activeFlashcard').classList.remove('is-flipped');
+    }
+
+    function flipCurrentCard() {
+      document.getElementById('activeFlashcard').classList.toggle('is-flipped');
+    }
+
+    function nextFlashcard() {
+      currentCardIdx = (currentCardIdx + 1) % flashcardsList.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentCardIdx = (currentCardIdx - 1 + flashcardsList.length) % flashcardsList.length;
+      renderFlashcard();
+    }
+
+    // --- 13. Calculators ---
+    function solveQuadratic() {
+      const a = parseFloat(document.getElementById('quadA').value);
+      const b = parseFloat(document.getElementById('quadB').value);
+      const c = parseFloat(document.getElementById('quadC').value);
+      const res = document.getElementById('quadResult');
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+        res.textContent = "Please enter valid coefficients (a ≠ 0).";
+        return;
+      }
+
+      const disc = b * b - 4 * a * c;
+      if (disc > 0) {
+        const x1 = ((-b + Math.sqrt(disc)) / (2 * a)).toFixed(4);
+        const x2 = ((-b - Math.sqrt(disc)) / (2 * a)).toFixed(4);
+        res.textContent = `Roots: x₁ = ${x1}, x₂ = ${x2} (Real & Distinct)`;
+      } else if (disc === 0) {
+        const x = (-b / (2 * a)).toFixed(4);
+        res.textContent = `Equal Roots: x₁ = x₂ = ${x}`;
+      } else {
+        const real = (-b / (2 * a)).toFixed(3);
+        const imag = (Math.sqrt(-disc) / (2 * a)).toFixed(3);
+        res.textContent = `Complex: ${real} ± ${imag}i`;
+      }
+    }
+
+    function solveKinematics() {
+      const u = parseFloat(document.getElementById('kinU').value);
+      const a = parseFloat(document.getElementById('kinA').value);
+      const t = parseFloat(document.getElementById('kinT').value);
+      const res = document.getElementById('kinResult');
+
+      if (isNaN(u) || isNaN(a) || isNaN(t)) {
+        res.textContent = "Enter valid motion inputs.";
+        return;
+      }
+
+      const v = (u + a * t).toFixed(2);
+      const s = (u * t + 0.5 * a * t * t).toFixed(2);
+      res.textContent = `Final Vel (v) = ${v} m/s | Disp (s) = ${s} m`;
+    }
+
+    // --- 14. Unit Converter ---
+    function convertUnits() {
+      const val = parseFloat(document.getElementById('convValue').value);
+      const from = document.getElementById('convFrom').value;
+      const to = document.getElementById('convTo').value;
+      const res = document.getElementById('convResult');
+
+      if (isNaN(val)) {
+        res.textContent = "Enter a valid value.";
+        return;
+      }
+
+      let result = 0;
+      if (from === to) {
+        result = val;
+      } else if (from === 'atm' && to === 'pa') {
+        result = val * 101325;
+      } else if (from === 'pa' && to === 'atm') {
+        result = val / 101325;
+      } else if (from === 'c' && to === 'k') {
+        result = val + 273.15;
+      } else if (from === 'k' && to === 'c') {
+        result = val - 273.15;
+      } else if (from === 'j' && to === 'ev') {
+        result = val * 6.242e18;
+      } else if (from === 'ev' && to === 'j') {
+        result = val / 6.242e18;
+      } else {
+        result = val; // fallback
+      }
+
+      res.textContent = `${val} ${from.toUpperCase()} = ${result.toLocaleString()} ${to.toUpperCase()}`;
+    }
+
+    // --- 15. Live Code Playground ---
+    function executeCode() {
+      const code = document.getElementById('codeEditor').value;
+      const preview = document.getElementById('codePreview');
+      preview.srcdoc = code;
+    }
+
+    // --- 16. Countdown Timer Engine ---
+    function updateCountdown() {
+      const target = new Date("November 25, 2026 08:30:00").getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = days;
+        document.getElementById('cd-hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('cd-mins').textContent = mins.toString().padStart(2, '0');
+        document.getElementById('cd-secs').textContent = secs.toString().padStart(2, '0');
+      }
+    }
+    setInterval(updateCountdown, 1000);
+
+    // --- 17. App Initialization ---
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+      renderNotes();
+      renderPastPapers();
+      renderQuiz();
+      renderFlashcard();
+      updateXpUI();
+      updateCountdown();
+      setTimeout(initChart, 200);
+    });
+  </script>
+</body>
+</html>
       --dark-card: #000000;
       --text: #f4f4f5;
       --text-muted: #71717a;
