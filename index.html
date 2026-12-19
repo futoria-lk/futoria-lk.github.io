@@ -1,273 +1,918 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>FUTORIA — Learn Anything. Achieve Everything.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTORIA | Learn Anything. Achieve Everything.</title>
+
+<style>
+:root {
+    --bg: #080808;
+    --surface: rgba(255,255,255,0.055);
+    --surface2: rgba(255,255,255,0.09);
+    --text: #ffffff;
+    --muted: #a4a4a4;
+    --border: rgba(255,255,255,0.12);
+    --accent: #ffffff;
+    --shadow: 0 15px 50px rgba(0,0,0,0.25);
+}
+
+body.light {
+    --bg: #eeeeee;
+    --surface: rgba(255,255,255,0.72);
+    --surface2: rgba(255,255,255,0.95);
+    --text: #111111;
+    --muted: #666666;
+    --border: rgba(0,0,0,0.12);
+    --accent: #111111;
+    --shadow: 0 15px 50px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 15% 5%, rgba(255,255,255,0.08), transparent 28%),
+        radial-gradient(circle at 85% 40%, rgba(255,255,255,0.045), transparent 25%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .3s, color .3s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+}
+
+.navbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--muted);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.icon-btn {
+    width: 39px;
+    height: 39px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: .85;
+}
+
+/* HERO */
+
+.hero {
+    padding: 110px 0 100px;
+    text-align: center;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 27px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 82px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--muted);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 580px;
+    margin: 25px auto 30px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading .small {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+/* GLASS CARDS */
+
+.glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.glass:hover {
+    border-color: var(--muted);
+    transform: translateY(-5px);
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.subject-card {
+    padding: 25px;
+}
+
+.subject-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--surface2);
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.subject-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.feature-card {
+    padding: 25px;
+}
+
+.feature-card h3 {
+    margin: 15px 0 10px;
+    font-size: 17px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.feature-icon {
+    font-size: 26px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 10px;
+    font-size: 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+}
+
+/* STUDY SPACE */
+
+.study-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.study-card {
+    padding: 25px;
+}
+
+.study-card h3 {
+    margin-bottom: 10px;
+}
+
+.study-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    font-family: inherit;
+    margin-bottom: 12px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+textarea:focus, input:focus {
+    border-color: var(--muted);
+}
+
+.saved-message {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* QUIZ */
+
+.quiz-question {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 9px 0;
+    font-size: 13px;
+}
+
+.option:hover {
+    background: var(--surface2);
+}
+
+#quiz-result {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* PLANNER */
+
+.task-row {
+    display: flex;
+    gap: 10px;
+}
+
+.task-row input {
+    margin: 0;
+}
+
+.task-row button {
+    white-space: nowrap;
+}
+
+#task-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#task-list li {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.delete-task {
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    font-size: 17px;
+}
+
+/* CTA */
+
+.cta {
+    padding: 55px 25px;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.cta h2 {
+    font-size: clamp(27px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: var(--muted);
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    margin-top: 80px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-content p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        height: 65px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 23px 5%;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .subject-grid,
+    .feature-grid,
+    .study-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
 
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#" onclick="showPage('dashboard')">
-      <span class="brand-icon">F</span>
-      <span>FUTORIA<small>LEARNING PLATFORM</small></span>
-    </a>
+<!-- NAVBAR -->
+<header>
+    <div class="container navbar">
 
-    <div class="side-label">WORKSPACE</div>
-    <nav class="nav-menu">
-      <button class="nav-link active" data-page="dashboard"><span>◫</span> Dashboard</button>
-      <button class="nav-link" data-page="subjects"><span>▦</span> Subjects</button>
-      <button class="nav-link" data-page="notes"><span>▤</span> Notes Library</button>
-      <button class="nav-link" data-page="quiz"><span>◉</span> MCQ Arena</button>
-      <button class="nav-link" data-page="flashcards"><span>▣</span> Flashcards</button>
-      <button class="nav-link" data-page="planner"><span>◷</span> Study Planner</button>
-      <button class="nav-link" data-page="tools"><span>⌘</span> Study Tools</button>
-    </nav>
+        <a href="#home" class="logo">FUTORIA<span>.</span></a>
 
-    <div class="side-label">PERSONAL</div>
-    <nav class="nav-menu">
-      <button class="nav-link" data-page="progress"><span>↗</span> My Progress</button>
-      <button class="nav-link" data-page="profile"><span>◎</span> My Profile</button>
-    </nav>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#features">Features</a>
+            <a href="#study">Study Space</a>
+            <a href="#quiz">Quiz</a>
+        </nav>
 
-    <div class="sidebar-bottom">
-      <div class="mini-card">
-        <div class="mini-icon">✦</div>
-        <strong>Keep going!</strong>
-        <p>Small steps every day create big results.</p>
-      </div>
-      <div class="side-user">
-        <div class="avatar" id="sideAvatar">C</div>
-        <div><strong id="sideName">Student</strong><small>Future achiever</small></div>
-        <button class="icon-btn" onclick="showPage('profile')" title="Profile">⋯</button>
-      </div>
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeBtn" title="Change theme">☀</button>
+            <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
+        </div>
+
     </div>
-  </aside>
+</header>
 
-  <main class="main">
-    <header class="topbar">
-      <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
-      <div class="breadcrumb">Workspace <span>/</span> <strong id="pageTitle">Dashboard</strong></div>
-      <div class="top-actions">
-        <div class="date-label" id="todayDate"></div>
-        <button class="icon-btn" id="themeToggle" title="Toggle theme">☼</button>
-        <button class="profile-chip" onclick="showPage('profile')">
-          <span class="avatar small-avatar" id="topAvatar">C</span>
-          <span id="topName">Student</span>
-        </button>
-      </div>
-    </header>
+<!-- HERO -->
+<main>
 
-    <div class="content">
+<section class="hero" id="home">
+    <div class="container">
 
-      <!-- DASHBOARD -->
-      <section class="page active" id="dashboard">
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow"><span class="live-dot"></span> YOUR LEARNING SPACE</div>
-            <h1>Welcome back, <span class="gradient-text" id="welcomeName">Student</span>.</h1>
-            <p class="muted">Your future is built by what you do today.</p>
-          </div>
-          <div class="hero-date">
-            <span>YOUR EXAM COUNTDOWN</span>
-            <strong id="examDays">--</strong>
-            <small>days remaining</small>
-            <button class="text-button" onclick="showPage('profile')">Set exam date ↗</button>
-          </div>
+        <div class="tag">YOUR FUTURE STARTS HERE</div>
+
+        <h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
+
+        <p>
+            Welcome to FUTORIA — a learning platform designed to help
+            students explore knowledge, improve their skills and
+            build a better future.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#subjects" class="btn btn-primary">Explore Subjects ↗</a>
+            <a href="#study" class="btn btn-secondary">Start Learning</a>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-top"><span>YOUR EXPERIENCE</span><span class="stat-symbol">✦</span></div>
-            <div class="stat-value"><strong id="xpValue">0</strong><small>XP</small></div>
-            <div class="progress-track"><div class="progress-fill" id="xpBar"></div></div>
-            <div class="stat-foot" id="xpNext">Start learning to earn XP</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span>COMPLETED TASKS</span><span class="stat-symbol">✓</span></div>
-            <div class="stat-value"><strong id="completedValue">0</strong><small>TASKS</small></div>
-            <div class="stat-foot">Your completed study tasks</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span>QUIZ PERFORMANCE</span><span class="stat-symbol">◎</span></div>
-            <div class="stat-value"><strong id="quizValue">0</strong><small>%</small></div>
-            <div class="stat-foot">Average quiz accuracy</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span>CURRENT LEVEL</span><span class="stat-symbol">♛</span></div>
-            <div class="stat-value"><strong id="levelValue">1</strong><small>LEVEL</small></div>
-            <div class="stat-foot">Keep earning XP to level up</div>
-          </div>
-        </div>
+    </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+    <div class="container">
 
         <div class="section-heading">
-          <div><div class="eyebrow">YOUR SUBJECTS</div><h2>Explore your subjects</h2></div>
-          <button class="text-button" onclick="showPage('subjects')">View all ↗</button>
+            <div class="small">LEARN & EXPLORE</div>
+            <h2>Explore Subjects</h2>
+            <p>Start building your knowledge with these A/L subjects.</p>
         </div>
-        <div class="subject-grid" id="dashboardSubjects"></div>
 
-        <div class="dashboard-columns">
-          <div class="panel">
-            <div class="panel-heading"><div><div class="eyebrow">STAY PRODUCTIVE</div><h3>Today's tasks</h3></div><button class="text-button" onclick="showPage('planner')">View all ↗</button></div>
-            <div id="dashboardTasks" class="task-list"></div>
-          </div>
-          <div class="panel">
-            <div class="panel-heading"><div><div class="eyebrow">QUICK ACCESS</div><h3>Study shortcuts</h3></div></div>
-            <div class="shortcut-grid">
-              <button class="shortcut" onclick="showPage('quiz')"><span>◉</span><strong>Take a quiz</strong><small>Test your knowledge</small></button>
-              <button class="shortcut" onclick="showPage('notes')"><span>▤</span><strong>Read notes</strong><small>Revise important topics</small></button>
-              <button class="shortcut" onclick="showPage('flashcards')"><span>▣</span><strong>Flashcards</strong><small>Remember faster</small></button>
-              <button class="shortcut" onclick="showPage('tools')"><span>⌘</span><strong>Study tools</strong><small>Useful calculators</small></button>
+        <div class="subject-grid">
+
+            <div class="glass subject-card">
+                <div class="subject-icon">∑</div>
+                <h3>Combined Mathematics</h3>
+                <p>Explore pure mathematics, applied mathematics and problem solving.</p>
+                <a href="#study" class="card-link">Start Learning ↗</a>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- SUBJECTS -->
-      <section class="page" id="subjects">
-        <div class="page-intro"><div class="eyebrow">YOUR A/L JOURNEY</div><h1>Explore <span class="gradient-text">Subjects.</span></h1><p class="muted">Choose a subject and start building your knowledge.</p></div>
-        <div class="subject-grid large-subject-grid" id="allSubjects"></div>
-      </section>
-
-      <!-- NOTES -->
-      <section class="page" id="notes">
-        <div class="page-intro"><div class="eyebrow">KNOWLEDGE LIBRARY</div><h1>Notes <span class="gradient-text">Library.</span></h1><p class="muted">Quick revision notes for your A/L subjects.</p></div>
-        <div class="filter-row" id="noteFilters">
-          <button class="filter active" data-filter="All">All</button>
-          <button class="filter" data-filter="Combined Mathematics">Combined Maths</button>
-          <button class="filter" data-filter="Physics">Physics</button>
-          <button class="filter" data-filter="Chemistry">Chemistry</button>
-          <button class="filter" data-filter="ICT">ICT</button>
-        </div>
-        <div class="notes-grid" id="notesGrid"></div>
-      </section>
-
-      <!-- QUIZ -->
-      <section class="page" id="quiz">
-        <div class="page-intro"><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h1>MCQ <span class="gradient-text">Arena.</span></h1><p class="muted">Practice questions and improve your understanding.</p></div>
-        <div class="quiz-layout">
-          <div class="panel quiz-panel">
-            <div class="quiz-meta"><span id="quizSubject">PHYSICS</span><span id="quizCount">QUESTION 1</span></div>
-            <div class="quiz-progress"><div id="quizProgress"></div></div>
-            <h2 id="questionText">Ready to challenge yourself?</h2>
-            <div id="answerOptions" class="answer-options"></div>
-            <div id="quizFeedback" class="quiz-feedback"></div>
-            <div class="quiz-controls">
-              <button class="btn secondary" id="restartQuiz">Restart</button>
-              <button class="btn primary" id="nextQuestion" disabled>Next question →</button>
+            <div class="glass subject-card">
+                <div class="subject-icon">⚛</div>
+                <h3>Physics</h3>
+                <p>Understand the principles that explain our physical world.</p>
+                <a href="#study" class="card-link">Start Learning ↗</a>
             </div>
-          </div>
-          <div class="panel quiz-side">
-            <div class="eyebrow">YOUR SCORE</div>
-            <div class="quiz-score" id="liveScore">0<span>/0</span></div>
-            <p class="muted">Correct answers</p>
-            <div class="divider"></div>
-            <strong>Practice makes progress.</strong>
-            <p class="muted small-text">Read each question carefully and choose the best answer.</p>
-          </div>
-        </div>
-      </section>
 
-      <!-- FLASHCARDS -->
-      <section class="page" id="flashcards">
-        <div class="page-intro"><div class="eyebrow">ACTIVE RECALL</div><h1>Flashcard <span class="gradient-text">Studio.</span></h1><p class="muted">Flip each card to reveal the answer.</p></div>
-        <div class="flash-wrap">
-          <div class="flash-count" id="flashCount">CARD 1 / 8</div>
-          <button class="flash-card" id="flashCard">
-            <span class="flash-tag">TAP TO FLIP</span>
-            <strong id="flashQuestion">What is velocity?</strong>
-            <small id="flashAnswer">Click to reveal answer</small>
-          </button>
-          <div class="flash-controls">
-            <button class="btn secondary" id="flashPrev">← Previous</button>
-            <button class="btn primary" id="flashNext">Next card →</button>
-          </div>
-        </div>
-      </section>
+            <div class="glass subject-card">
+                <div class="subject-icon">⚗</div>
+                <h3>Chemistry</h3>
+                <p>Discover atoms, reactions, elements and chemical concepts.</p>
+                <a href="#study" class="card-link">Start Learning ↗</a>
+            </div>
 
-      <!-- PLANNER -->
-      <section class="page" id="planner">
-        <div class="page-intro"><div class="eyebrow">PLAN YOUR SUCCESS</div><h1>Study <span class="gradient-text">Planner.</span></h1><p class="muted">Organize your day and stay consistent.</p></div>
-        <div class="planner-layout">
-          <div class="panel">
-            <div class="panel-heading"><div><div class="eyebrow">TASK MANAGER</div><h3>Add a new task</h3></div></div>
-            <form id="taskForm" class="task-form">
-              <input id="taskInput" type="text" placeholder="What do you want to study?" maxlength="100" required>
-              <select id="taskSubject"><option>Combined Mathematics</option><option>Physics</option><option>Chemistry</option><option>ICT</option><option>Other</option></select>
-              <input id="taskDate" type="date">
-              <button class="btn primary" type="submit">+ Add task</button>
-            </form>
-            <div class="panel-heading task-heading"><div><div class="eyebrow">YOUR CHECKLIST</div><h3>All tasks</h3></div><span class="pill" id="taskCount">0 tasks</span></div>
-            <div id="allTasks" class="task-list"></div>
-          </div>
-          <div class="panel planner-tip">
-            <div class="tip-icon">✦</div><div class="eyebrow">STUDY TIP</div><h3>Focus on consistency.</h3><p class="muted">Try studying for 25 minutes, then take a 5-minute break. Repeat this cycle to stay focused.</p>
-            <div class="pomodoro"><strong id="timerDisplay">25:00</strong><small>FOCUS TIMER</small><div><button class="btn primary" id="timerStart">Start</button><button class="btn secondary" id="timerReset">Reset</button></div></div>
-          </div>
-        </div>
-      </section>
+            <div class="glass subject-card">
+                <div class="subject-icon">⌨</div>
+                <h3>ICT</h3>
+                <p>Learn technology, information systems and computing concepts.</p>
+                <a href="#study" class="card-link">Start Learning ↗</a>
+            </div>
 
-      <!-- TOOLS -->
-      <section class="page" id="tools">
-        <div class="page-intro"><div class="eyebrow">SMART UTILITIES</div><h1>Study <span class="gradient-text">Tools.</span></h1><p class="muted">Helpful tools for your learning journey.</p></div>
-        <div class="tools-grid">
-          <div class="panel tool-panel"><div class="tool-icon">＋</div><h3>Calculator</h3><p class="muted">Basic arithmetic calculator.</p>
-            <input class="tool-input" id="calcInput" placeholder="Example: (25+5)*2">
-            <button class="btn primary full-btn" id="calcButton">Calculate</button><div class="tool-result" id="calcResult">Result appears here</div>
-          </div>
-          <div class="panel tool-panel"><div class="tool-icon">⇄</div><h3>Unit Converter</h3><p class="muted">Convert common length units.</p>
-            <input class="tool-input" type="number" id="unitInput" placeholder="Enter value">
-            <select class="tool-input" id="unitFrom"><option value="m">Metre (m)</option><option value="km">Kilometre (km)</option><option value="cm">Centimetre (cm)</option><option value="mm">Millimetre (mm)</option></select>
-            <select class="tool-input" id="unitTo"><option value="cm">Centimetre (cm)</option><option value="m">Metre (m)</option><option value="km">Kilometre (km)</option><option value="mm">Millimetre (mm)</option></select>
-            <button class="btn primary full-btn" id="convertButton">Convert</button><div class="tool-result" id="unitResult">Converted value appears here</div>
-          </div>
-          <div class="panel tool-panel"><div class="tool-icon">◷</div><h3>Study Timer</h3><p class="muted">A simple 25-minute focus timer.</p>
-            <div class="big-timer" id="toolTimer">25:00</div>
-            <button class="btn primary full-btn" id="toolTimerStart">Start focus</button><button class="btn secondary full-btn" id="toolTimerReset">Reset timer</button>
-          </div>
         </div>
-      </section>
-
-      <!-- PROGRESS -->
-      <section class="page" id="progress">
-        <div class="page-intro"><div class="eyebrow">YOUR ACHIEVEMENTS</div><h1>My <span class="gradient-text">Progress.</span></h1><p class="muted">Every completed task is a step forward.</p></div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-top">TOTAL XP</div><div class="stat-value"><strong id="progressXP">0</strong><small>XP</small></div></div>
-          <div class="stat-card"><div class="stat-top">TASKS DONE</div><div class="stat-value"><strong id="progressTasks">0</strong></div></div>
-          <div class="stat-card"><div class="stat-top">QUIZ ATTEMPTS</div><div class="stat-value"><strong id="progressAttempts">0</strong></div></div>
-          <div class="stat-card"><div class="stat-top">AVERAGE SCORE</div><div class="stat-value"><strong id="progressAverage">0</strong><small>%</small></div></div>
-        </div>
-        <div class="panel progress-panel"><div class="eyebrow">LEVEL JOURNEY</div><h2 id="progressLevel">Level 1</h2><p class="muted" id="progressMessage">Keep learning to earn XP.</p><div class="progress-track thick"><div class="progress-fill" id="progressBar"></div></div></div>
-      </section>
-
-      <!-- PROFILE -->
-      <section class="page" id="profile">
-        <div class="page-intro"><div class="eyebrow">YOUR ACCOUNT</div><h1>My <span class="gradient-text">Profile.</span></h1><p class="muted">Personalize your learning space.</p></div>
-        <div class="profile-layout">
-          <div class="panel profile-card"><div class="profile-avatar" id="profileAvatar">C</div><h2 id="profileDisplayName">Student</h2><p class="muted">FUTORIA Student</p><div class="profile-level" id="profileLevel">LEVEL 1</div></div>
-          <div class="panel">
-            <div class="eyebrow">PERSONAL DETAILS</div><h3>Edit profile</h3>
-            <form id="profileForm" class="profile-form">
-              <label>Your name<input id="nameInput" maxlength="30" placeholder="Enter your name"></label>
-              <label>Target exam date<input id="examInput" type="date"></label>
-              <button class="btn primary" type="submit">Save changes</button>
-            </form>
-            <p class="muted small-text">Your profile information is saved on this browser.</p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer"><div class="footer-brand">FUTORIA<span>.</span></div><p>Learn Anything. Achieve Everything.</p><small>© 2026 FUTORIA. All rights reserved. · Created by Chanuka Sankalpa</small></footer>
     </div>
-  </main>
-  <div class="toast" id="toast"></div>
-  <script src="script.js"></script>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="small">MORE THAN A CLASSROOM</div>
+            <h2>Everything in One Place</h2>
+            <p>Tools and resources to make your learning journey better.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="glass feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Study Notes</h3>
+                <p>Organize your study notes and keep important information together.</p>
+                <span class="status">Basic version available</span>
+            </div>
+
+            <div class="glass feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Online Quizzes</h3>
+                <p>Test your knowledge with interactive questions and quizzes.</p>
+                <span class="status">Demo available</span>
+            </div>
+
+            <div class="glass feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Past Papers</h3>
+                <p>A dedicated place for examination papers and answers.</p>
+                <span class="status">Coming Soon</span>
+            </div>
+
+            <div class="glass feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Study Assistant</h3>
+                <p>An intelligent study assistant to help explain difficult concepts.</p>
+                <span class="status">Coming Soon</span>
+            </div>
+
+            <div class="glass feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Coding Playground</h3>
+                <p>Explore programming and practice writing code.</p>
+                <span class="status">Coming Soon</span>
+            </div>
+
+            <div class="glass feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Study Planner</h3>
+                <p>Create your own study tasks and organize your learning time.</p>
+                <span class="status">Basic version available</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- STUDY SPACE -->
+<section id="study">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="small">YOUR PERSONAL WORKSPACE</div>
+            <h2>My Study Space</h2>
+            <p>Write notes and organize your study tasks.</p>
+        </div>
+
+        <div class="study-grid">
+
+            <div class="glass study-card">
+                <h3>📚 My Notes</h3>
+                <p>Write and save your personal study notes on this device.</p>
+
+                <textarea id="noteText" placeholder="Write your study notes here..."></textarea>
+
+                <button class="btn btn-primary" id="saveNote">Save Notes</button>
+                <p class="saved-message" id="noteMessage"></p>
+            </div>
+
+            <div class="glass study-card">
+                <h3>🎯 Study Planner</h3>
+                <p>Add tasks to organize your study activities.</p>
+
+                <div class="task-row">
+                    <input type="text" id="taskInput" placeholder="Enter a study task...">
+                    <button class="btn btn-primary" id="addTask">Add</button>
+                </div>
+
+                <ul id="task-list"></ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="small">TEST YOUR KNOWLEDGE</div>
+            <h2>Quick Quiz</h2>
+            <p>Try this sample Physics question.</p>
+        </div>
+
+        <div class="glass study-card">
+            <h3>Physics • Motion</h3>
+
+            <div class="quiz-question">
+                What is the SI unit of velocity?
+            </div>
+
+            <button class="option" data-answer="wrong">A. Newton (N)</button>
+            <button class="option" data-answer="correct">B. Metre per second (m/s)</button>
+            <button class="option" data-answer="wrong">C. Joule (J)</button>
+            <button class="option" data-answer="wrong">D. Watt (W)</button>
+
+            <p id="quiz-result">Select an answer to check your result.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section>
+    <div class="container">
+
+        <div class="glass cta">
+            <div class="tag">THE JOURNEY STARTS NOW</div>
+
+            <h2>Build Your Future<br>With Knowledge.</h2>
+
+            <p>
+                Every expert was once a beginner.<br>
+                Keep learning. Keep growing.
+            </p>
+
+            <a href="#subjects" class="btn btn-primary">Explore FUTORIA ↗</a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container footer-content">
+
+        <a href="#home" class="logo">FUTORIA<span>.</span></a>
+
+        <p>Created by Chanuka Sankalpa</p>
+
+        <p>© 2026 FUTORIA. All rights reserved.</p>
+
+    </div>
+</footer>
+
+<script>
+// THEME TOGGLE
+const themeBtn = document.getElementById("themeBtn");
+
+if (localStorage.getItem("futoria-theme") === "light") {
+    document.body.classList.add("light");
+    themeBtn.textContent = "☾";
+}
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    const lightMode = document.body.classList.contains("light");
+
+    localStorage.setItem("futoria-theme", lightMode ? "light" : "dark");
+    themeBtn.textContent = lightMode ? "☾" : "☀";
+});
+
+// MOBILE MENU
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+    });
+});
+
+// NOTES
+const noteText = document.getElementById("noteText");
+const saveNote = document.getElementById("saveNote");
+const noteMessage = document.getElementById("noteMessage");
+
+noteText.value = localStorage.getItem("futoria-notes") || "";
+
+saveNote.addEventListener("click", () => {
+    localStorage.setItem("futoria-notes", noteText.value);
+    noteMessage.textContent = "✓ Your notes have been saved on this device.";
+});
+
+// STUDY PLANNER
+const taskInput = document.getElementById("taskInput");
+const addTask = document.getElementById("addTask");
+const taskList = document.getElementById("task-list");
+
+let tasks = JSON.parse(localStorage.getItem("futoria-tasks") || "[]");
+
+function saveTasks() {
+    localStorage.setItem("futoria-tasks", JSON.stringify(tasks));
+}
+
+function showTasks() {
+    taskList.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        const del = document.createElement("button");
+
+        span.textContent = task;
+        del.textContent = "×";
+        del.className = "delete-task";
+        del.setAttribute("aria-label", "Delete task");
+
+        del.addEventListener("click", () => {
+            tasks.splice(index, 1);
+            saveTasks();
+            showTasks();
+        });
+
+        li.appendChild(span);
+        li.appendChild(del);
+        taskList.appendChild(li);
+    });
+}
+
+addTask.addEventListener("click", () => {
+    const task = taskInput.value.trim();
+
+    if (!task) {
+        alert("Please enter a task first.");
+        return;
+    }
+
+    tasks.push(task);
+    saveTasks();
+    showTasks();
+    taskInput.value = "";
+});
+
+taskInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        addTask.click();
+    }
+});
+
+showTasks();
+
+// QUIZ
+document.querySelectorAll(".option").forEach(option => {
+    option.addEventListener("click", () => {
+        const result = document.getElementById("quiz-result");
+
+        if (option.dataset.answer === "correct") {
+            result.textContent = "✓ Correct! The SI unit of velocity is m/s.";
+        } else {
+            result.textContent = "Not quite. Try again!";
+        }
+    });
+});
+</script>
+
 </body>
 </html>
