@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FUTORIA | A/L Hub & Tools</title>
+  <title>FUTORIA | A/L Hub &amp; Tools</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand">FUTORIA</a>
+      <a href="#top" class="brand">FUTORIA.</a>
       <nav class="nav">
         <a href="#subjects">A/L Subjects</a>
         <a href="#study-tools">Study Tools</a>
         <a href="#online-tools">Free Tools</a>
         <a href="#resources">Resources</a>
       </nav>
-      <button id="themeToggle" class="btn btn-primary" type="button" aria-label="Toggle theme">
-        Light Mode
-      </button>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn btn-primary btn-sm" type="button" aria-label="Toggle theme">
+          Light Mode
+        </button>
+        <button id="openLoginBtn" class="btn-auth" type="button">Login</button>
+      </div>
     </div>
   </header>
 
   <main id="top" class="container">
     <section class="hero glass">
-      <p class="eyebrow">futoria-lk.github.io</p>
-      <h1>Minimal study workspace for G.C.E. Advanced Level.</h1>
+      <p class="eyebrow">WELCOME TO THE FUTURE</p>
+      <h1>Learn Anything.<br />Achieve Everything.</h1>
       <p class="subtitle">
-        Subject cards, active recall workflows, free browser utilities, and structured notes in one clean interface.
+        One platform for G.C.E. Advanced Level subjects, active recall workflows, free browser utilities, and curated study resources.
       </p>
       <div class="hero-actions">
-        <a href="#subjects" class="btn btn-primary">Explore Subjects</a>
+        <a href="#subjects" class="btn btn-primary">Explore FUTORIA &#8599;</a>
         <a href="#resources" class="btn btn-ghost">Open Resources</a>
       </div>
     </section>
@@ -53,7 +56,7 @@
         </article>
         <article class="card glass">
           <h3>Chemistry</h3>
-          <p>Organic pathways, hydrocarbons, bonding, physical chemistry, and Feynman recall prompts.</p>
+          <p>Organic pathways, hydrocarbons, bonding, physical chemistry, and recall prompts.</p>
           <a href="#resources" class="btn btn-primary btn-sm">Mechanisms</a>
         </article>
         <article class="card glass">
@@ -80,7 +83,7 @@
         </article>
         <article class="card glass">
           <h3>Feynman Checkpoint</h3>
-          <p>Explain one mechanism or theorem out loud without looking at your book, then log gaps.</p>
+          <p>Explain one mechanism or theorem out loud without looking at notes, then log gaps.</p>
           <button class="btn btn-primary btn-sm" type="button" data-toast="Feynman session logged.">Log Session</button>
         </article>
         <article class="card glass">
@@ -153,10 +156,34 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>FUTORIA</span>
-      <span class="meta">Built for focused study</span>
+      <span>FUTORIA.</span>
+      <span class="meta">futoria-lk.github.io</span>
     </div>
   </footer>
+
+  <div id="authModal" class="auth-backdrop" aria-hidden="true">
+    <div class="auth-card glass" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button id="closeLoginBtn" class="auth-close" type="button" aria-label="Close">&times;</button>
+      <p class="auth-eyebrow">FUTORIA ACCOUNT</p>
+      <h2 id="authTitle">Sign in</h2>
+      <p class="auth-sub">Access your A/L workspace, study logs, and saved links.</p>
+
+      <form id="loginForm" class="auth-form">
+        <label class="auth-field">
+          <span>Email</span>
+          <input id="authEmail" type="email" required placeholder="you@example.com" />
+        </label>
+        <label class="auth-field">
+          <span>Password</span>
+          <input id="authPassword" type="password" required placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" />
+        </label>
+        <button type="submit" class="auth-submit">Continue</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+      <button id="googleDemoBtn" type="button" class="auth-google">Continue with Google</button>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
