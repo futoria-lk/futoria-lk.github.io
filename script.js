@@ -77,3 +77,59 @@ timerReset?.addEventListener("click", () => {
 });
 
 renderTimer();
+const authModal = document.getElementById("authModal");
+const openLoginBtn = document.getElementById("openLoginBtn");
+const closeLoginBtn = document.getElementById("closeLoginBtn");
+const loginForm = document.getElementById("loginForm");
+const googleDemoBtn = document.getElementById("googleDemoBtn");
+
+const AUTH_KEY = "futoria-user";
+
+function syncAuthButton() {
+  if (!openLoginBtn) return;
+  const saved = localStorage.getItem(AUTH_KEY);
+  openLoginBtn.textContent = saved ? saved.split("@")[0] : "Login";
+}
+
+function openAuth() {
+  const saved = localStorage.getItem(AUTH_KEY);
+  if (saved) {
+    localStorage.removeItem(AUTH_KEY);
+    syncAuthButton();
+    if (typeof showToast === "function") showToast("Signed out.");
+    return;
+  }
+  authModal?.classList.add("open");
+  authModal?.setAttribute("aria-hidden", "false");
+}
+
+function closeAuth() {
+  authModal?.classList.remove("open");
+  authModal?.setAttribute("aria-hidden", "true");
+}
+
+openLoginBtn?.addEventListener("click", openAuth);
+closeLoginBtn?.addEventListener("click", closeAuth);
+
+authModal?.addEventListener("click", (e) => {
+  if (e.target === authModal) closeAuth();
+});
+
+loginForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = document.getElementById("authEmail")?.value.trim();
+  if (!email) return;
+  localStorage.setItem(AUTH_KEY, email);
+  syncAuthButton();
+  closeAuth();
+  if (typeof showToast === "function") showToast(`Signed in as ${email}`);
+});
+
+googleDemoBtn?.addEventListener("click", () => {
+  localStorage.setItem(AUTH_KEY, "student@futoria.lk");
+  syncAuthButton();
+  closeAuth();
+  if (typeof showToast === "function") showToast("Signed in with Google (demo).");
+});
+
+syncAuthButton();
