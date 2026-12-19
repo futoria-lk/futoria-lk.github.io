@@ -1,131 +1,188 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FUTORIA - Your all-in-one learning and productivity hub.">
-  <title>FUTORIA | Learn Anything</title>
+  <title>FUTORIA | Cyber Dashboard</title>
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header class="navbar">
-  <a href="#" class="logo">FUTORIA<span>.</span></a>
+  <!-- Full App Container -->
+  <div class="dashboard-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <h2>FUTORIA</h2>
+      </div>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#education">Education</a>
-    <a href="#tools">Tools</a>
-    <a href="#about">About</a>
-  </nav>
+      <nav class="side-nav">
+        <a href="#" class="nav-item active">
+          <span class="icon">⊞</span> Dashboard
+        </a>
+        <a href="#" class="nav-item">
+          <span class="icon">📅</span> Calendar
+        </a>
+        <a href="#" class="nav-item">
+          <span class="icon">☑</span> My Tasks
+        </a>
+        <a href="#" class="nav-item">
+          <span class="icon">📈</span> Statistics
+        </a>
+        <a href="#" class="nav-item">
+          <span class="icon">📚</span> A/L Subjects
+        </a>
+      </nav>
 
-  <button class="theme-btn" id="themeBtn">☀</button>
-</header>
+      <div class="sidebar-section">
+        <p class="section-title">SUBJECTS</p>
+        <div class="tag-item"><span class="dot math"></span> C. Maths</div>
+        <div class="tag-item"><span class="dot phy"></span> Physics</div>
+        <div class="tag-item"><span class="dot chem"></span> Chemistry</div>
+        <div class="tag-item"><span class="dot ict"></span> ICT</div>
+      </div>
 
-<main>
-  <section class="hero" id="home">
-    <div class="glass hero-card">
-      <p class="eyebrow">WELCOME TO THE FUTURE</p>
-      <h1>Learn Anything.<br>
-        <span>Achieve Everything.</span>
-      </h1>
-      <p class="hero-text">
-        One platform for learning, creativity and productivity.
-        Everything you need, in one place.
-      </p>
-      <a class="primary-btn" href="#education">
-        Explore FUTORIA ↗
-      </a>
-    </div>
-  </section>
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item"><span class="icon">⚙</span> Settings</a>
+      </div>
+    </aside>
 
-  <section class="section" id="education">
-    <p class="eyebrow">LEARN & GROW</p>
-    <h2>Education Hub</h2>
-    <p class="muted">Your A/L learning journey starts here.</p>
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="main-content">
+      
+      <!-- TOP HEADER -->
+      <header class="top-bar">
+        <div class="welcome-text">
+          <h1>Hi, Chanuka!</h1>
+          <p>Ready to master your studies today?</p>
+        </div>
 
-    <div class="grid">
-      <article class="glass subject">
-        <span>∑</span>
-        <h3>Combined Mathematics</h3>
-        <p>Mathematics made easier.</p>
-        <a href="#">Explore →</a>
-      </article>
+        <div class="header-actions">
+          <button class="btn-create" id="openTaskModal">+ Add Task</button>
+          <div class="profile-badge">
+            <span class="avatar">CS</span>
+          </div>
+        </div>
+      </header>
 
-      <article class="glass subject">
-        <span>⚛</span>
-        <h3>Physics</h3>
-        <p>Understand the laws of nature.</p>
-        <a href="#">Explore →</a>
-      </article>
+      <!-- BENTO GRID -->
+      <div class="bento-grid">
 
-      <article class="glass subject">
-        <span>⚗</span>
-        <h3>Chemistry</h3>
-        <p>Discover the world of chemistry.</p>
-        <a href="#">Explore →</a>
-      </article>
+        <!-- 1. OVERALL STATS CARD (Black Card) -->
+        <div class="card dark-card stats-card">
+          <div class="card-header">
+            <h3>Overall Information</h3>
+            <span class="more-icon">•••</span>
+          </div>
+          <div class="main-stat">
+            <h2 id="totalTasksCount">0</h2>
+            <p>Active tasks planned</p>
+          </div>
+          <div class="stat-mini-cards">
+            <div class="mini-card">
+              <span class="target-icon">◎</span>
+              <h4>4</h4>
+              <p>Subjects</p>
+            </div>
+            <div class="mini-card">
+              <span class="target-icon">⏳</span>
+              <h4 id="inProgressCount">1</h4>
+              <p>In Progress</p>
+            </div>
+            <div class="mini-card">
+              <span class="target-icon">✔</span>
+              <h4 id="completedCount">0</h4>
+              <p>Completed</p>
+            </div>
+          </div>
+        </div>
 
-      <article class="glass subject">
-        <span>⌘</span>
-        <h3>ICT</h3>
-        <p>Explore technology and coding.</p>
-        <a href="#">Explore →</a>
-      </article>
-    </div>
-  </section>
+        <!-- 2. WEEKLY PROGRESS GRAPH -->
+        <div class="card graph-card">
+          <div class="card-header">
+            <div>
+              <h3>Weekly Study Progress</h3>
+              <div class="legend">
+                <span><span class="dot math"></span> Self Study</span>
+                <span><span class="dot phy"></span> Classes</span>
+              </div>
+            </div>
+            <span class="badge">+32%</span>
+          </div>
+          <div class="graph-svg-container">
+            <svg viewBox="0 0 400 120" class="line-chart">
+              <defs>
+                <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:rgba(0,0,0,0.15);stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:rgba(0,0,0,0);stop-opacity:0" />
+                </linearGradient>
+              </defs>
+              <path d="M 0,90 Q 60,30 120,60 T 240,40 T 340,15 T 400,30 L 400,120 L 0,120 Z" fill="url(#grad)"/>
+              <path d="M 0,90 Q 60,30 120,60 T 240,40 T 340,15 T 400,30" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="340" cy="15" r="5" fill="#000000" />
+            </svg>
+            <div class="graph-days">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+          </div>
+        </div>
 
-  <section class="section" id="tools">
-    <p class="eyebrow">WORK SMARTER</p>
-    <h2>Useful Tools</h2>
+        <!-- 3. CIRCULAR PROGRESS CARD -->
+        <div class="card progress-circle-card">
+          <div class="card-header">
+            <h3>Syllabus Coverage</h3>
+            <span class="icon">📈</span>
+          </div>
+          <div class="circle-box">
+            <svg class="radial-svg" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
+              <circle cx="50" cy="50" r="40" class="circle-progress"></circle>
+            </svg>
+            <div class="circle-text">
+              <h3>72%</h3>
+              <p>Achieved</p>
+            </div>
+          </div>
+          <p class="circle-sub">+15% compared to last term</p>
+        </div>
 
-    <div class="grid">
-      <article class="glass subject">
-        <span>⌗</span>
-        <h3>Calculator</h3>
-        <p>Quick calculations.</p>
-      </article>
+        <!-- 4. STUDY / POMODORO TIMER CARD -->
+        <div class="card timer-card">
+          <div class="card-header">
+            <h3>Focus Timer (Pomodoro)</h3>
+            <span class="status-indicator">● Focus Mode</span>
+          </div>
+          <div class="timer-display">
+            <h1 id="timer">25:00</h1>
+          </div>
+          <div class="timer-controls">
+            <button class="btn-ctrl" id="startTimer">Start</button>
+            <button class="btn-ctrl secondary" id="pauseTimer">Pause</button>
+            <button class="btn-ctrl outline" id="resetTimer">Reset</button>
+          </div>
+        </div>
 
-      <article class="glass subject">
-        <span>▦</span>
-        <h3>Study Planner</h3>
-        <p>Organize your study time.</p>
-      </article>
+        <!-- 5. TASKS IN PROCESS (KANBAN STYLE) -->
+        <div class="card tasks-card-wide">
+          <div class="card-header">
+            <h3>Tasks in Process (<span id="taskLiveCount">2</span>)</h3>
+            <div class="task-actions">
+              <button class="btn-add-inline" onclick="addNewTaskPrompt()">+ New Card</button>
+            </div>
+          </div>
 
-      <article class="glass subject">
-        <span>◷</span>
-        <h3>Age Calculator</h3>
-        <p>Calculate your age.</p>
-      </article>
+          <div class="task-cards-list" id="taskContainer">
+            <!-- Dynamic task items loaded from JS -->
+          </div>
+        </div>
 
-      <article class="glass subject">
-        <span>▤</span>
-        <h3>Notes</h3>
-        <p>Keep your notes organized.</p>
-      </article>
-    </div>
-  </section>
+      </div>
+    </main>
+  </div>
 
-  <section class="section about" id="about">
-    <div class="glass about-card">
-      <p class="eyebrow">ABOUT US</p>
-      <h2>Knowledge for Everyone.</h2>
-      <p class="muted">
-        FUTORIA is a learning and productivity platform
-        designed to make useful digital tools accessible to everyone.
-      </p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <h2>FUTORIA.</h2>
-  <p>Learn Anything. Achieve Everything.</p>
-  <p>Created by Chanuka Sankalpa</p>
-  <small>© 2026 FUTORIA. All rights reserved.</small>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
