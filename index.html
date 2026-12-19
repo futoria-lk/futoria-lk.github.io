@@ -1,92 +1,164 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FUTORIA - Your all-in-one learning and productivity hub.">
-  <title>FUTORIA | Learn Anything</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTORIA | A/L Hub & Tools</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <a href="#" class="logo">FUTORIA<span>.</span></a>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#education">Education</a>
-      <a href="#tools">Tools</a>
-      <a href="#about">About</a>
-    </nav>
-    <button class="theme-btn" id="themeBtn">☀</button>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">FUTORIA</a>
+      <nav class="nav">
+        <a href="#subjects">A/L Subjects</a>
+        <a href="#study-tools">Study Tools</a>
+        <a href="#online-tools">Free Tools</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <button id="themeToggle" class="btn btn-primary" type="button" aria-label="Toggle theme">
+        Light Mode
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="glass hero-card">
-        <p class="eyebrow">WELCOME TO THE FUTURE</p>
-        <h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
-        <p class="hero-text">
-          One platform for learning, creativity and productivity.
-          Everything you need, in one place.
-        </p>
-        <a class="primary-btn" href="#education">Explore FUTORIA ↗</a>
+  <main id="top" class="container">
+    <section class="hero glass">
+      <p class="eyebrow">futoria-lk.github.io</p>
+      <h1>Minimal study workspace for G.C.E. Advanced Level.</h1>
+      <p class="subtitle">
+        Subject cards, active recall workflows, free browser utilities, and structured notes in one clean interface.
+      </p>
+      <div class="hero-actions">
+        <a href="#subjects" class="btn btn-primary">Explore Subjects</a>
+        <a href="#resources" class="btn btn-ghost">Open Resources</a>
       </div>
     </section>
 
-    <section class="section" id="education">
-      <p class="eyebrow">LEARN & GROW</p>
-      <h2>Education Hub</h2>
-      <p class="muted">Your A/L learning journey starts here.</p>
+    <section id="subjects" class="section">
+      <div class="section-head">
+        <h2>A/L Subjects</h2>
+        <span class="meta">Core Stream</span>
+      </div>
       <div class="grid">
-        <article class="glass subject">
-          <span>∑</span><h3>Combined Mathematics</h3>
-          <p>Mathematics made easier.</p>
-          <a href="#">Explore →</a>
+        <article class="card glass">
+          <h3>Combined Mathematics</h3>
+          <p>Pure &amp; Applied: calculus, integration, center of gravity, mechanics, and past paper drills.</p>
+          <a href="#resources" class="btn btn-primary btn-sm">Notes &amp; Papers</a>
         </article>
-        <article class="glass subject">
-          <span>⚛</span><h3>Physics</h3>
-          <p>Understand the laws of nature.</p>
-          <a href="#">Explore →</a>
+        <article class="card glass">
+          <h3>Physics</h3>
+          <p>Mechanics, thermodynamics, electricity, waves, and practical measurement guides.</p>
+          <a href="#resources" class="btn btn-primary btn-sm">Practicals</a>
         </article>
-        <article class="glass subject">
-          <span>⚗</span><h3>Chemistry</h3>
-          <p>Discover the world of chemistry.</p>
-          <a href="#">Explore →</a>
+        <article class="card glass">
+          <h3>Chemistry</h3>
+          <p>Organic pathways, hydrocarbons, bonding, physical chemistry, and Feynman recall prompts.</p>
+          <a href="#resources" class="btn btn-primary btn-sm">Mechanisms</a>
         </article>
-        <article class="glass subject">
-          <span>⌘</span><h3>ICT</h3>
-          <p>Explore technology and coding.</p>
-          <a href="#">Explore →</a>
+        <article class="card glass">
+          <h3>ICT</h3>
+          <p>Python fundamentals, data structures, logic gates, networking, and database schemas.</p>
+          <a href="#resources" class="btn btn-primary btn-sm">Code &amp; Guides</a>
         </article>
       </div>
     </section>
 
-    <section class="section" id="tools">
-      <p class="eyebrow">WORK SMARTER</p>
-      <h2>Useful Tools</h2>
+    <section id="study-tools" class="section">
+      <div class="section-head">
+        <h2>Study Tools</h2>
+        <span class="meta">Focus &amp; Recall</span>
+      </div>
+      <div class="grid grid-3">
+        <article class="card glass">
+          <h3>Pomodoro Timer</h3>
+          <p id="timerDisplay" class="timer">25:00</p>
+          <div class="btn-row">
+            <button id="timerStart" class="btn btn-primary btn-sm" type="button">Start</button>
+            <button id="timerReset" class="btn btn-ghost btn-sm" type="button">Reset</button>
+          </div>
+        </article>
+        <article class="card glass">
+          <h3>Feynman Checkpoint</h3>
+          <p>Explain one mechanism or theorem out loud without looking at your book, then log gaps.</p>
+          <button class="btn btn-primary btn-sm" type="button" data-toast="Feynman session logged.">Log Session</button>
+        </article>
+        <article class="card glass">
+          <h3>Error Log</h3>
+          <p>Track sign errors, unit conversions, and MCQ traps before timed revisions.</p>
+          <button class="btn btn-primary btn-sm" type="button" data-toast="Ready to review mistakes.">Open Checklist</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="online-tools" class="section">
+      <div class="section-head">
+        <h2>Free Online Tools</h2>
+        <span class="meta">Zero Cost</span>
+      </div>
       <div class="grid">
-        <article class="glass subject"><span>⌗</span><h3>Calculator</h3><p>Quick calculations.</p></article>
-        <article class="glass subject"><span>▦</span><h3>Study Planner</h3><p>Organize your study time.</p></article>
-        <article class="glass subject"><span>◷</span><h3>Age Calculator</h3><p>Calculate your age.</p></article>
-        <article class="glass subject"><span>▤</span><h3>Notes</h3><p>Keep your notes organized.</p></article>
+        <article class="card glass">
+          <h3>Desmos Graphing</h3>
+          <p>Plot functions, derivatives, and inequalities for fast visual checks.</p>
+          <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch</a>
+        </article>
+        <article class="card glass">
+          <h3>WolframAlpha</h3>
+          <p>Verify symbolic integrals, matrices, and unit conversions.</p>
+          <a href="https://www.wolframalpha.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch</a>
+        </article>
+        <article class="card glass">
+          <h3>JSON / Code Formatter</h3>
+          <p>Quickly inspect scripts and structured study datasets in the browser.</p>
+          <a href="https://jsonformatter.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch</a>
+        </article>
+        <article class="card glass">
+          <h3>PDF Compressor</h3>
+          <p>Shrink scanned past papers and notes to save mobile data while sharing.</p>
+          <a href="https://www.ilovepdf.com/compress_pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch</a>
+        </article>
       </div>
     </section>
 
-    <section class="section about" id="about">
-      <div class="glass about-card">
-        <p class="eyebrow">ABOUT US</p>
-        <h2>Knowledge for Everyone.</h2>
-        <p class="muted">FUTORIA is a learning and productivity platform designed to make useful digital tools accessible to everyone.</p>
+    <section id="resources" class="section">
+      <div class="section-head">
+        <h2>Resources</h2>
+        <span class="meta">Curated Vault</span>
+      </div>
+      <div class="list glass">
+        <div class="list-item">
+          <div>
+            <strong>Short Notes &amp; Formula Sheets</strong>
+            <p>High-yield summaries for rapid pre-exam revision.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-toast="Add your Drive/GitHub PDF link here.">View</button>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>Marking Schemes &amp; Past Papers</strong>
+            <p>Year-wise papers grouped by topic and difficulty.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-toast="Connect your papers folder link.">View</button>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>Tutoring &amp; Bilingual Sheets</strong>
+            <p>Clean Sinhala/English concept sheets for foundational learners.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-toast="Add sheet links in index.html.">View</button>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <h2>FUTORIA.</h2>
-    <p>Learn Anything. Achieve Everything.</p>
-    <p>Created by Chanuka Sankalpa</p>
-    <small>© 2026 FUTORIA. All rights reserved.</small>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>FUTORIA</span>
+      <span class="meta">Built for focused study</span>
+    </div>
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
