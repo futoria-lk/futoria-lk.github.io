@@ -12,6 +12,7 @@
   --input-bg: rgba(255, 255, 255, 0.05);
   --option-bg: #111113;
   --drawer-bg: rgba(8, 8, 10, 0.94);
+  --grid-line: rgba(255, 255, 255, 0.08);
   --neon: #00f0ff;
   --neon-soft: rgba(0, 240, 255, 0.35);
 }
@@ -30,6 +31,7 @@ html[data-theme="light"] {
   --input-bg: rgba(9, 9, 11, 0.04);
   --option-bg: #ffffff;
   --drawer-bg: rgba(255, 255, 255, 0.96);
+  --grid-line: rgba(9, 9, 11, 0.1);
 }
 
 *,
@@ -414,6 +416,13 @@ body.drawer-open {
   margin-top: 1.6rem;
 }
 
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
 .glass-card {
   padding: 1.5rem;
   border-radius: 18px;
@@ -487,7 +496,10 @@ body.drawer-open {
 }
 
 .planner-form select,
-.planner-form input {
+.planner-form input,
+.marks-form select,
+.marks-form input,
+.mini-select {
   padding: 0.62rem 0.82rem;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -497,13 +509,18 @@ body.drawer-open {
   font-size: 0.88rem;
 }
 
-.planner-form select option {
+.planner-form select option,
+.marks-form select option,
+.mini-select option {
   background: var(--option-bg);
   color: var(--text);
 }
 
 .planner-form select:focus,
-.planner-form input:focus {
+.planner-form input:focus,
+.marks-form select:focus,
+.marks-form input:focus,
+.mini-select:focus {
   border-color: var(--text);
 }
 
@@ -542,6 +559,144 @@ body.drawer-open {
 .plan-actions {
   display: flex;
   gap: 0.45rem;
+}
+
+/* Charts & Analytics */
+.chart-card {
+  padding: 1.4rem;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.chart-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.chart-head p {
+  margin: 0.2rem 0 0;
+  font-size: 0.83rem;
+}
+
+.stat-pill {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mini-select {
+  padding: 0.4rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.bar-chart {
+  height: 185px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.55rem;
+  padding: 0.65rem 0.4rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 34px;
+  height: 135px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  background: var(--btn-bg);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.35s ease;
+}
+
+.bar-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.bar-val {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.svg-wrap {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.45rem;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.marks-form {
+  display: grid;
+  grid-template-columns: 125px 1fr 74px auto;
+  gap: 0.5rem;
+}
+
+.marks-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mark-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mark-chip strong {
+  color: var(--text);
+}
+
+.mark-chip button {
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.mark-chip button:hover {
+  color: var(--text);
 }
 
 /* About Card */
@@ -683,10 +838,14 @@ body.drawer-open {
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 780px) {
-  .planner-form {
+  .planner-form,
+  .marks-form {
     grid-template-columns: 1fr;
   }
 }
@@ -695,11 +854,9 @@ body.drawer-open {
   .nav {
     display: none;
   }
-
   .grid-4 {
     grid-template-columns: 1fr;
   }
-
   .plan-item {
     flex-direction: column;
     align-items: flex-start;
