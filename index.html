@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FUTORIA | Cyber Dashboard</title>
+  <title>FUTORIA | Interactive Study Dashboard</title>
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js Library for Interactive Graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-  <!-- Full App Container -->
   <div class="dashboard-container">
     
-    <!-- LEFT SIDEBAR -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="brand">
         <span class="brand-icon">⚡</span>
@@ -20,140 +21,121 @@
       </div>
 
       <nav class="side-nav">
-        <a href="#" class="nav-item active">
-          <span class="icon">⊞</span> Dashboard
-        </a>
-        <a href="#" class="nav-item">
-          <span class="icon">📅</span> Calendar
-        </a>
-        <a href="#" class="nav-item">
-          <span class="icon">☑</span> My Tasks
-        </a>
-        <a href="#" class="nav-item">
-          <span class="icon">📈</span> Statistics
-        </a>
-        <a href="#" class="nav-item">
-          <span class="icon">📚</span> A/L Subjects
-        </a>
+        <a href="#" class="nav-item active"><span class="icon">⊞</span> Dashboard</a>
+        <a href="#graphSection" class="nav-item"><span class="icon">📈</span> Analytics</a>
+        <a href="#timerSection" class="nav-item"><span class="icon">⏱</span> Timer</a>
+        <a href="#goalsSection" class="nav-item"><span class="icon">☑</span> Goals</a>
+        <a href="#notesSection" class="nav-item"><span class="icon">📝</span> Notes</a>
       </nav>
 
       <div class="sidebar-section">
-        <p class="section-title">SUBJECTS</p>
-        <div class="tag-item"><span class="dot math"></span> C. Maths</div>
-        <div class="tag-item"><span class="dot phy"></span> Physics</div>
-        <div class="tag-item"><span class="dot chem"></span> Chemistry</div>
-        <div class="tag-item"><span class="dot ict"></span> ICT</div>
+        <p class="section-title">A/L SUBJECTS</p>
+        <div class="tag-item" onclick="filterSubject('Combined Maths')"><span class="dot math"></span> C. Maths</div>
+        <div class="tag-item" onclick="filterSubject('Physics')"><span class="dot phy"></span> Physics</div>
+        <div class="tag-item" onclick="filterSubject('Chemistry')"><span class="dot chem"></span> Chemistry</div>
+        <div class="tag-item" onclick="filterSubject('ICT')"><span class="dot ict"></span> ICT</div>
       </div>
 
       <div class="sidebar-footer">
-        <a href="#" class="nav-item"><span class="icon">⚙</span> Settings</a>
+        <div class="countdown-box">
+          <small>A/L EXAM IN</small>
+          <h3 id="examCountdown">000 Days</h3>
+        </div>
       </div>
     </aside>
 
-    <!-- MAIN DASHBOARD CONTENT -->
+    <!-- MAIN CONTENT -->
     <main class="main-content">
       
-      <!-- TOP HEADER -->
+      <!-- TOP BAR -->
       <header class="top-bar">
         <div class="welcome-text">
-          <h1>Hi, Chanuka!</h1>
-          <p>Ready to master your studies today?</p>
+          <h1>Hi, Chanuka! 🚀</h1>
+          <p>Master your knowledge. Shape the future.</p>
         </div>
 
         <div class="header-actions">
-          <button class="btn-create" id="openTaskModal">+ Add Task</button>
-          <div class="profile-badge">
-            <span class="avatar">CS</span>
-          </div>
+          <button class="btn-create" onclick="addNewTaskPrompt()">+ Add Task</button>
+          <div class="profile-badge">CS</div>
         </div>
       </header>
 
       <!-- BENTO GRID -->
       <div class="bento-grid">
 
-        <!-- 1. OVERALL STATS CARD (Black Card) -->
+        <!-- 1. OVERALL STATS CARD -->
         <div class="card dark-card stats-card">
           <div class="card-header">
-            <h3>Overall Information</h3>
-            <span class="more-icon">•••</span>
+            <h3>Study Overview</h3>
+            <span class="badge-dark">Live</span>
           </div>
           <div class="main-stat">
-            <h2 id="totalTasksCount">0</h2>
-            <p>Active tasks planned</p>
+            <h2 id="totalStudyHours">28.5</h2>
+            <p>Hours studied this week</p>
           </div>
           <div class="stat-mini-cards">
             <div class="mini-card">
-              <span class="target-icon">◎</span>
-              <h4>4</h4>
-              <p>Subjects</p>
+              <span class="target-icon">📚</span>
+              <h4 id="activeTaskCount">0</h4>
+              <p>Tasks</p>
             </div>
             <div class="mini-card">
-              <span class="target-icon">⏳</span>
-              <h4 id="inProgressCount">1</h4>
-              <p>In Progress</p>
+              <span class="target-icon">🎯</span>
+              <h4 id="goalPercentText">0%</h4>
+              <p>Goals Met</p>
             </div>
             <div class="mini-card">
-              <span class="target-icon">✔</span>
-              <h4 id="completedCount">0</h4>
-              <p>Completed</p>
+              <span class="target-icon">🔥</span>
+              <h4>5 Days</h4>
+              <p>Streak</p>
             </div>
           </div>
         </div>
 
-        <!-- 2. WEEKLY PROGRESS GRAPH -->
-        <div class="card graph-card">
+        <!-- 2. REAL INTERACTIVE GRAPH CARD -->
+        <div class="card graph-card" id="graphSection">
           <div class="card-header">
             <div>
-              <h3>Weekly Study Progress</h3>
-              <div class="legend">
-                <span><span class="dot math"></span> Self Study</span>
-                <span><span class="dot phy"></span> Classes</span>
-              </div>
+              <h3>Study Analytics</h3>
+              <p class="card-subtitle">Click buttons below to toggle data</p>
             </div>
-            <span class="badge">+32%</span>
+            <div class="chart-toggles">
+              <button class="toggle-btn active" onclick="updateChartData('week')">Week</button>
+              <button class="toggle-btn" onclick="updateChartData('month')">Month</button>
+            </div>
           </div>
-          <div class="graph-svg-container">
-            <svg viewBox="0 0 400 120" class="line-chart">
-              <defs>
-                <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" style="stop-color:rgba(0,0,0,0.15);stop-opacity:1" />
-                  <stop offset="100%" style="stop-color:rgba(0,0,0,0);stop-opacity:0" />
-                </linearGradient>
-              </defs>
-              <path d="M 0,90 Q 60,30 120,60 T 240,40 T 340,15 T 400,30 L 400,120 L 0,120 Z" fill="url(#grad)"/>
-              <path d="M 0,90 Q 60,30 120,60 T 240,40 T 340,15 T 400,30" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="340" cy="15" r="5" fill="#000000" />
-            </svg>
-            <div class="graph-days">
-              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-            </div>
+          <div class="chart-wrapper">
+            <canvas id="studyChart"></canvas>
           </div>
         </div>
 
-        <!-- 3. CIRCULAR PROGRESS CARD -->
-        <div class="card progress-circle-card">
+        <!-- 3. DYNAMIC CIRCULAR PROGRESS -->
+        <div class="card progress-circle-card" id="goalsSection">
           <div class="card-header">
-            <h3>Syllabus Coverage</h3>
-            <span class="icon">📈</span>
+            <h3>Target Completion</h3>
+            <span class="icon">🎯</span>
           </div>
           <div class="circle-box">
             <svg class="radial-svg" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
-              <circle cx="50" cy="50" r="40" class="circle-progress"></circle>
+              <circle id="progressCircle" cx="50" cy="50" r="40" class="circle-progress"></circle>
             </svg>
             <div class="circle-text">
-              <h3>72%</h3>
-              <p>Achieved</p>
+              <h3 id="progressCircleValue">0%</h3>
+              <p>Done</p>
             </div>
           </div>
-          <p class="circle-sub">+15% compared to last term</p>
+          <p class="circle-sub">Updates automatically with checklist</p>
         </div>
 
-        <!-- 4. STUDY / POMODORO TIMER CARD -->
-        <div class="card timer-card">
+        <!-- 4. FOCUS POMODORO TIMER WITH MODES -->
+        <div class="card timer-card" id="timerSection">
           <div class="card-header">
-            <h3>Focus Timer (Pomodoro)</h3>
-            <span class="status-indicator">● Focus Mode</span>
+            <h3>Focus Timer</h3>
+            <div class="timer-mode-pills">
+              <span class="mode-pill active" onclick="setTimerMode(25)">Study</span>
+              <span class="mode-pill" onclick="setTimerMode(5)">Break</span>
+            </div>
           </div>
           <div class="timer-display">
             <h1 id="timer">25:00</h1>
@@ -165,17 +147,34 @@
           </div>
         </div>
 
-        <!-- 5. TASKS IN PROCESS (KANBAN STYLE) -->
+        <!-- 5. INTERACTIVE GOALS CHECKLIST -->
+        <div class="card goals-card">
+          <div class="card-header">
+            <h3>Weekly Targets</h3>
+            <span class="tag-count" id="goalCompletedCount">0/4</span>
+          </div>
+          <div class="goals-list" id="goalsList">
+            <!-- Dynamic checklist items -->
+          </div>
+        </div>
+
+        <!-- 6. QUICK SCRATCHPAD / NOTES (Saves Auto) -->
+        <div class="card notes-card" id="notesSection">
+          <div class="card-header">
+            <h3>Quick Study Notes</h3>
+            <span class="auto-save-tag">Auto-saved</span>
+          </div>
+          <textarea id="quickNotes" placeholder="Type key formulas or reminders here... Saves automatically!"></textarea>
+        </div>
+
+        <!-- 7. TASKS IN PROCESS (KANBAN) -->
         <div class="card tasks-card-wide">
           <div class="card-header">
-            <h3>Tasks in Process (<span id="taskLiveCount">2</span>)</h3>
-            <div class="task-actions">
-              <button class="btn-add-inline" onclick="addNewTaskPrompt()">+ New Card</button>
-            </div>
+            <h3>Tasks In Process (<span id="taskLiveCount">0</span>)</h3>
+            <button class="btn-add-inline" onclick="addNewTaskPrompt()">+ New Task</button>
           </div>
-
           <div class="task-cards-list" id="taskContainer">
-            <!-- Dynamic task items loaded from JS -->
+            <!-- Dynamic task cards -->
           </div>
         </div>
 
