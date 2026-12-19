@@ -35,6 +35,7 @@
       <a href="#education" class="drawer-link">Education</a>
       <a href="#tools" class="drawer-link">Tools</a>
       <a href="#study-planner" class="drawer-link">Study Planner</a>
+      <a href="#progress-graphs" class="drawer-link">Progress Graphs</a>
       <a href="#about" class="drawer-link">About</a>
     </nav>
     <div class="drawer-footer">
@@ -60,6 +61,7 @@
         <a href="#top">Home</a>
         <a href="#education">Education</a>
         <a href="#tools">Tools</a>
+        <a href="#progress-graphs">Analytics</a>
         <a href="#about">About</a>
       </nav>
 
@@ -198,6 +200,62 @@
           <button type="submit" class="btn btn-primary btn-sm">Add Plan</button>
         </form>
         <div id="plannerList" class="planner-list"></div>
+      </div>
+    </section>
+
+    <!-- Daily Tasks & Paper Marks Graphs -->
+    <section id="progress-graphs" class="section">
+      <p class="eyebrow">ANALYTICS</p>
+      <h2 class="section-title">Tasks &amp; Paper Marks</h2>
+      <p class="section-sub">Track daily task completion and A/L paper score trends.</p>
+
+      <div class="grid-2">
+        <!-- Daily Task Graph -->
+        <article class="glass chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>Daily Tasks (Last 7 Days)</h3>
+              <p id="taskSummary" class="meta">0 / 0 completed</p>
+            </div>
+            <span id="taskRateBadge" class="stat-pill">0%</span>
+          </div>
+          <div id="taskBars" class="bar-chart" role="img" aria-label="Daily task completion chart"></div>
+        </article>
+
+        <!-- Paper Marks Graph -->
+        <article class="glass chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>Paper Marks Trend</h3>
+              <p id="marksSummary" class="meta">Average: --%</p>
+            </div>
+            <select id="marksFilter" class="mini-select" aria-label="Filter marks by subject">
+              <option value="ALL">All Subjects</option>
+              <option value="Combined Maths">Combined Maths</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="ICT">ICT</option>
+            </select>
+          </div>
+
+          <div class="svg-wrap">
+            <svg id="marksSvg" viewBox="0 0 420 175" width="100%" height="175" role="img" aria-label="Paper marks line graph"></svg>
+          </div>
+
+          <form id="marksForm" class="marks-form">
+            <select id="markSubject" aria-label="Paper subject">
+              <option value="Combined Maths">Combined Maths</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="ICT">ICT</option>
+            </select>
+            <input id="markLabel" type="text" placeholder="Paper (e.g. 2023 Past)" required />
+            <input id="markScore" type="number" min="0" max="100" placeholder="%" required />
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+
+          <div id="marksList" class="marks-chips"></div>
+        </article>
       </div>
     </section>
 
