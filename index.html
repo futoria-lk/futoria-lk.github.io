@@ -2,598 +2,1055 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="FUTORIA — a personal learning space for A/L students.">
-<title>FUTORIA — Learn Anything. Achieve Everything.</title>
+<title>FUTORIA — Learn Anything</title>
 <style>
-:root{--panel:rgba(255,255,255,.055);--bg:#030303;--surface:rgba(255,255,255,.045);--surface2:rgba(255,255,255,.075);--text:#f4f4f4;--muted:#999;--border:rgba(255,255,255,.12);--solid:#fff;--solidText:#080808;--green:#68d7a0;--red:#ff8585;--blue:#8cbfff;--shadow:0 18px 55px rgba(0,0,0,.26)}
-body.light{--panel:rgba(0,0,0,.045);--bg:#f1f2f5;--surface:rgba(255,255,255,.76);--surface2:#fff;--text:#151515;--muted:#696969;--border:rgba(0,0,0,.12);--solid:#111;--solidText:#fff;--green:#148a55;--red:#c84747;--blue:#276cb7;--shadow:0 18px 55px rgba(0,0,0,.07)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.035),transparent 27%),radial-gradient(circle at 90% 32%,rgba(255,255,255,.022),transparent 25%),var(--bg);color:var(--text);min-height:100vh;transition:background .25s,color .25s}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}.container{width:min(1190px,92%);margin:auto}.glass{background:var(--surface);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(18px);box-shadow:var(--shadow)}.muted{color:var(--muted)}.small-label{color:var(--muted);text-transform:uppercase;letter-spacing:2.4px;font-size:10px;font-weight:750;margin-bottom:11px}.section{padding:68px 0}.section-head{margin-bottom:28px}.section-head h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1.2px}.section-head p{color:var(--muted);font-size:13px;line-height:1.75;margin-top:9px;max-width:700px}.btn{border:1px solid var(--border);border-radius:10px;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-2px);opacity:.86}.btn-primary{background:var(--solid);color:var(--solidText);border-color:var(--solid)}.btn-ghost{background:var(--panel);color:var(--text)}.btn-danger{background:transparent;color:var(--red);border-color:rgba(255,120,120,.35)}.btn-small{padding:8px 11px;font-size:11px}.field{width:100%;color:var(--text);background:var(--panel);border:1px solid var(--border);outline:none;border-radius:10px;padding:12px 13px;margin:7px 0 12px}.field:focus{border-color:var(--muted)}.field::placeholder{color:var(--muted)}textarea.field{min-height:125px;resize:vertical;line-height:1.65}select.field option{background:var(--bg);color:var(--text)}label{font-size:11px;color:var(--muted);font-weight:700}.grid{display:grid;gap:16px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hidden{display:none!important}.empty{color:var(--muted);font-size:12px;padding:12px 0;line-height:1.6}
-/* INTRO */
-#introScreen{position:fixed;inset:0;z-index:500;background:radial-gradient(circle at 18% 25%,rgba(255,255,255,.11),transparent 27%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.07),transparent 28%),#070707;color:#fff;display:flex;align-items:center;justify-content:center;padding:25px;transition:opacity .65s,visibility .65s}#introScreen.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{max-width:820px;text-align:center;animation:introUp .9s ease both}.intro-logo{font-weight:950;font-size:clamp(38px,8vw,76px);letter-spacing:9px}.intro-logo span{color:#858585}.intro-line{height:1px;width:90px;background:#777;margin:25px auto}.intro-inner h1{font-size:clamp(25px,4.5vw,46px);line-height:1.2;letter-spacing:-1px}.intro-inner h1 span{color:#aaa}.intro-inner p{color:#aaa;line-height:1.85;font-size:14px;max-width:600px;margin:18px auto 27px}.intro-kicker{font-size:10px;letter-spacing:3px;color:#aaa;margin-bottom:18px}.intro-bottom{color:#777;font-size:10px;margin-top:28px;letter-spacing:1px}@keyframes introUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-/* HEADER */
-header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--border);backdrop-filter:blur(20px)}.navbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-size:23px;font-weight:950;letter-spacing:3px;white-space:nowrap}.logo span{color:var(--muted)}.navlinks{display:flex;align-items:center;gap:18px}.navlinks a{font-size:11px;font-weight:700;color:var(--muted);transition:.2s;white-space:nowrap}.navlinks a:hover,.navlinks a.active{color:var(--text)}.nav-actions{display:flex;gap:8px;align-items:center}.icon-btn{width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text)}.menu-btn{display:none}
-/* HERO */
-.hero{padding:48px 0 30px}.hero-box{padding:42px;position:relative;overflow:hidden;background:linear-gradient(110deg,var(--surface),transparent)}.hero-box:after{content:"F";position:absolute;right:35px;top:-75px;font-size:350px;font-weight:950;color:var(--text);opacity:.035;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:760px}.eyebrow{display:inline-block;padding:8px 13px;border:1px solid var(--border);border-radius:30px;color:var(--muted);font-size:10px;letter-spacing:2px;margin-bottom:20px}.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.06;letter-spacing:-3px}.hero h1 span{color:var(--muted)}.hero p{color:var(--muted);max-width:580px;line-height:1.85;font-size:14px;margin:18px 0 23px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.date-line{color:var(--muted);font-size:11px;margin-top:24px}
-/* DASHBOARD */
-.stats-grid{grid-template-columns:repeat(4,1fr)}.stat-card{padding:19px}.stat-icon{font-size:20px;margin-bottom:12px}.stat-number{font-size:29px;font-weight:850;letter-spacing:-1px}.stat-label{color:var(--muted);font-size:11px;margin-top:5px}.dashboard-grid{grid-template-columns:1.1fr .9fr;margin-top:16px}.panel{padding:22px}.panel h3{font-size:15px;margin-bottom:8px}.panel-sub{color:var(--muted);font-size:11px;line-height:1.6;margin-bottom:17px}.progress-track{height:7px;background:var(--surface2);border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--solid);border-radius:20px;transition:width .3s}.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}.mini-task{font-size:11px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}.mini-task:last-child{border:0}.activity-bars{height:120px;display:flex;align-items:flex-end;gap:10px;padding:12px 4px 0;border-bottom:1px solid var(--border)}.activity-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}.activity-bar{width:min(30px,70%);min-height:3px;border-radius:7px 7px 2px 2px;background:var(--solid);opacity:.8}.activity-day small{font-size:9px;color:var(--muted)}.activity-caption{font-size:10px;color:var(--muted);margin-top:10px}
-/* QUICK LINKS/SUBJECTS */
-.quick-grid{grid-template-columns:repeat(4,1fr)}.quick-card{padding:16px;display:flex;align-items:center;gap:12px;transition:.2s}.quick-card:hover{transform:translateY(-3px);border-color:var(--muted)}.quick-icon{width:39px;height:39px;display:grid;place-items:center;background:var(--surface2);border-radius:12px;font-size:18px}.quick-card strong{font-size:12px}.quick-card small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.subject-grid{grid-template-columns:repeat(4,1fr)}.subject-card{padding:21px;transition:.2s}.subject-card:hover{transform:translateY(-4px);border-color:var(--muted)}.subject-icon{width:46px;height:46px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:22px;margin-bottom:17px}.subject-card h3{font-size:14px;margin-bottom:8px}.subject-card p{font-size:11px;color:var(--muted);line-height:1.65;min-height:54px}.subject-card .btn{margin-top:14px}
-/* NOTES */
-.notes-layout{grid-template-columns:245px 1fr}.notes-sidebar{padding:12px;height:max-content}.subject-tab{width:100%;text-align:left;padding:12px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;margin:3px 0;font-size:11px;font-weight:700}.subject-tab.active{background:var(--surface2);border-color:var(--border);color:var(--text)}.notes-main{padding:21px}.notes-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notes-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}.note-card{padding:16px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}.note-card h4{font-size:13px;margin:8px 0}.note-card p{font-size:11px;line-height:1.65;color:var(--muted)}.note-card ul{padding-left:18px;margin:9px 0;color:var(--muted);font-size:11px;line-height:1.75}.note-formula{padding:9px 11px;background:var(--surface2);border-radius:8px;font-size:11px;margin-top:9px;line-height:1.6;overflow-wrap:anywhere}.note-card-foot{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:13px}.note-card-foot small{color:var(--muted);font-size:9px}.notes-note{color:var(--muted);font-size:10px;line-height:1.7;margin-top:17px}
-/* TOOLS */
-.tool-grid{grid-template-columns:repeat(2,1fr)}.tool-card{padding:22px}.tool-card h3{font-size:16px;margin-bottom:8px}.tool-description{color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:15px}.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.task-list,.resource-list{list-style:none;margin-top:12px}.task{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--border);font-size:11px}.task:last-child{border:0}.task input{accent-color:var(--text);width:15px;height:15px}.task-name{flex:1;min-width:0;overflow-wrap:anywhere}.task.completed .task-name{text-decoration:line-through;color:var(--muted)}.task-meta{font-size:9px;color:var(--muted);margin-top:4px}.timer-face{font-size:clamp(48px,8vw,73px);font-weight:850;letter-spacing:-3px;text-align:center;padding:22px 0;font-variant-numeric:tabular-nums}.timer-caption{text-align:center;color:var(--muted);font-size:11px}.timer-controls,.timer-modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:15px}.flashcard{min-height:155px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}.flash-label{font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:15px}.flash-text{font-size:18px;line-height:1.5;font-weight:750}.flash-hint{font-size:10px;color:var(--muted);margin-top:15px}.quiz-question{font-size:16px;font-weight:750;line-height:1.55;margin:20px 0}.quiz-option{width:100%;text-align:left;padding:12px;margin:5px 0;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:11px;transition:.15s}.quiz-option:hover:not(:disabled){background:var(--surface2)}.quiz-option.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}.quiz-option.incorrect{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}.quiz-feedback{font-size:11px;color:var(--muted);margin:12px 0;min-height:18px;line-height:1.55}.quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.quiz-count{font-size:10px;color:var(--muted)}.resource-item{padding:11px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}.resource-item:last-child{border:0}.resource-item a{font-size:11px;flex:1;overflow-wrap:anywhere}.resource-item small{display:block;color:var(--muted);margin-top:4px}
-/* RESOURCES / ABOUT / FOOTER */
-.resource-links{grid-template-columns:repeat(3,1fr)}.resource-link{padding:19px}.resource-link h3{font-size:13px;margin-bottom:7px}.resource-link p{color:var(--muted);font-size:10px;line-height:1.6;margin-bottom:13px}.notice{padding:13px 15px;background:var(--surface);border:1px solid var(--border);border-radius:11px;color:var(--muted);font-size:10px;line-height:1.7;margin-top:15px}.cta{padding:45px 22px;text-align:center}.cta h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px}.cta p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:20px}footer{border-top:1px solid var(--border);padding:28px 0;margin-top:45px}.footer-content{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.footer-content p{font-size:10px;color:var(--muted)}#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);padding:12px 17px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:10px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:600;box-shadow:var(--shadow);max-width:90%;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}#topBtn{position:fixed;right:21px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--solid);color:var(--solidText);font-size:18px;box-shadow:var(--shadow);display:none;z-index:90}#topBtn.show{display:block}
-@media(max-width:980px){.navlinks{gap:11px}.navlinks a{font-size:10px}.subject-grid,.quick-grid{grid-template-columns:repeat(2,1fr)}.resource-links{grid-template-columns:1fr 1fr}}
-@media(max-width:720px){.navbar{min-height:64px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:64px;left:0;width:100%;background:var(--bg);padding:18px 5%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:16px}.navlinks.open{display:flex}.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.tool-grid,.notes-layout{grid-template-columns:1fr}.notes-sidebar{display:grid;grid-template-columns:1fr 1fr}.notes-cards{grid-template-columns:1fr}.hero{padding-top:28px}.hero-box{padding:27px 21px}.hero h1{letter-spacing:-2px}.section{padding:49px 0}.footer-content{flex-direction:column;text-align:center}}
-@media(max-width:430px){.subject-grid,.quick-grid,.resource-links{grid-template-columns:1fr}.stats-grid{gap:9px}.stat-card{padding:14px}.inline-fields,.notes-controls{grid-template-columns:1fr}.logo{font-size:20px}.hero h1{font-size:38px}}
-
-/* FUTORIA 2.0 — responsive upgrades */
-:root{--accent:#9b8cff;--accent2:#65d8c5}
-.btn,.glass,.subject-card,.quick-card{will-change:transform}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){.glass{animation:softRise .55s both}.stat-card:hover,.tool-card:hover{transform:translateY(-3px);transition:transform .25s}.activity-bar{transition:height .55s cubic-bezier(.2,.8,.2,1)}@keyframes softRise{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
-#loginScreen{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,rgba(155,140,255,.22),transparent 32%),radial-gradient(circle at 85% 80%,rgba(101,216,197,.14),transparent 30%),#08090d;color:#fff}
-.login-card{width:min(440px,100%);padding:clamp(25px,6vw,42px);border:1px solid rgba(255,255,255,.16);border-radius:25px;background:rgba(255,255,255,.065);backdrop-filter:blur(22px);box-shadow:0 25px 90px rgba(0,0,0,.4);animation:loginIn .7s ease both}
-@keyframes loginIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
-.login-brand{font-size:35px;font-weight:950;letter-spacing:6px}.login-brand span{color:#aaa}.login-card h1{font-size:27px;margin:28px 0 8px}.login-card p{color:#aaa;font-size:12px;line-height:1.7;margin-bottom:22px}.login-card label{color:#ccc}.login-card .field{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.17);color:white}.login-foot{font-size:10px;color:#777;text-align:center;margin-top:20px}
-#appShell{display:none}#appShell.unlocked{display:block}.login-user{font-size:10px;color:var(--muted);padding:0 8px}.login-out{font-size:10px!important}
-.extra-tools{grid-template-columns:1.1fr 1fr}.tracker-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.chart-wrap{height:245px;position:relative;margin-top:12px}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:5px}.calc{max-width:520px;margin:auto}.calc-screen{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:15px;text-align:right;margin:12px 0 14px;min-height:78px;overflow:hidden}.calc-expression{font-size:12px;color:var(--muted);min-height:18px;overflow-wrap:anywhere}.calc-result{font-size:29px;font-weight:800;overflow-wrap:anywhere}.calc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.calc-key{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;min-height:43px;font-weight:700;font-size:12px;transition:.15s}.calc-key:hover{background:var(--surface2);transform:translateY(-1px)}.calc-key.operator{color:var(--accent)}.calc-key.equals{background:var(--solid);color:var(--solidText)}.sound-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sound-row input{flex:1;min-width:110px;accent-color:var(--accent)}.sound-status{font-size:10px;color:var(--muted);margin-top:10px}.custom-timer{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.custom-timer .field{margin-bottom:0}.tracker-total{font-size:27px;font-weight:850;margin:8px 0}.tracker-hint{font-size:10px;color:var(--muted);line-height:1.6}
-@media(max-width:720px){.extra-tools{grid-template-columns:1fr}.tracker-controls{grid-template-columns:1fr 1fr}.tracker-controls button{grid-column:1/-1}.calc-grid{gap:5px}.calc-key{min-height:42px}.chart-wrap{height:210px}.login-card{border-radius:20px}}
-@media(max-width:380px){.calc-key{font-size:10px;min-height:39px}.custom-timer{grid-template-columns:1fr}}
-
-
-/* FUTORIA AI — red accent button */
-#futoriaAiFab{position:fixed;right:22px;bottom:24px;z-index:1100;border:1px solid rgba(255,105,105,.55);border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#ff3434,#a90019);color:#fff;font-weight:850;display:flex;align-items:center;gap:9px;box-shadow:0 10px 34px rgba(220,0,35,.32),0 0 24px rgba(255,40,65,.16);opacity:1;cursor:not-allowed;transition:transform .25s,box-shadow .25s}
-#futoriaAiFab .ai-orb{width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;font-size:15px}
-.ai-coming{font-size:8px;letter-spacing:1.1px;color:#fff;border:1px solid rgba(255,255,255,.42);border-radius:20px;padding:5px 7px;background:rgba(0,0,0,.12)}
-.mobile-bottom-nav{display:none}
-/* Desktop icon rail inspired by the supplied dashboard reference */
-.desktop-side-nav{position:fixed;left:15px;top:105px;bottom:22px;width:66px;z-index:95;display:flex;flex-direction:column;align-items:center;gap:12px;padding:13px 8px;border:1px solid var(--border);border-radius:23px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(22px);box-shadow:var(--shadow)}
-.desktop-side-nav a{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;color:#fff;font-size:21px;box-shadow:0 6px 18px rgba(0,0,0,.2);transition:transform .2s,filter .2s,box-shadow .2s}
-.desktop-side-nav a:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12);box-shadow:0 9px 24px rgba(0,0,0,.28)}
-.desktop-side-nav a:nth-child(1){background:linear-gradient(145deg,#27b9ff,#0876d9)}
-.desktop-side-nav a:nth-child(2){background:linear-gradient(145deg,#19d6a0,#07976d)}
-.desktop-side-nav a:nth-child(3){background:linear-gradient(145deg,#ffbd35,#f08300)}
-.desktop-side-nav a:nth-child(4){background:linear-gradient(145deg,#8065ff,#4a36d5)}
-.desktop-side-nav a:nth-child(5){background:linear-gradient(145deg,#ff43c8,#d60091)}
-.desktop-side-nav a:nth-child(6){background:linear-gradient(145deg,#26d98b,#079c55)}
-.desktop-side-nav a:nth-child(7){background:linear-gradient(145deg,#ffd83d,#e6a900)}
-.desktop-side-nav a:nth-child(8){background:linear-gradient(145deg,#ff5656,#d90024)}
-@media(min-width:721px){header .container,main.container,footer .container{width:calc(100% - 125px);max-width:1500px;margin-left:105px;margin-right:20px}.navlinks{display:none!important}}
-/* richer slow-moving background glow */
-body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 15% 18%,rgba(40,120,255,.09),transparent 28%),radial-gradient(circle at 82% 75%,rgba(160,70,255,.075),transparent 30%),radial-gradient(circle at 55% 5%,rgba(255,50,70,.045),transparent 24%);animation:futoriaGlow 16s ease-in-out infinite alternate}
-@keyframes futoriaGlow{0%{opacity:.55;transform:scale(1)}100%{opacity:1;transform:scale(1.08)}}
-@media(max-width:720px){
-  body{padding-bottom:82px}
-  header{top:0}
-  .navlinks{display:none!important}
-  .menu-btn{display:none!important}
-  .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1050;display:flex;align-items:stretch;gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));overflow-x:auto;overscroll-behavior-x:contain;background:rgba(5,5,5,.94);border-top:1px solid rgba(255,255,255,.13);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);scrollbar-width:none}
-  .mobile-bottom-nav::-webkit-scrollbar{display:none}
-  .desktop-side-nav{display:none}
-  .mobile-bottom-nav{justify-content:space-between;gap:3px;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
-  .mobile-bottom-nav a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 1px;border-radius:12px;color:#aaa;transition:background .2s,color .2s,transform .2s}
-  .mobile-bottom-nav a:active{background:rgba(255,255,255,.12);color:#fff;transform:scale(.96)}
-  .mobile-bottom-nav a span{font-size:19px;line-height:1}
-  .mobile-bottom-nav a small{font-size:clamp(7px,2vw,9px);font-weight:750;white-space:nowrap}
-  #futoriaAiFab{right:12px;bottom:91px;padding:9px 12px}
-  #topBtn{bottom:91px}
-  .hero{padding-top:25px}
+:root{
+  --bg:#080808;--panel:#141414;--panel2:#1b1b1b;
+  --text:#f5f5f5;--muted:#a1a1a1;--line:#292929;
+  --red:#ed243c;--red2:#b90028;
 }
-@media(max-width:480px){.mobile-bottom-nav a small{font-size:7px}#futoriaAiFab{right:10px;bottom:91px}}
-/* Subtle moving light in the background; respects reduced-motion settings. */
-body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 22% 28%,rgba(255,255,255,.035),transparent 30%),radial-gradient(ellipse at 78% 72%,rgba(130,130,130,.025),transparent 34%);animation:ambientDrift 22s ease-in-out infinite alternate}
-@keyframes ambientDrift{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.04)}}
-@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+body.light{
+  --bg:#f3f3f5;--panel:#fff;--panel2:#eeeef1;
+  --text:#171717;--muted:#686868;--line:#dedee2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  font-family:Arial,Helvetica,sans-serif;background:var(--bg);
+  color:var(--text);min-height:100vh;transition:.25s;
+}
+body:before{
+  content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 15% 20%,#ed243c22,transparent 35%),
+  radial-gradient(ellipse at 85% 75%,#ed243c12,transparent 35%);
+  animation:glow 15s ease-in-out infinite alternate;
+}
+@keyframes glow{to{transform:translate(3%,2%) scale(1.08)}}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1150px,92%);margin:auto}
+section{padding:58px 0;scroll-margin-top:80px}
+h1,h2,h3{letter-spacing:-.5px}
+p{line-height:1.7}
+.muted,.sub{color:var(--muted)}
+.sub{font-size:13px;margin-top:8px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:bold;margin-bottom:12px}
+.section-title{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:17px;padding:21px;transition:.2s;
+}
+.card:hover{border-color:#ed243c66}
+.grid{display:grid;gap:15px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 16px;border-radius:10px;font-size:12px;font-weight:bold;
+  border:1px solid transparent;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.primary,.btn-primary{
+  color:white!important;background:linear-gradient(135deg,#ff4b5d,#b90028)!important;
+  border-color:#ff5365!important;box-shadow:0 5px 18px #ed243c30;
+}
+.secondary,.btn-secondary{
+  color:var(--text);background:var(--panel2);border-color:var(--line);
+}
+.danger{color:#ff6675;background:transparent;border-color:#ed243c66}
+.small{padding:8px 11px;font-size:11px}
+.field{
+  display:block;width:100%;padding:12px 13px;margin:7px 0 13px;
+  border:1px solid var(--line);border-radius:9px;
+  background:var(--panel2);color:var(--text);outline:none;
+}
+.field:focus{border-color:var(--red)}
+label{font-size:12px;color:var(--muted);font-weight:bold}
+textarea.field{min-height:100px;resize:vertical}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.empty{font-size:12px;color:var(--muted);padding:12px 0}
+
+/* LOGIN */
+#loginScreen{
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;
+  justify-content:center;padding:20px;background:#080808;
+}
+.login-card{
+  width:min(420px,100%);padding:32px;border:1px solid #333;
+  border-radius:20px;background:#111;box-shadow:0 20px 70px #0008;
+}
+.brand{font-size:27px;font-weight:950;letter-spacing:4px}
+.brand span{color:#ff4357}
+.login-card h1{font-size:30px;margin:28px 0 8px;color:white}
+.login-card p{color:#aaa;font-size:13px;margin-bottom:23px}
+.login-card label{color:#bbb}
+.login-card .field{background:#1a1a1a;color:white;border-color:#333}
+.login-card .btn{width:100%;padding:14px}
+.login-foot{font-size:9px;color:#777;text-align:center;margin-top:18px;letter-spacing:1px}
+
+/* INTRO */
+#introScreen{
+  position:fixed;inset:0;z-index:900;background:#080808;color:white;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:25px;transition:.6s;
+}
+#introScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{max-width:700px;animation:rise .8s ease}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.intro-logo{font-size:clamp(40px,9vw,78px);font-weight:950;letter-spacing:8px}
+.intro-logo span{color:#ff4357}
+.intro-line{width:75px;height:2px;background:#ed243c;margin:22px auto}
+.intro-inner h1{font-size:clamp(28px,5vw,48px);line-height:1.2}
+.intro-inner h1 span{color:#ff5365}
+.intro-inner p{color:#aaa;font-size:14px;margin:17px auto 25px;max-width:580px}
+.intro-kicker{font-size:10px;letter-spacing:3px;color:#aaa;margin-bottom:15px}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(18px);
+}
+.navbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.navlinks{display:flex;gap:16px;align-items:center}
+.navlinks a{font-size:11px;color:var(--muted);font-weight:bold}
+.navlinks a:hover{color:#ff5365}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{
+  width:38px;height:38px;border:1px solid var(--line);
+  border-radius:50%;background:var(--panel);color:var(--text);
+}
+.menu-btn{display:none}
+
+/* HERO */
+.hero{padding-top:35px}
+.hero-box{
+  padding:clamp(25px,5vw,48px);border:1px solid var(--line);
+  border-radius:20px;background:linear-gradient(110deg,var(--panel),var(--bg));
+  overflow:hidden;position:relative;
+}
+.hero-box:after{
+  content:"F";position:absolute;right:35px;top:-85px;
+  font-size:330px;font-weight:950;color:var(--text);opacity:.025;
+}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.hero h1{font-size:clamp(39px,7vw,72px);line-height:1.06;letter-spacing:-3px}
+.hero h1 span{color:#ff5365}
+.hero p{color:var(--muted);font-size:14px;margin:18px 0 22px;max-width:570px}
+.hero-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.date-line{font-size:11px;color:var(--muted);margin-top:23px}
+
+/* DASHBOARD */
+.stats{grid-template-columns:repeat(4,1fr);margin-top:22px}
+.stat-icon{font-size:22px;margin-bottom:12px}
+.stat-number{font-size:30px;font-weight:900}
+.stat-label{font-size:11px;color:var(--muted);margin-top:5px}
+.dashboard-grid{grid-template-columns:1fr 1fr;margin-top:15px}
+.activity-bars{height:110px;display:flex;align-items:end;gap:12px}
+.activity-day{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}
+.activity-bar{width:65%;background:var(--red);border-radius:6px 6px 0 0;min-height:3px}
+.activity-day small{font-size:9px;color:var(--muted)}
+.quick-grid{grid-template-columns:repeat(4,1fr)}
+.quick-card{display:flex;gap:12px;align-items:center}
+.quick-icon{font-size:23px}
+.quick-card strong{font-size:12px;display:block}
+.quick-card small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+
+/* SUBJECTS */
+.subject-grid{grid-template-columns:repeat(4,1fr)}
+.subject-icon{font-size:26px;margin-bottom:13px}
+.subject-card h3{font-size:15px;margin-bottom:8px}
+.subject-card p{font-size:11px;color:var(--muted);min-height:55px}
+.subject-card .btn{margin-top:14px}
+
+/* NOTES */
+.notes-layout{grid-template-columns:220px 1fr}
+.notes-sidebar{padding:12px}
+.subject-tab{
+  width:100%;text-align:left;padding:12px;border:1px solid transparent;
+  border-radius:9px;background:transparent;color:var(--muted);
+  font-size:12px;font-weight:bold;margin:3px 0;
+}
+.subject-tab.active{background:#ed243c18;color:#ff6473;border-color:#ed243c66}
+.notes-cards{grid-template-columns:repeat(2,1fr);margin-top:15px}
+.note-card{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.note-card h3{font-size:14px;margin:9px 0}
+.note-card p,.note-card li{font-size:11px;color:var(--muted);line-height:1.7}
+.note-card ul{padding-left:18px;margin:8px 0}
+.formula{background:var(--panel2);padding:9px;border-radius:8px;font-size:12px;margin-top:9px}
+
+/* STUDY TOOLS */
+.tool-grid{grid-template-columns:1fr 1fr}
+.tool-card h3{font-size:16px;margin-bottom:8px}
+.tool-card>p{font-size:11px;color:var(--muted);margin-bottom:13px}
+.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.task input{accent-color:var(--red)}
+.task-name{flex:1;overflow-wrap:anywhere}
+.task.completed .task-name{text-decoration:line-through;color:var(--muted)}
+.timer-face{text-align:center;font-size:clamp(50px,8vw,75px);font-weight:900;padding:20px;font-variant-numeric:tabular-nums}
+.timer-caption{text-align:center;color:var(--muted);font-size:11px}
+.timer-controls,.timer-modes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.flashcard{min-height:150px;display:grid;place-content:center;text-align:center;cursor:pointer}
+.flash-text{font-size:19px;font-weight:bold}
+.flash-hint{font-size:10px;color:var(--muted);margin-top:13px}
+
+/* QUIZ */
+.quiz-question{font-size:17px;font-weight:bold;line-height:1.6;margin:20px 0}
+.quiz-option{
+  display:block;width:100%;text-align:left;padding:12px;margin:6px 0;
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  border-radius:9px;font-size:12px;
+}
+.quiz-option:hover:not(:disabled){border-color:var(--red)}
+.quiz-option.correct{border-color:#36b879}
+.quiz-option.incorrect{border-color:#ed4356}
+.quiz-feedback{font-size:12px;color:var(--muted);margin:12px 0;min-height:20px}
+  /* PERSONAL NOTES */
+.saved-note{padding:12px;border-bottom:1px solid var(--line)}
+.saved-note strong{font-size:12px}
+.saved-note p{font-size:11px;color:var(--muted);margin-top:6px;white-space:pre-wrap}
+
+/* CALCULATOR */
+.calculator{max-width:390px;margin:auto}
+.calc-display{
+  background:var(--panel2);border:1px solid var(--line);
+  padding:20px;border-radius:12px;text-align:right;
+  font-size:30px;min-height:75px;overflow:hidden;
+}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.calc-key{
+  padding:17px 5px;border-radius:10px;background:var(--panel2);
+  border:1px solid var(--line);color:var(--text);font-size:16px;
+}
+.calc-key:hover{border-color:var(--red)}
+.calc-key.operator{color:#ff6575}
+.calc-key.equals{background:linear-gradient(135deg,#ff4b5d,#b90028);color:white}
+.calc-key.wide{grid-column:span 2}
+
+/* RESOURCES */
+.resource-grid{grid-template-columns:repeat(3,1fr)}
+.resource-card h3{font-size:14px;margin-bottom:8px}
+.resource-card p{font-size:11px;color:var(--muted);margin-bottom:13px}
+
+/* PROGRESS */
+.progress-row{margin:15px 0}
+.progress-row strong{font-size:12px}
+.progress-track{height:8px;background:var(--panel2);border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ff5264,#bd002d);border-radius:20px;width:0;transition:.3s}
+
+/* AI */
+.ai-box{text-align:center;padding:30px}
+.ai-box h3{font-size:21px;margin-bottom:10px}
+.ai-box p{font-size:12px;color:var(--muted);margin-bottom:15px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:30px}
+.footer-content{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}
+
+/* MOBILE */
+.mobile-bottom-nav{display:none}
+@media(max-width:900px){
+  .navlinks{gap:9px}
+  .navlinks a{font-size:10px}
+  .subject-grid{grid-template-columns:repeat(2,1fr)}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  body{padding-bottom:75px}
+  .navbar{min-height:62px}
+  .menu-btn{display:block}
+  .navlinks{
+    display:none;position:absolute;top:62px;left:0;right:0;
+    padding:20px 5%;background:var(--bg);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{font-size:13px;padding:4px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid,.tool-grid,.notes-layout{grid-template-columns:1fr}
+  .notes-sidebar{display:grid;grid-template-columns:1fr 1fr}
+  .notes-cards{grid-template-columns:1fr}
+  .resource-grid{grid-template-columns:1fr 1fr}
+  section{padding:43px 0}
+  .hero{padding-top:24px}
+  .hero h1{letter-spacing:-2px}
+  .mobile-bottom-nav{
+    position:fixed;bottom:0;left:0;right:0;z-index:200;
+    display:flex;justify-content:space-around;gap:3px;
+    padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+    background:#10090b;border-top:1px solid #ed243c55;
+    box-shadow:0 -7px 25px #ed243c18;
+  }
+  .mobile-bottom-nav a{
+    flex:1;min-width:0;text-align:center;color:white;
+    padding:7px 1px;border-radius:10px;
+    background:linear-gradient(145deg,#f13d50,#a90026);
+    font-size:17px;
+  }
+  .mobile-bottom-nav small{display:block;font-size:8px;margin-top:3px;font-weight:bold}
+}
+@media(max-width:430px){
+  .hero-buttons .btn{flex:1}
+  .resource-grid{grid-template-columns:1fr}
+  .inline-fields{grid-template-columns:1fr}
+  .card{padding:16px}
+  .subject-card p{min-height:0}
+}
 </style>
 </head>
 <body>
-<div id="loginScreen"><div class="login-card"><div class="login-brand">FUTORIA<span>.</span></div><div class="intro-line" style="margin:17px 0"></div><div class="small-label" style="color:#aaa">YOUR PERSONAL STUDY SPACE</div><h1>Welcome back.</h1><p>Sign in with your display name to open your personal learning dashboard. Your study data stays on this device.</p><label for="loginName">Your name</label><input class="field" id="loginName" maxlength="32" autocomplete="nickname" placeholder="Enter your name"><button class="btn btn-primary" id="loginBtn" style="width:100%;padding:14px;margin-top:5px">Continue to FUTORIA ↗</button><div class="login-foot">LOCAL DEMO PROFILE · NO PASSWORD REQUIRED</div></div></div>
-<div id="appShell">
 
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="brand">FUTORIA<span>.</span></div>
+    <h1>Welcome back.</h1>
+    <p>Your personal A/L learning space. Enter your name to continue.</p>
+    <label for="loginName">Your name</label>
+    <input class="field" id="loginName" placeholder="Enter your name" maxlength="30">
+    <button class="btn btn-primary" id="loginBtn">Continue to FUTORIA ↗</button>
+    <div class="login-foot">YOUR PERSONAL STUDY SPACE</div>
+  </div>
+</div>
 
-<!-- FIRST-VISIT INTRO -->
-<div id="introScreen">
+<!-- INTRO -->
+<div id="introScreen" class="hidden">
   <div class="intro-inner">
     <div class="intro-kicker">WELCOME TO YOUR NEXT CHAPTER</div>
     <div class="intro-logo">FUTORIA<span>.</span></div>
     <div class="intro-line"></div>
     <h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
-    <p>A focused learning space for curious minds. Explore A/L subjects, revise short notes, plan your study sessions and track your progress — one step at a time.</p>
-    <button class="btn btn-primary" id="enterBtn" style="padding:14px 23px">Enter FUTORIA <span>↗</span></button>
-    <div class="intro-bottom">LEARN • PRACTISE • IMPROVE</div>
+    <p>A focused learning space to organise your A/L studies, revise important concepts, practise questions and track your progress.</p>
+    <button class="btn btn-primary" id="enterBtn">Enter FUTORIA ↗</button>
+    <div class="intro-kicker" style="margin-top:25px">LEARN • PRACTISE • IMPROVE</div>
   </div>
 </div>
 
+<!-- HEADER -->
 <header>
   <div class="container navbar">
-    <a href="#home" class="logo">FUTORIA<span>.</span></a>
+    <a class="brand" href="#home">FUTORIA<span>.</span></a>
     <nav class="navlinks" id="navLinks">
-      <a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#subjects">Subjects</a><a href="#shortnotes">Short Notes</a><a href="#tools">Study Tools</a><a href="#quiz">Quiz</a><a href="#resources">Resources</a><a href="#progressLab">Progress</a>
+      <a href="#home">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#shortnotes">Notes</a>
+      <a href="#tools">Study Tools</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#resources">Resources</a>
+      <a href="#progress">Progress</a>
     </nav>
     <div class="nav-actions">
-      <span class="login-user" id="loginUser"></span><button class="btn btn-ghost btn-small login-out" id="logoutBtn">Log out</button>
-      <button class="icon-btn" id="themeBtn" title="Switch theme">☀</button>
-      <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
+      <button class="icon-btn" id="themeBtn" title="Change theme">☀</button>
+      <button class="icon-btn menu-btn" id="menuBtn">☰</button>
     </div>
   </div>
 </header>
 
-<nav class="desktop-side-nav" aria-label="Quick navigation">
-  <a href="#home" title="Home" aria-label="Home">⌂</a>
-  <a href="#dashboard" title="Dashboard" aria-label="Dashboard">▦</a>
-  <a href="#subjects" title="Subjects" aria-label="Subjects">▤</a>
-  <a href="#shortnotes" title="Short Notes" aria-label="Short Notes">✎</a>
-  <a href="#tools" title="Study Tools" aria-label="Study Tools">◷</a>
-  <a href="#quiz" title="Quiz" aria-label="Quiz">✓</a>
-  <a href="#resources" title="Resources" aria-label="Resources">▣</a>
-  <a href="#progressLab" title="Progress" aria-label="Progress">▥</a>
-</nav>
-
 <main class="container">
-  <!-- HOME -->
-  <section class="hero" id="home">
-    <div class="glass hero-box">
-      <div class="hero-content">
-        <div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div>
-        <h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
-        <p>Welcome to FUTORIA — a place to organise your A/L studies, understand key ideas, practise questions and keep moving towards your goals.</p>
-        <div class="hero-buttons"><a class="btn btn-primary" href="#subjects">Explore Subjects ↗</a><a class="btn btn-ghost" href="#shortnotes">Read Short Notes</a><a class="btn btn-ghost" href="#dashboard">My Dashboard</a></div>
-        <div class="date-line" id="todayDate"></div>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-box">
+    <div class="hero-content">
+      <div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div>
+      <h1>Learn Anything.<br><span>Achieve Everything.</span></h1>
+      <p>Welcome to FUTORIA. Plan your A/L studies, understand key ideas, practise questions and keep moving towards your goals.</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#subjects">Explore Subjects ↗</a>
+        <a class="btn btn-secondary" href="#shortnotes">Read Short Notes</a>
+        <a class="btn btn-secondary" href="#dashboard">Dashboard</a>
+      </div>
+      <div class="date-line" id="todayDate"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="eyebrow">YOUR OVERVIEW</div>
+  <h2 class="section-title">Student Dashboard</h2>
+  <p class="sub">Your personal study overview. Activity is saved in this browser.</p>
+  <div class="grid stats">
+    <div class="card"><div class="stat-icon">✅</div><div class="stat-number" id="statTasks">0</div><div class="stat-label">Tasks completed</div></div>
+    <div class="card"><div class="stat-icon">📝</div><div class="stat-number" id="statNotes">0</div><div class="stat-label">Notes saved</div></div>
+    <div class="card"><div class="stat-icon">📚</div><div class="stat-number" id="statTopics">0</div><div class="stat-label">Quiz answers correct</div></div>
+    <div class="card"><div class="stat-icon">⏱</div><div class="stat-number" id="statMinutes">0m</div><div class="stat-label">Focus time</div></div>
+  </div>
+  <div class="grid dashboard-grid">
+    <div class="card">
+      <h3>Study Activity</h3>
+      <p class="sub">Your weekly focus sessions</p>
+      <div class="activity-bars" id="activityBars"></div>
+    </div>
+    <div class="card">
+      <h3>Today's Tasks</h3>
+      <div id="dashboardTasks" class="sub">No tasks yet. Add tasks in Study Planner.</div>
+      <a class="btn btn-primary small" href="#tools" style="margin-top:12px">Open Planner</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section>
+  <div class="eyebrow">QUICK ACCESS</div>
+  <h2 class="section-title">Pick up where you left off</h2>
+  <div class="grid quick-grid" style="margin-top:20px">
+    <a class="card quick-card" href="#shortnotes"><span class="quick-icon">📚</span><span><strong>Short Notes</strong><small>Revise key concepts</small></span></a>
+    <a class="card quick-card" href="#tools"><span class="quick-icon">🗓️</span><span><strong>Study Planner</strong><small>Organise your tasks</small></span></a>
+    <a class="card quick-card" href="#quiz"><span class="quick-icon">🧠</span><span><strong>Practice Quiz</strong><small>Test your knowledge</small></span></a>
+    <a class="card quick-card" href="#tools"><span class="quick-icon">⏱️</span><span><strong>Focus Timer</strong><small>Study with focus</small></span></a>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="eyebrow">LEARN & EXPLORE</div>
+  <h2 class="section-title">Your A/L Subjects</h2>
+  <p class="sub">Choose a subject to explore its revision notes.</p>
+  <div class="grid subject-grid" style="margin-top:20px">
+    <div class="card subject-card">
+      <div class="subject-icon">∑</div><h3>Combined Mathematics</h3>
+      <p>Functions, calculus, vectors, mechanics and more.</p>
+      <button class="btn btn-primary small open-notes" data-subject="Combined Mathematics">Open Notes ↗</button>
+    </div>
+    <div class="card subject-card">
+      <div class="subject-icon">⚛</div><h3>Physics</h3>
+      <p>Measurement, mechanics, waves, electricity and more.</p>
+      <button class="btn btn-primary small open-notes" data-subject="Physics">Open Notes ↗</button>
+    </div>
+    <div class="card subject-card">
+      <div class="subject-icon">⚗</div><h3>Chemistry</h3>
+      <p>Atomic structure, bonding, energetics and equilibrium.</p>
+      <button class="btn btn-primary small open-notes" data-subject="Chemistry">Open Notes ↗</button>
+    </div>
+    <div class="card subject-card">
+      <div class="subject-icon">⌨</div><h3>ICT</h3>
+      <p>Number systems, logic, hardware, databases and programming.</p>
+      <button class="btn btn-primary small open-notes" data-subject="ICT">Open Notes ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- SHORT NOTES -->
+<section id="shortnotes">
+  <div class="eyebrow">REVISION LIBRARY</div>
+  <h2 class="section-title">Short Notes</h2>
+  <p class="sub">Quick revision material organised by subject.</p>
+  <div class="grid notes-layout" style="margin-top:20px">
+    <div class="card notes-sidebar" id="subjectTabs">
+      <button class="subject-tab active" data-subject="Physics">Physics</button>
+      <button class="subject-tab" data-subject="Combined Mathematics">Combined Mathematics</button>
+      <button class="subject-tab" data-subject="Chemistry">Chemistry</button>
+      <button class="subject-tab" data-subject="ICT">ICT</button>
+    </div>
+    <div class="card">
+      <div class="between"><h3 id="notesHeading">Physics Notes</h3><span class="eyebrow">REVISION</span></div>
+      <input class="field" id="noteSearch" placeholder="Search topics...">
+      <div class="grid notes-cards" id="notesCards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY TOOLS -->
+<section id="tools">
+  <div class="eyebrow">STUDY SMARTER</div>
+  <h2 class="section-title">Study Tools</h2>
+  <p class="sub">Useful tools to organise your daily learning.</p>
+  <div class="grid tool-grid" style="margin-top:20px">
+
+    <div class="card tool-card">
+      <h3>🗓️ Study Planner</h3>
+      <p>Add tasks and tick them when completed.</p>
+      <label>Study task</label>
+      <input class="field" id="taskInput" placeholder="Example: Revise Newton's laws">
+      <div class="inline-fields">
+        <div><label>Subject</label><select class="field" id="taskSubject"><option>Physics</option><option>Combined Mathematics</option><option>Chemistry</option><option>ICT</option><option>Other</option></select></div>
+        <div><label>Date</label><input class="field" type="date" id="taskDate"></div>
+      </div>
+      <button class="btn btn-primary" id="addTask">+ Add Task</button>
+      <div id="taskList" style="margin-top:13px"></div>
+    </div>
+
+    <div class="card tool-card">
+      <h3>⏱️ Focus Timer</h3>
+      <p>Set a study session and focus on one task.</p>
+      <div class="timer-modes">
+        <button class="btn btn-primary small timer-mode" data-time="25">25 min</button>
+        <button class="btn btn-secondary small timer-mode" data-time="45">45 min</button>
+        <button class="btn btn-secondary small timer-mode" data-time="60">60 min</button>
+      </div>
+      <div class="timer-face" id="timerDisplay">25:00</div>
+      <div class="timer-caption" id="timerCaption">Ready to focus?</div>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="timerStart">Start</button>
+        <button class="btn btn-secondary" id="timerPause">Pause</button>
+        <button class="btn btn-secondary" id="timerReset">Reset</button>
       </div>
     </div>
-  </section>
 
-  <!-- DASHBOARD -->
-  <section class="section" id="dashboard" style="padding-top:28px">
-    <div class="section-head"><div class="small-label">YOUR OVERVIEW</div><h2 id="welcomeHeading">Student Dashboard</h2><p>Your personal study overview. Your activity is saved locally in this browser.</p></div>
-    <div class="grid stats-grid">
-      <div class="glass stat-card"><div class="stat-icon">✅</div><div class="stat-number" id="statTasks">0</div><div class="stat-label">Tasks completed</div></div>
-      <div class="glass stat-card"><div class="stat-icon">📝</div><div class="stat-number" id="statNotes">0</div><div class="stat-label">Personal notes saved</div></div>
-      <div class="glass stat-card"><div class="stat-icon">📖</div><div class="stat-number" id="statTopics">0%</div><div class="stat-label">Topics completed</div></div>
-      <div class="glass stat-card"><div class="stat-icon">⏱</div><div class="stat-number" id="statMinutes">0m</div><div class="stat-label">Focus time recorded</div></div>
+    <div class="card tool-card">
+      <h3>📝 Personal Notes</h3>
+      <p>Write and save your own reminders and study notes.</p>
+      <label>Note title</label>
+      <input class="field" id="personalTitle" placeholder="Note title">
+      <label>Your note</label>
+      <textarea class="field" id="personalContent" placeholder="Write your notes here..."></textarea>
+      <button class="btn btn-primary" id="savePersonalNote">Save Note</button>
+      <div id="personalNotes" style="margin-top:12px"></div>
     </div>
-    <div class="grid dashboard-grid">
-      <div class="glass panel"><div class="spread"><div><h3>Study Activity</h3><p class="panel-sub">Completed focus sessions over the last 7 days.</p></div><span class="muted" style="font-size:10px">LOCAL TRACKER</span></div><div class="activity-bars" id="activityBars"></div><div class="activity-caption" id="activityCaption">Complete a focus timer session to see your activity here.</div></div>
-      <div class="glass panel"><h3>Today's Study Tasks</h3><p class="panel-sub">A quick look at your active tasks.</p><div id="dashboardTasks"><div class="empty">No active tasks yet. Add one in Study Planner.</div></div><a class="btn btn-ghost btn-small" href="#tools" style="margin-top:12px">Open Study Planner ↗</a></div>
-    </div>
-  </section>
 
-  <!-- QUICK ACCESS -->
-  <section class="section" style="padding-top:15px;padding-bottom:25px">
-    <div class="section-head"><div class="small-label">QUICK ACCESS</div><h2>Pick up where you left off</h2><p>Jump straight to the tools you use most.</p></div>
-    <div class="grid quick-grid">
-      <a class="glass quick-card" href="#shortnotes"><span class="quick-icon">📚</span><span><strong>Short Notes</strong><small>Revise key concepts</small></span></a>
-      <a class="glass quick-card" href="#tools"><span class="quick-icon">🗓</span><span><strong>Study Planner</strong><small>Organise your tasks</small></span></a>
-      <a class="glass quick-card" href="#quiz"><span class="quick-icon">🧠</span><span><strong>Practice Quiz</strong><small>Test your knowledge</small></span></a>
-      <a class="glass quick-card" href="#tools"><span class="quick-icon">⏱</span><span><strong>Focus Timer</strong><small>Study with focus</small></span></a>
-    </div>
-  </section>
-
-  <!-- SUBJECTS -->
-  <section class="section" id="subjects">
-    <div class="section-head"><div class="small-label">LEARN & EXPLORE</div><h2>Your A/L Subjects</h2><p>Select a subject to open its short notes and revision topics.</p></div>
-    <div class="grid subject-grid">
-      <div class="glass subject-card"><div class="subject-icon">∑</div><h3>Combined Mathematics</h3><p>Functions, calculus, vectors, mechanics and more.</p><button class="btn btn-ghost btn-small open-notes" data-subject="Combined Mathematics">Open Short Notes ↗</button></div>
-      <div class="glass subject-card"><div class="subject-icon">⚛</div><h3>Physics</h3><p>Measurement, mechanics, waves, electricity and more.</p><button class="btn btn-ghost btn-small open-notes" data-subject="Physics">Open Short Notes ↗</button></div>
-      <div class="glass subject-card"><div class="subject-icon">⚗</div><h3>Chemistry</h3><p>Atomic structure, bonding, energetics, equilibrium and more.</p><button class="btn btn-ghost btn-small open-notes" data-subject="Chemistry">Open Short Notes ↗</button></div>
-      <div class="glass subject-card"><div class="subject-icon">⌨</div><h3>ICT</h3><p>Number systems, logic, hardware, databases and programming.</p><button class="btn btn-ghost btn-small open-notes" data-subject="ICT">Open Short Notes ↗</button></div>
-    </div>
-  </section>
-
-  <!-- SHORT NOTES -->
-  <section class="section" id="shortnotes">
-    <div class="section-head"><div class="small-label">REVISION LIBRARY</div><h2>Short Notes</h2><p>Choose a subject, search for a topic and revise the key ideas. Mark topics as completed to update your dashboard.</p></div>
-    <div class="grid notes-layout">
-      <div class="glass notes-sidebar" id="notesTabs">
-        <button class="subject-tab active" data-subject="Combined Mathematics">∑ &nbsp; Combined Mathematics</button>
-        <button class="subject-tab" data-subject="Physics">⚛ &nbsp; Physics</button>
-        <button class="subject-tab" data-subject="Chemistry">⚗ &nbsp; Chemistry</button>
-        <button class="subject-tab" data-subject="ICT">⌨ &nbsp; ICT</button>
+    <div class="card tool-card">
+      <h3>🃏 Flashcards</h3>
+      <p>Test your memory with quick question cards.</p>
+      <div class="card flashcard" id="flashcard">
+        <div class="eyebrow">QUESTION</div>
+        <div class="flash-text" id="flashText">What is Newton's First Law?</div>
+        <div class="flash-hint">Tap the card to reveal the answer</div>
       </div>
-      <div class="glass notes-main">
-        <div class="spread"><div><h3 id="notesTitle" style="font-size:17px">Combined Mathematics</h3><p class="muted" id="notesCount" style="font-size:10px;margin-top:5px">Starter revision notes</p></div><span class="muted" id="notesProgress" style="font-size:10px">0 completed</span></div>
-        <div class="notes-controls"><input class="field" id="noteSearch" placeholder="Search topics..." aria-label="Search notes"><select class="field" id="noteFilter"><option value="all">All topics</option><option value="todo">Not completed</option><option value="done">Completed</option></select></div>
-        <div class="notes-cards" id="notesCards"></div>
-        <p class="notes-note">These are concise starter revision notes, not a replacement for the complete NIE syllabus, school lessons, practical work or past-paper practice. Check each topic against the syllabus and your teacher's materials.</p>
+      <div class="row" style="margin-top:13px">
+        <button class="btn btn-primary" id="flashNext">Next Card ↗</button>
+        <button class="btn btn-secondary" id="flashShuffle">Shuffle</button>
       </div>
     </div>
-  </section>
 
-  <!-- STUDY TOOLS -->
-  <section class="section" id="tools">
-    <div class="section-head"><div class="small-label">YOUR PERSONAL WORKSPACE</div><h2>Study Tools</h2><p>Plan your day, write your own notes, build flashcards and use focused study sessions.</p></div>
-    <div class="grid tool-grid">
-      <!-- PLANNER -->
-      <div class="glass tool-card">
-        <h3>🗓 Study Planner</h3><p class="tool-description">Add tasks, set due dates and tick them when finished.</p>
-        <label for="taskName">Task name</label><input class="field" id="taskName" placeholder="Example: Revise Newton's laws">
-        <div class="inline-fields"><div><label for="taskDate">Due date</label><input class="field" type="date" id="taskDate"></div><div><label for="taskPriority">Priority</label><select class="field" id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>
-        <button class="btn btn-primary" id="addTask">+ Add task</button>
-        <div class="spread" style="margin-top:18px"><label>Your tasks</label><select class="field" id="taskFilter" style="width:auto;margin:0"><option value="all">All</option><option value="active">Active</option><option value="done">Completed</option></select></div>
-        <ul class="task-list" id="taskList"></ul>
-      </div>
-      <!-- PERSONAL NOTES -->
-      <div class="glass tool-card">
-        <h3>📝 My Personal Notes</h3><p class="tool-description">Write your own class notes and save them in this browser. Download a copy when needed.</p>
-        <label for="personalSubject">Subject</label><select class="field" id="personalSubject"><option>Combined Mathematics</option><option>Physics</option><option>Chemistry</option><option>ICT</option><option>Other</option></select>
-        <label for="personalTitle">Title</label><input class="field" id="personalTitle" placeholder="Note title">
-        <label for="personalText">Content</label><textarea class="field" id="personalText" placeholder="Write your notes here..."></textarea>
-        <div class="row"><button class="btn btn-primary" id="savePersonalNote">Save note</button><button class="btn btn-ghost" id="downloadPersonalNote">Download .txt</button><button class="btn btn-ghost" id="clearPersonalNote">New note</button></div>
-        <label for="personalNoteSelect" style="display:block;margin-top:17px">Saved notes</label><select class="field" id="personalNoteSelect"><option value="">Choose a saved note</option></select>
-        <div class="row"><button class="btn btn-ghost btn-small" id="openPersonalNote">Open</button><button class="btn btn-danger btn-small" id="deletePersonalNote">Delete</button></div>
-      </div>
-      <!-- TIMER -->
-      <div class="glass tool-card">
-        <h3>⏱ Focus Timer</h3><p class="tool-description">Use a focus session and take breaks between study blocks.</p>
-        <div class="timer-modes"><button class="btn btn-ghost btn-small timer-mode" data-min="25" data-focus="yes">Focus 25m</button><button class="btn btn-ghost btn-small timer-mode" data-min="50" data-focus="yes">Focus 50m</button><button class="btn btn-ghost btn-small timer-mode" data-min="5" data-focus="no">Break 5m</button></div>
-        <div class="custom-timer"><div><label for="customHours">Custom hours</label><input class="field" type="number" id="customHours" min="0" max="23" value="1"></div><div><label for="customMinutes">Minutes</label><input class="field" type="number" id="customMinutes" min="0" max="59" value="0"></div></div><div class="row" style="justify-content:center;margin-top:9px"><button class="btn btn-ghost btn-small" id="setCustomTimer">Set custom timer</button></div><div class="timer-face" id="timerDisplay">25:00</div><div class="timer-caption" id="timerStatus">Ready when you are.</div>
-        <div class="timer-controls"><button class="btn btn-primary" id="timerStart">Start</button><button class="btn btn-ghost" id="timerPause">Pause</button><button class="btn btn-ghost" id="timerReset">Reset</button></div>
-        <p class="muted" style="font-size:10px;text-align:center;margin-top:15px">Only completed focus sessions are added to your activity chart.</p>
-      </div>
-      <!-- FLASHCARDS -->
-      <div class="glass tool-card">
-        <h3>🧠 Flashcards</h3><p class="tool-description">Create your own question-and-answer cards for active recall.</p>
-        <label for="flashQuestion">Question / Front</label><input class="field" id="flashQuestion" placeholder="Example: What is acceleration?">
-        <label for="flashAnswer">Answer / Back</label><textarea class="field" id="flashAnswer" style="min-height:75px" placeholder="Write the answer..."></textarea>
-        <button class="btn btn-primary" id="addFlash">Create flashcard</button>
-        <div class="spread" style="margin:19px 0 10px"><label>Your cards</label><span class="muted" id="flashCount" style="font-size:10px">0 cards</span></div>
-        <div class="glass flashcard" id="flashcard"><div class="flash-label">FLASHCARD</div><div class="flash-text" id="flashText">Create your first card</div><div class="flash-hint" id="flashHint">Your cards will appear here.</div></div>
-        <div class="timer-controls"><button class="btn btn-ghost btn-small" id="flashPrev">← Previous</button><button class="btn btn-primary btn-small" id="flashFlip">Show answer</button><button class="btn btn-ghost btn-small" id="flashNext">Next →</button><button class="btn btn-danger btn-small" id="flashDelete">Delete</button></div>
+    <div class="card tool-card">
+      <h3>🔢 Scientific Calculator</h3>
+      <p>Basic calculations and common scientific functions.</p>
+      <div class="calculator">
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-grid" id="calcGrid">
+          <button class="calc-key operator" data-value="C">C</button>
+          <button class="calc-key operator" data-value="(">(</button>
+          <button class="calc-key operator" data-value=")">)</button>
+          <button class="calc-key operator" data-value="/">÷</button>
+          <button class="calc-key" data-value="7">7</button>
+          <button class="calc-key" data-value="8">8</button>
+          <button class="calc-key" data-value="9">9</button>
+          <button class="calc-key operator" data-value="*">×</button>
+          <button class="calc-key" data-value="4">4</button>
+          <button class="calc-key" data-value="5">5</button>
+          <button class="calc-key" data-value="6">6</button>
+          <button class="calc-key operator" data-value="-">−</button>
+          <button class="calc-key" data-value="1">1</button>
+          <button class="calc-key" data-value="2">2</button>
+          <button class="calc-key" data-value="3">3</button>
+          <button class="calc-key operator" data-value="+">+</button>
+          <button class="calc-key" data-value="0">0</button>
+          <button class="calc-key" data-value=".">.</button>
+          <button class="calc-key operator" data-value="sqrt">√</button>
+          <button class="calc-key equals" data-value="=">=</button>
+          <button class="calc-key" data-value="sin">sin</button>
+          <button class="calc-key" data-value="cos">cos</button>
+          <button class="calc-key" data-value="tan">tan</button>
+          <button class="calc-key" data-value="pi">π</button>
+          <button class="calc-key" data-value="log">log</button>
+          <button class="calc-key" data-value="ln">ln</button>
+          <button class="calc-key" data-value="^">xʸ</button>
+          <button class="calc-key" data-value="back">⌫</button>
+        </div>
       </div>
     </div>
-  </section>
 
-
-  <!-- PRO STUDY WORKSPACE -->
-  <section class="section" id="progressLab">
-    <div class="section-head"><div class="small-label">YOUR PROGRESS, VISUALISED</div><h2>Study Hours & Smart Tools</h2><p>Record your study time, see your progress and use your scientific calculator and rain ambience.</p></div>
-    <div class="grid extra-tools">
-      <div class="glass tool-card"><div class="spread"><div><h3>📈 Study Hours Tracker</h3><p class="tool-description">Add the time you studied each day. Your graph updates automatically.</p></div><span class="small-label">PERSONAL ANALYTICS</span></div>
-        <div class="tracker-total" id="trackerTotal">0h 0m</div><div class="tracker-hint" id="trackerCaption">Total study time recorded.</div>
-        <div class="tracker-controls" style="margin-top:15px"><div><label for="studyDate">Study date</label><input class="field" type="date" id="studyDate"></div><div><label for="studyHours">Hours studied</label><input class="field" type="number" id="studyHours" min="0" max="24" step="0.25" placeholder="e.g. 2.5"></div><button class="btn btn-primary" id="addStudyHours">+ Add time</button></div>
-        <div class="spread" style="margin-top:16px"><label for="chartRange">Progress graph</label><select class="field" id="chartRange" style="width:auto;margin:0"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
-        <div class="chart-wrap"><canvas id="studyChart" aria-label="Study hours progress graph"></canvas></div><div class="chart-legend"><span><i class="legend-dot"></i>Study hours per day</span></div>
+    <div class="card tool-card">
+      <h3>🌧️ Rain Sounds</h3>
+      <p>Generate a gentle rain-like background sound using your browser.</p>
+      <div class="row">
+        <button class="btn btn-primary" id="rainToggle">▶ Play Rain</button>
+        <label for="rainVolume">Volume</label>
+        <input id="rainVolume" type="range" min="0" max="100" value="25">
       </div>
-      <div class="glass tool-card"><h3>🧮 Scientific Calculator</h3><p class="tool-description">Basic arithmetic, trigonometry, powers, roots and logarithms. Angle mode can be changed.</p>
-        <div class="spread"><label>Angle mode</label><select class="field" id="calcAngle" style="width:auto;margin:0"><option value="DEG">Degrees (DEG)</option><option value="RAD">Radians (RAD)</option></select></div>
-        <div class="calc-screen"><div class="calc-expression" id="calcExpression">Ready</div><div class="calc-result" id="calcResult">0</div></div>
-        <div class="calc-grid" id="calcKeys">
-          <button class="calc-key operator" data-calc="sin(">sin</button><button class="calc-key operator" data-calc="cos(">cos</button><button class="calc-key operator" data-calc="tan(">tan</button><button class="calc-key operator" data-calc="sqrt(">√</button><button class="calc-key operator" data-calc="^">xʸ</button>
-          <button class="calc-key operator" data-calc="log(">log</button><button class="calc-key operator" data-calc="ln(">ln</button><button class="calc-key operator" data-calc="π">π</button><button class="calc-key operator" data-calc="(">(</button><button class="calc-key operator" data-calc=")">)</button>
-          <button class="calc-key" data-calc="7">7</button><button class="calc-key" data-calc="8">8</button><button class="calc-key" data-calc="9">9</button><button class="calc-key operator" data-calc="÷">÷</button><button class="calc-key operator" data-calc="DEL">⌫</button>
-          <button class="calc-key" data-calc="4">4</button><button class="calc-key" data-calc="5">5</button><button class="calc-key" data-calc="6">6</button><button class="calc-key operator" data-calc="×">×</button><button class="calc-key operator" data-calc="AC">AC</button>
-          <button class="calc-key" data-calc="1">1</button><button class="calc-key" data-calc="2">2</button><button class="calc-key" data-calc="3">3</button><button class="calc-key operator" data-calc="−">−</button><button class="calc-key operator" data-calc="!">!</button>
-          <button class="calc-key" data-calc="0">0</button><button class="calc-key" data-calc=".">.</button><button class="calc-key" data-calc="Ans">Ans</button><button class="calc-key operator" data-calc="+">+</button><button class="calc-key equals" data-calc="=">=</button>
-        </div><p class="tracker-hint" style="margin-top:12px">Tip: use sin(30), cos(60), log(100), sqrt(25), and xʸ. Factorial works for non-negative whole numbers.</p>
-      </div>
-      <div class="glass tool-card" style="grid-column:1/-1"><div class="spread"><div><h3>🌧 Rain Ambience</h3><p class="tool-description">A gentle rain-like background sound for a calm study atmosphere. Sound is generated in your browser.</p></div><span class="small-label">FOCUS ATMOSPHERE</span></div><div class="sound-row"><button class="btn btn-primary" id="rainToggle">▶ Play rain sound</button><label for="rainVolume">Volume</label><input type="range" id="rainVolume" min="0" max="100" value="28"><span class="muted" id="rainVolumeText" style="font-size:10px">28%</span></div><div class="sound-status" id="rainStatus">Sound is off. Press play when you are ready.</div></div>
+      <p class="sub" id="rainStatus">Sound is currently off.</p>
     </div>
-  </section>
 
-  <!-- QUIZ -->
-  <section class="section" id="quiz">
-    <div class="section-head"><div class="small-label">PRACTISE & IMPROVE</div><h2>Practice Quiz</h2><p>Try sample questions from each subject. These are practice examples, not official examination questions.</p></div>
-    <div class="glass panel">
-      <div class="spread"><div><label for="quizSubject">Choose subject</label><select class="field" id="quizSubject" style="min-width:220px"><option>Combined Mathematics</option><option>Physics</option><option>Chemistry</option><option>ICT</option></select></div><span class="quiz-count" id="quizCount">Question 1</span></div>
-      <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
-      <div class="quiz-question" id="quizQuestion">Choose a subject to start.</div><div id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback">Select an answer.</div>
-      <div class="quiz-footer"><span class="quiz-count" id="quizScore">Score: 0</span><button class="btn btn-primary" id="quizNext" disabled>Next question →</button></div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- RESOURCE LINKS -->
-  <section class="section" id="resources">
-    <div class="section-head"><div class="small-label">TRUSTED LEARNING LINKS</div><h2>Resources & Study Library</h2><p>Use official education resources for syllabus information and additional learning materials.</p></div>
-    <div class="grid resource-links">
-      <div class="glass resource-link"><h3>National Institute of Education</h3><p>Find official curriculum syllabuses and education materials.</p><a class="btn btn-ghost btn-small" href="https://nie.lk/selesyll" target="_blank" rel="noopener noreferrer">Open NIE Syllabuses ↗</a></div>
-      <div class="glass resource-link"><h3>NIE Other Materials</h3><p>Explore additional resource books and learning materials.</p><a class="btn btn-ghost btn-small" href="https://nie.lk/showom" target="_blank" rel="noopener noreferrer">Open NIE Materials ↗</a></div>
-      <div class="glass resource-link"><h3>Department of Examinations</h3><p>Find examination evaluation reports and related resources.</p><a class="btn btn-ghost btn-small" href="https://www.doenets.lk/evaluationreports" target="_blank" rel="noopener noreferrer">Open Reports ↗</a></div>
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
+  <h2 class="section-title">Quick Quiz</h2>
+  <p class="sub">Try a few questions and check your understanding.</p>
+  <div class="card" style="max-width:700px;margin-top:20px">
+    <div class="between"><strong id="quizSubject">Physics</strong><span class="eyebrow" id="quizCount">Question 1</span></div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="between">
+      <span class="sub" id="quizScore">Score: 0</span>
+      <button class="btn btn-primary" id="quizNext">Next Question ↗</button>
     </div>
-    <div class="glass tool-card" style="margin-top:16px">
-      <h3>🔗 My Saved Links</h3><p class="tool-description">Save your own trusted websites, class resources and study videos here.</p>
-      <div class="inline-fields"><div><label for="resourceName">Resource title</label><input class="field" id="resourceName" placeholder="Example: Physics revision video"></div><div><label for="resourceUrl">Full URL</label><input class="field" id="resourceUrl" placeholder="https://example.com"></div></div>
-      <button class="btn btn-primary" id="addResource">+ Save link</button><ul class="resource-list" id="resourceList"></ul>
-    </div>
-    <div class="notice"><strong>About FUTORIA:</strong> This version is a static website. Your personal tasks, notes, flashcards and progress stay in the browser on this device. The login is a local display-name profile, not a secure online account. Your data does not sync between devices. Never enter passwords or private information into this demo.</div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" style="padding-top:15px">
-    <div class="glass cta"><div class="small-label">KEEP MOVING FORWARD</div><h2>Small steps. Big achievements.</h2><p>Learn something today. Practise it tomorrow. Keep building your future.</p><a href="#shortnotes" class="btn btn-primary">Start Revising ↗</a></div>
-  </section>
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="eyebrow">USEFUL LINKS</div>
+  <h2 class="section-title">Learning Resources</h2>
+  <p class="sub">Helpful official and educational websites.</p>
+  <div class="grid resource-grid" style="margin-top:20px">
+    <div class="card resource-card"><h3>📘 e-Thaksalawa</h3><p>Sri Lankan school learning resources.</p><a class="btn btn-primary small" href="https://www.e-thaksalawa.moe.gov.lk/" target="_blank" rel="noopener">Visit Website ↗</a></div>
+    <div class="card resource-card"><h3>🎓 NIE Sri Lanka</h3><p>National Institute of Education resources.</p><a class="btn btn-primary small" href="https://www.nie.lk/" target="_blank" rel="noopener">Visit Website ↗</a></div>
+    <div class="card resource-card"><h3>📚 OpenStax</h3><p>Free textbooks and educational materials.</p><a class="btn btn-primary small" href="https://openstax.org/" target="_blank" rel="noopener">Visit Website ↗</a></div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress">
+  <div class="eyebrow">YOUR JOURNEY</div>
+  <h2 class="section-title">Progress Tracker</h2>
+  <p class="sub">Your task completion and quiz performance.</p>
+  <div class="card" style="margin-top:20px">
+    <div class="progress-row"><div class="between"><strong>Study tasks completed</strong><span id="taskPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="taskProgress"></div></div></div>
+    <div class="progress-row"><div class="between"><strong>Quiz accuracy</strong><span id="quizPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div></div>
+    <div class="progress-row"><div class="between"><strong>Focus time</strong><span id="focusTotal">0 minutes</span></div><div class="progress-track"><div class="progress-fill" id="focusProgress"></div></div></div>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="card ai-box">
+    <div class="eyebrow">FUTORIA AI</div>
+    <h3>Your AI Study Assistant</h3>
+    <p>AI study assistance is coming soon. This feature will be connected when an AI service is configured.</p>
+    <button class="btn btn-primary" disabled>Coming Soon</button>
+  </div>
+</section>
+
 </main>
 
-<footer><div class="container footer-content"><a href="#home" class="logo">FUTORIA<span>.</span></a><p>Created by Chanuka Sankalpa</p><p>© 2026 FUTORIA. All rights reserved.</p></div></footer>
+<footer>
+  <div class="container footer-content">
+    <div class="brand">FUTORIA<span>.</span></div>
+    <p>Learn • Practise • Improve</p>
+    <p>© 2026 FUTORIA. Personal learning space.</p>
+  </div>
+</footer>
 
-<!-- FUTORIA AI — COMING SOON -->
-<button id="futoriaAiFab" type="button" aria-label="Futoria AI coming soon" disabled>
-  <span class="ai-orb">✦</span> Futoria AI <span class="ai-coming">COMING SOON</span>
-</button>
-
-<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-  <a href="#home"><span>⌂</span><small>Home</small></a>
-  <a href="#dashboard"><span>▦</span><small>Dashboard</small></a>
-  <a href="#subjects"><span>▤</span><small>Subjects</small></a>
-  <a href="#shortnotes"><span>✎</span><small>Notes</small></a>
-  <a href="#tools"><span>◷</span><small>Tools</small></a>
-  <a href="#quiz"><span>✓</span><small>Quiz</small></a>
-  <a href="#resources"><span>↗</span><small>Resources</small></a>
-  <a href="#progressLab"><span>▥</span><small>Progress</small></a>
+<!-- MOBILE NAV -->
+<nav class="mobile-bottom-nav">
+  <a href="#home">⌂<small>Home</small></a>
+  <a href="#dashboard">▦<small>Dashboard</small></a>
+  <a href="#subjects">▤<small>Subjects</small></a>
+  <a href="#tools">◷<small>Tools</small></a>
+  <a href="#progress">▥<small>Progress</small></a>
 </nav>
-
-<button id="topBtn" aria-label="Back to top" title="Back to top">↑</button>
-<div id="toast" role="status" aria-live="polite"></div>
-
 <script>
-/* FUTORIA DATA & FUNCTIONS — all features run in this one file */
-const $ = id => document.getElementById(id);
-function loadData(key, fallback){try{const value=localStorage.getItem("futoria_"+key);return value?JSON.parse(value):fallback}catch(e){return fallback}}
-function saveData(key,value){try{localStorage.setItem("futoria_"+key,JSON.stringify(value))}catch(e){toast("Browser storage is full. Download your important notes for backup.")}}
-let toastTimer;
-function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
+/* STORAGE */
+const getData=(key,fallback=[])=>{
+  try{return JSON.parse(localStorage.getItem(key))??fallback}
+  catch{return fallback}
+};
+const saveData=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 
-/* INTRO */
-const intro=$("introScreen");
-if(loadData("introSeen",false)) intro.classList.add("hide");
-$("enterBtn").addEventListener("click",()=>{saveData("introSeen",true);intro.classList.add("hide")});
+let tasks=getData("futoria_tasks");
+let personalNotes=getData("futoria_notes");
+let focusMinutes=Number(localStorage.getItem("futoria_focus")||0);
+let quizCorrect=Number(localStorage.getItem("futoria_correct")||0);
+let quizTotal=Number(localStorage.getItem("futoria_total")||0);
 
-/* DATE AND WELCOME */
-const now=new Date();
-$("todayDate").textContent=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-const hour=now.getHours();
-$("welcomeHeading").textContent=(hour<12?"Good morning":hour<17?"Good afternoon":"Good evening")+" — Your Study Dashboard";
+/* LOGIN */
+const loginScreen=document.getElementById("loginScreen");
+const introScreen=document.getElementById("introScreen");
+const loginName=document.getElementById("loginName");
+
+function startApp(){
+  const name=localStorage.getItem("futoria_name");
+  if(name){
+    loginScreen.classList.add("hidden");
+    introScreen.classList.remove("hidden");
+  }else{
+    loginScreen.classList.remove("hidden");
+  }
+}
+document.getElementById("loginBtn").addEventListener("click",()=>{
+  const name=loginName.value.trim();
+  if(!name){alert("Please enter your name.");return}
+  localStorage.setItem("futoria_name",name);
+  loginScreen.classList.add("hidden");
+  introScreen.classList.remove("hidden");
+});
+loginName.addEventListener("keydown",e=>{
+  if(e.key==="Enter")document.getElementById("loginBtn").click();
+});
+document.getElementById("enterBtn").addEventListener("click",()=>{
+  introScreen.classList.add("hide");
+  document.getElementById("welcomeHeading").textContent=
+    "Welcome, "+(localStorage.getItem("futoria_name")||"Student");
+});
+startApp();
+
+/* DATE */
+document.getElementById("todayDate").textContent=
+  new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 
 /* THEME */
-function setTheme(theme){document.body.classList.toggle("light",theme==="light");$("themeBtn").textContent=theme==="light"?"☾":"☀";saveData("theme",theme)}
-setTheme(loadData("theme","dark"));
-$("themeBtn").addEventListener("click",()=>setTheme(document.body.classList.contains("light")?"dark":"light"));
+const themeBtn=document.getElementById("themeBtn");
+if(localStorage.getItem("futoria_theme")==="light")document.body.classList.add("light");
+themeBtn.addEventListener("click",()=>{
+  document.body.classList.toggle("light");
+  localStorage.setItem("futoria_theme",document.body.classList.contains("light")?"light":"dark");
+});
 
-/* NAVIGATION */
-$("menuBtn").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
-document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("navLinks").classList.remove("open")));
-const topBtn=$("topBtn");
-window.addEventListener("scroll",()=>topBtn.classList.toggle("show",window.scrollY>450));
-topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+/* MOBILE MENU */
+document.getElementById("menuBtn").addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.toggle("open");
+});
+document.querySelectorAll(".navlinks a").forEach(a=>{
+  a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open"));
+});
 
-/* SHORT NOTES CONTENT — concise bilingual starter summaries */
-const shortNotes={
-"Combined Mathematics":[
-{title:"Functions and Graphs",summary:"ශ්‍රිතයක් යනු එක් එක් input අගයකට නිශ්චිත output අගයක් ලබාදෙන සම්බන්ධතාවයකි.",points:["Domain = ශ්‍රිතයට ඇතුළත් කළ හැකි x අගයන් සමූහය.","Range = ලැබිය හැකි y අගයන් සමූහය.","Composite function: (f ∘ g)(x) = f(g(x)).","Inverse function එකක් තිබීමට function එක one-to-one විය යුතුය."],formula:"f⁻¹(f(x)) = x  |  Domain and range depend on the function."},
-{title:"Trigonometry",summary:"ත්‍රිකෝණමිතියෙන් කෝණ සහ පැති අතර සම්බන්ධතා අධ්‍යයනය කරයි.",points:["sin θ = opposite / hypotenuse (right triangle).","cos θ = adjacent / hypotenuse; tan θ = opposite / adjacent.","sin²θ + cos²θ = 1 යනු මූලික identity එකකි.","Radians භාවිතා කරන විට 180° = π radians."],formula:"tan θ = sin θ / cos θ  |  180° = π rad"},
-{title:"Differentiation",summary:"Differentiation මඟින් function එකක ක්ෂණික වෙනස්වීමේ අනුපාතය සොයයි.",points:["d(xⁿ)/dx = n xⁿ⁻¹.","Constant එකක derivative එක 0 වේ.","Product rule: (uv)' = u'v + uv'.","Chain rule: dy/dx = (dy/du)(du/dx).","Stationary points වලදී dy/dx = 0 වේ."],formula:"Gradient = dy/dx  |  d(xⁿ)/dx = n xⁿ⁻¹"},
-{title:"Integration",summary:"Integration යනු differentiation හි ප්‍රතිලෝම ක්‍රියාවලියක් වන අතර ප්‍රදේශ සෙවීමටද භාවිතා කරයි.",points:["∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ -1.","Indefinite integral එකට arbitrary constant C එක එක් කරයි.","Definite integral එකකදී limits substitute කර ඉහළ අගයෙන් පහළ අගය අඩු කරයි.","Curve එකක් යට signed area සෙවීමට definite integration භාවිතා වේ."],formula:"∫ₐᵇ f(x) dx = F(b) − F(a)"},
-{title:"Vectors",summary:"Vector එකකට විශාලත්වයක් (magnitude) සහ දිශාවක් (direction) ඇත.",points:["Vector එකක් components මඟින් දැක්විය හැකිය.","Magnitude of (a,b) = √(a²+b²).","Dot product: a·b = |a||b|cos θ.","Perpendicular vectors සඳහා dot product එක 0 වේ."],formula:"a·b = a₁b₁ + a₂b₂ (+ a₃b₃)"},
-{title:"Complex Numbers",summary:"Complex number එකක් real සහ imaginary කොටස් දෙකකින් සමන්විත වේ.",points:["z = a + bi, මෙහි i² = −1.","Real part = a; imaginary part = b.","Conjugate of z = a − bi.","Modulus: |z| = √(a²+b²)."],formula:"z z̄ = |z|² = a²+b²"},
-{title:"Mechanics — Motion",summary:"Mechanics හි චලිතය, බල සහ වස්තු අතර අන්තර්ක්‍රියා අධ්‍යයනය කරයි.",points:["Displacement යනු ආරම්භක ස්ථානයේ සිට අවසාන ස්ථානයට ඇති vector වෙනසයි.","Velocity = displacement / time.","Acceleration = velocity වෙනස්වීම / time.","Uniform acceleration යටතේ SUVAT equations භාවිතා කරයි."],formula:"v = u + at  |  s = ut + ½at²  |  v² = u² + 2as"},
-{title:"Probability",summary:"Probability මඟින් සිදුවීමක් සිදුවීමේ හැකියාව සංඛ්‍යාත්මකව දක්වයි.",points:["0 ≤ P(A) ≤ 1.","Certain event එකක probability = 1; impossible event එකක = 0.","P(A') = 1 − P(A).","Mutually exclusive events සඳහා P(A ∪ B) = P(A)+P(B)."],formula:"P(A ∪ B) = P(A)+P(B)−P(A ∩ B)"}
-],
+/* NOTES CONTENT */
+const notesData={
 "Physics":[
-{title:"Measurement",summary:"භෞතික රාශියක් මැනීමේදී අගය සහ ඒකකය දෙකම සඳහන් කළ යුතුය.",points:["SI base units අතර metre, kilogram, second, ampere සහ kelvin ඇතුළත් වේ.","Least count යනු උපකරණයෙන් කියවිය හැකි කුඩාම වෙනසයි.","Random errors නැවත මිනුම් ගැනීමෙන් අඩු කළ හැකිය.","Significant figures මඟින් මිනුමේ නිරවද්‍යතාව පෙන්වයි."],formula:"Percentage error = (absolute error / measured value) × 100%"},
-{title:"Kinematics",summary:"Kinematics මඟින් චලිතයට හේතු වන බල නොසලකා චලිතය විස්තර කරයි.",points:["Speed යනු scalar රාශියකි; velocity යනු vector රාශියකි.","Acceleration = velocity වෙනස්වීමේ අනුපාතය.","Velocity–time graph එකේ gradient එක acceleration වේ.","Velocity–time graph එකේ area එක displacement වේ."],formula:"v = u + at  |  s = ut + ½at²  |  v² = u² + 2as"},
-{title:"Newton's Laws",summary:"Newton නියම තුන බලය සහ චලිතය අතර සම්බන්ධය විස්තර කරයි.",points:["පළමු නියමය: resultant force ශූන්‍ය නම් rest හෝ uniform velocity පවතී.","දෙවන නියමය: resultant force එක momentum වෙනස්වීමේ අනුපාතයට සමානුපාතිකය.","ස්ථිර mass සඳහා F = ma.","තෙවන නියමය: ක්‍රියා හා ප්‍රතික්‍රියා බල සමාන හා ප්‍රතිවිරුද්ධ වේ; ඒවා වෙනස් වස්තු මත ක්‍රියා කරයි."],formula:"ΣF = ma"},
-{title:"Work, Energy and Power",summary:"Work යනු බලයක් හේතුවෙන් displacement එකක් ඇතිවන විට ශක්තිය මාරුවීමයි.",points:["බලය සහ displacement එකම දිශාවට නම් W = Fs.","Kinetic energy යනු චලනය නිසා ඇති ශක්තියයි.","Gravitational potential energy යනු උස නිසා ඇති ශක්තියයි.","Power යනු work කරන අනුපාතයයි."],formula:"W = Fs cos θ  |  KE = ½mv²  |  GPE = mgh  |  P = W/t"},
-{title:"Circular Motion",summary:"වෘත්තීය චලිතයේදී velocity දිශාව නිරන්තරයෙන් වෙනස් වේ.",points:["Uniform circular motion එකක speed ස්ථිර වුවද velocity වෙනස් වේ.","Centripetal acceleration එක වෘත්තයේ මධ්‍යය දෙසට යොමු වේ.","Centripetal force යනු එම acceleration ඇති කරන resultant force එකයි."],formula:"a = v²/r  |  F = mv²/r  |  v = rω"},
-{title:"Waves",summary:"Wave එකක් මඟින් energy එකක් ගමන් කරන අතර medium එකේ ද්‍රව්‍යය සමස්තයෙන් ගමන් නොකරයි.",points:["Transverse wave එකක oscillation දිශාව propagation දිශාවට ලම්බ වේ.","Longitudinal wave එකක oscillation propagation දිශාවට සමාන්තර වේ.","Frequency යනු තත්පරයක oscillations ගණනයි.","Wavelength යනු සමාන phase එකේ අසල්වැසි ස්ථාන දෙකක දුරයි."],formula:"v = fλ  |  T = 1/f"},
-{title:"Current Electricity",summary:"Electric current යනු charge ගලා යාමේ අනුපාතයයි.",points:["Current I = charge Q / time t.","Potential difference යනු ඒකක charge එකකට මාරු වන energy එකයි.","Ohm's law: temperature සහ අනෙකුත් භෞතික තත්ත්ව ස්ථිර විට V ∝ I.","Series resistors එකතු වේ; parallel resistors සඳහා reciprocal සම්බන්ධය භාවිතා වේ."],formula:"I = Q/t  |  V = IR  |  P = VI"},
-{title:"Thermal Physics",summary:"Thermal physics මඟින් උෂ්ණත්වය, තාප ශක්තිය සහ ද්‍රව්‍යවල තාප ගුණ අධ්‍යයනය කරයි.",points:["Temperature මඟින් උණුසුම/සීතල බවේ මට්ටම දක්වයි.","Heat යනු උෂ්ණත්ව වෙනසක් නිසා මාරු වන energy එකකි.","Specific heat capacity යනු 1 kg ද්‍රව්‍යයක උෂ්ණත්වය 1 K කින් ඉහළ දැමීමට අවශ්‍ය ශක්තියයි.","Phase change අතරතුර pure substance එකක temperature ස්ථිරව පැවතිය හැකිය."],formula:"Q = mcΔT  |  Q = mL"}
+{title:"Physical Quantities",text:"A physical quantity is a property that can be measured and expressed using a numerical value and a unit.",points:["Base quantities are independent quantities.","Derived quantities are formed using base quantities.","SI units provide a standard measurement system."],formula:"Speed = Distance / Time"},
+{title:"Measurement",text:"Measurement is the process of comparing a quantity with an accepted standard.",points:["Accuracy describes closeness to the true value.","Precision describes consistency of repeated readings.","Errors may be systematic or random."],formula:"Percentage error = (Absolute error / Measured value) × 100%"},
+{title:"Newton's Laws",text:"Newton's laws describe the relationship between forces and motion.",points:["First law: an object maintains its state unless acted on by a resultant force.","Second law: resultant force relates to rate of change of momentum.","Third law: forces occur in equal and opposite pairs."],formula:"F = ma"},
+{title:"Work, Energy and Power",text:"Work is done when a force causes displacement.",points:["Energy is the capacity to do work.","Kinetic energy is energy due to motion.","Power is the rate of doing work."],formula:"W = Fs cos θ  |  P = W/t"},
+{title:"Waves",text:"A wave transfers energy from one place to another.",points:["Transverse waves oscillate perpendicular to travel direction.","Longitudinal waves oscillate parallel to travel direction.","Frequency is the number of oscillations per second."],formula:"v = fλ"}
+],
+"Combined Mathematics":[
+{title:"Functions",text:"A function maps each input in its domain to exactly one output.",points:["Domain is the set of allowed inputs.","Range is the set of resulting outputs.","Composite functions combine two functions."],formula:"(f ∘ g)(x) = f(g(x))"},
+{title:"Differentiation",text:"Differentiation measures the rate of change of a function.",points:["The derivative gives the gradient of a curve.","Stationary points occur when the first derivative is zero.","Second derivatives help identify curvature."],formula:"d(xⁿ)/dx = nxⁿ⁻¹"},
+{title:"Integration",text:"Integration is the reverse process of differentiation and can represent area.",points:["Indefinite integration includes a constant of integration.","Definite integration gives a value over an interval.","Integration can be used to calculate areas."],formula:"∫xⁿ dx = xⁿ⁺¹/(n+1) + C"},
+{title:"Vectors",text:"Vectors have both magnitude and direction.",points:["A scalar has magnitude only.","Vectors can be added geometrically or algebraically.","The dot product produces a scalar."],formula:"a · b = |a||b| cos θ"},
+{title:"Quadratic Equations",text:"A quadratic equation has a highest power of two.",points:["Its graph is a parabola.","The discriminant determines the nature of roots.","The sum and product of roots can be found from coefficients."],formula:"x = [-b ± √(b²−4ac)] / 2a"}
 ],
 "Chemistry":[
-{title:"Atomic Structure",summary:"Atom එකක මධ්‍යයේ proton සහ neutron ඇති nucleus එක තිබෙන අතර electrons එය වටා පවතී.",points:["Proton එකට +1 charge; electron එකට −1 charge; neutron එක neutral වේ.","Atomic number Z = proton ගණන.","Mass number A = proton + neutron ගණන.","Neutral atom එකක electron ගණන proton ගණනට සමාන වේ."],formula:"A = Z + N"},
-{title:"Periodic Table",summary:"මූලද්‍රව්‍ය atomic number වැඩිවන අනුපිළිවෙළට periodic table එකේ සකස් කර ඇත.",points:["Group එකක මූලද්‍රව්‍යවල valence electron arrangement සමාන වේ.","Period එකක මූලද්‍රව්‍යවල occupied principal energy levels ගණන සමාන වේ.","Across a period atomic radius සාමාන්‍යයෙන් අඩු වේ.","Down a group atomic radius සාමාන්‍යයෙන් වැඩි වේ."],formula:"Atomic number = number of protons"},
-{title:"Chemical Bonding",summary:"Chemical bond එකක් ඇති වන්නේ atoms අතර electron හුවමාරුවක් හෝ බෙදාගැනීමක් මඟිනි.",points:["Ionic bonding: electron transfer මඟින් ඇතිවන opposite ions අතර attraction.","Covalent bonding: atoms අතර electron pairs share කිරීම.","Metallic bonding: positive metal ions සහ delocalised electrons අතර attraction.","Bond type එක ද්‍රව්‍යයේ physical properties වලට බලපායි."],formula:"Ionic • Covalent • Metallic"},
-{title:"Mole Concept",summary:"Mole එකක් යනු අංශු 6.022 × 10²³ ක් අඩංගු ද්‍රව්‍ය ප්‍රමාණයකි.",points:["Avogadro constant = 6.022 × 10²³ mol⁻¹.","Molar mass යනු mole එකක mass එකයි.","Balanced chemical equation එකේ coefficients මඟින් mole ratios ලබාගත හැකිය.","Limiting reagent එක ප්‍රතික්‍රියාවෙන් ලැබෙන උපරිම product ප්‍රමාණය සීමා කරයි."],formula:"n = m/M  |  N = nNₐ"},
-{title:"Energetics",summary:"Chemical reactions වලදී energy අවශෝෂණය වීම හෝ නිදහස් වීම සිදු වේ.",points:["Exothermic reaction එකකදී surroundings වෙත heat නිදහස් වේ.","Endothermic reaction එකකදී surroundings වෙතින් heat අවශෝෂණය වේ.","Enthalpy change ΔH හි ඒකකය සාමාන්‍යයෙන් kJ mol⁻¹ වේ.","Hess's law අනුව total enthalpy change මාර්ගය මත රඳා නොපවතී."],formula:"ΔH = H(products) − H(reactants)"},
-{title:"Chemical Equilibrium",summary:"Reversible reaction එකක forward සහ reverse rates සමාන වූ විට dynamic equilibrium ඇති වේ.",points:["Equilibrium හි concentrations ස්ථිර වුවද reaction නතර වී නැත.","Le Chatelier principle: පද්ධතියට වෙනසක් කළ විට එය එම වෙනසට විරුද්ධව ප්‍රතිචාර දක්වයි.","Catalyst එක equilibrium position වෙනස් නොකර equilibrium ලබාගැනීම වේගවත් කරයි.","Temperature වෙනස් කිරීම equilibrium constant එකට බලපායි."],formula:"For aA + bB ⇌ cC + dD: Kc = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ"},
-{title:"Acids and Bases",summary:"Acid-base theory මඟින් proton හුවමාරුව සහ aqueous solutions වල හැසිරීම විස්තර කරයි.",points:["Brønsted–Lowry acid එකක් proton donor එකකි.","Brønsted–Lowry base එකක් proton acceptor එකකි.","pH අගය අඩු වන විට solution එක වැඩි acidic වේ.","Conjugate acid-base pairs එක proton එකකින් වෙනස් වේ."],formula:"pH = −log₁₀[H⁺]"},
-{title:"Organic Chemistry",summary:"Organic chemistry ප්‍රධාන වශයෙන් carbon compounds සහ ඒවායේ ප්‍රතික්‍රියා අධ්‍යයනය කරයි.",points:["Alkanes වල C–C single bonds පමණක් ඇත.","Alkenes වල අවම වශයෙන් එක් C=C double bond එකක් ඇත.","Functional group එකක් compound එකේ ප්‍රධාන රසායනික හැසිරීම තීරණය කරයි.","Structural isomers වල molecular formula එක සමාන නමුත් connectivity වෙනස් වේ."],formula:"Alkane: CₙH₂ₙ₊₂  |  Alkene (one double bond): CₙH₂ₙ"},
-{title:"Redox Reactions",summary:"Redox ප්‍රතික්‍රියාවක oxidation සහ reduction එකවර සිදු වේ.",points:["Oxidation = electrons අහිමි වීම.","Reduction = electrons ලබාගැනීම.","Oxidising agent එක අනෙක් ද්‍රව්‍යය oxidise කරන අතර තමන් reduce වේ.","Reducing agent එක අනෙක් ද්‍රව්‍යය reduce කරන අතර තමන් oxidise වේ."],formula:"OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons)"}
+{title:"Atomic Structure",text:"Atoms consist of a nucleus and electrons surrounding it.",points:["Protons have positive charge.","Neutrons have no electrical charge.","Electrons have negative charge."],formula:"Mass number = Protons + Neutrons"},
+{title:"Chemical Bonding",text:"Chemical bonds hold atoms or ions together.",points:["Ionic bonding involves electrostatic attraction between ions.","Covalent bonding involves shared electron pairs.","Metallic bonding involves delocalised electrons."],formula:"Bonding depends on valence electrons."},
+{title:"Mole Concept",text:"The mole is a unit for measuring amount of substance.",points:["One mole contains Avogadro's number of particles.","Molar mass is expressed in g mol⁻¹.","Moles can be calculated from mass."],formula:"n = m/M"},
+{title:"Acids and Bases",text:"Acids and bases are described using their behaviour in chemical reactions.",points:["pH is related to hydrogen ion concentration.","Strong acids ionise extensively in water.","Neutralisation produces salt and water in common acid-base reactions."],formula:"pH = −log₁₀[H⁺]"}
 ],
 "ICT":[
-{title:"Number Systems",summary:"Digital computers දත්ත නිරූපණය කිරීමට binary number system එක භාවිතා කරයි.",points:["Binary base 2: digits 0,1.","Decimal base 10: digits 0–9.","Octal base 8; hexadecimal base 16.","Binary place values දකුණේ සිට 2⁰, 2¹, 2² ... ලෙස වැඩි වේ."],formula:"(1011)₂ = 1×8 + 0×4 + 1×2 + 1×1 = (11)₁₀"},
-{title:"Logic Gates",summary:"Logic gates යනු binary inputs මත Boolean operations සිදු කරන digital circuits වේ.",points:["AND output එක 1 වන්නේ සියලු inputs 1 වූ විට පමණි.","OR output එක 1 වන්නේ අවම වශයෙන් එක් input එකක් 1 වූ විටය.","NOT gate එක input එකේ ප්‍රතිවිරුද්ධ output එක ලබා දෙයි.","NAND සහ NOR universal gates ලෙස භාවිතා කළ හැකිය."],formula:"AND: A·B  |  OR: A+B  |  NOT: A̅"},
-{title:"Computer Architecture",summary:"Computer architecture මඟින් computer එකේ ප්‍රධාන කොටස් සහ ඒවායේ ක්‍රියාකාරිත්වය විස්තර කරයි.",points:["CPU තුළ ALU සහ Control Unit වැනි කොටස් ඇත.","ALU arithmetic සහ logical operations සිදු කරයි.","Control Unit උපදෙස් ලබාගෙන ඒවායේ ක්‍රියාකාරිත්වය පාලනය කරයි.","RAM සාමාන්‍යයෙන් volatile primary memory එකකි."],formula:"Input → Process → Output  |  Storage supports data retention"},
-{title:"Operating Systems",summary:"Operating System එක user, applications සහ hardware අතර සම්බන්ධතාවය පාලනය කරයි.",points:["Process management මඟින් running programs පාලනය කරයි.","Memory management මඟින් memory allocation පාලනය කරයි.","File management මඟින් files සහ directories සංවිධානය කරයි.","Device management මඟින් input/output devices සමඟ සන්නිවේදනය කරයි."],formula:"Examples: Windows, Linux, macOS, Android"},
-{title:"Database Systems",summary:"Database එකක් යනු සංවිධානාත්මකව ගබඩා කළ දත්ත එකතුවකි.",points:["Table එකක් rows (records) සහ columns (fields) වලින් සමන්විත වේ.","Primary key එක record එකක් uniquely identify කරයි.","Foreign key එක tables අතර relationship එකක් සම්බන්ධ කරයි.","SQL යනු relational databases සමඟ වැඩ කිරීමට භාවිතා කරන භාෂාවකි."],formula:"SELECT column_name FROM table_name WHERE condition;"},
-{title:"Programming Fundamentals",summary:"Programming මඟින් ගැටලුවක් විසඳීමට computer එකට පියවරෙන් පියවර උපදෙස් ලබා දෙයි.",points:["Algorithm එකක් යනු ගැටලුවක් විසඳන පැහැදිලි පියවර මාලාවකි.","Sequence, selection සහ iteration මූලික control structures වේ.","Variable එකක් data value එකක් ගබඩා කරයි.","Testing සහ debugging මඟින් errors හඳුනාගෙන නිවැරදි කරයි."],formula:"Input → Process → Output"},
-{title:"Computer Networks",summary:"Network එකක් මඟින් devices අතර data සහ resources හුවමාරු කරයි.",points:["LAN කුඩා භූගෝලීය ප්‍රදේශයක් ආවරණය කරයි.","WAN විශාල භූගෝලීය ප්‍රදේශ සම්බන්ධ කරයි.","Router එකක් networks අතර packets forward කරයි.","IP address එකක් network එකක device එකක් හඳුනාගැනීමට භාවිතා වේ."],formula:"Common concepts: LAN • WAN • IP • DNS • HTTP/HTTPS"},
-{title:"Information Security",summary:"Information security මඟින් data සහ computer systems අනවසර ප්‍රවේශයෙන් හා හානිවලින් ආරක්ෂා කරයි.",points:["Confidentiality: දත්ත බලයලත් අයට පමණක් ලබාගත හැකි වීම.","Integrity: දත්ත අනවසරයෙන් වෙනස් නොවීම.","Availability: අවශ්‍ය විට system සහ data ලබාගත හැකි වීම.","Updates, strong unique passwords සහ phishing ගැන අවධානය ආරක්ෂාව වැඩි කරයි."],formula:"CIA Triad: Confidentiality • Integrity • Availability"}
-]};
+{title:"Number Systems",text:"Computers represent data using different number systems.",points:["Binary uses digits 0 and 1.","Decimal uses digits 0 to 9.","Hexadecimal uses sixteen symbols."],formula:"Binary base = 2 | Decimal base = 10"},
+{title:"Logic Gates",text:"Logic gates perform operations on binary inputs.",points:["AND gives 1 when all inputs are 1.","OR gives 1 when at least one input is 1.","NOT reverses the input."],formula:"AND: A·B | OR: A+B"},
+{title:"Computer Hardware",text:"Hardware refers to the physical components of a computer.",points:["CPU processes instructions.","RAM stores data temporarily.","Storage devices retain data."],formula:"Input → Processing → Output"},
+{title:"Database Concepts",text:"A database is an organised collection of related data.",points:["Tables store data in rows and columns.","A primary key uniquely identifies a record.","Relationships connect tables."],formula:"Record = Row | Field = Column"}
+]
+};
 
-let activeNotesSubject="Combined Mathematics";
-let completedTopics=loadData("completedTopics",{});
-function renderShortNotes(){
- const items=shortNotes[activeNotesSubject]||[];
- const query=$("noteSearch").value.trim().toLowerCase();
- const filter=$("noteFilter").value;
- const completeCount=items.filter((_,i)=>completedTopics[activeNotesSubject+"_"+i]).length;
- $("notesTitle").textContent=activeNotesSubject;
- $("notesCount").textContent=items.length+" starter topic notes";
- $("notesProgress").textContent=completeCount+" / "+items.length+" completed";
- document.querySelectorAll(".subject-tab").forEach(b=>b.classList.toggle("active",b.dataset.subject===activeNotesSubject));
- const cards=$("notesCards");cards.replaceChildren();let shown=0;
- items.forEach((item,index)=>{
-  const done=!!completedTopics[activeNotesSubject+"_"+index];
-  const matches=(item.title+" "+item.summary+" "+item.points.join(" ")).toLowerCase().includes(query);
-  if(!matches||(filter==="todo"&&done)||(filter==="done"&&!done))return;
-  shown++;
-  const article=document.createElement("article");article.className="note-card";
-  const tag=document.createElement("div");tag.className="small-label";tag.textContent="REVISION NOTE";
-  const title=document.createElement("h4");title.textContent=item.title;
-  const summary=document.createElement("p");summary.textContent=item.summary;
-  const ul=document.createElement("ul");item.points.forEach(point=>{const li=document.createElement("li");li.textContent=point;ul.append(li)});
-  const formula=document.createElement("div");formula.className="note-formula";formula.textContent=item.formula;
-  const foot=document.createElement("div");foot.className="note-card-foot";
-  const state=document.createElement("small");state.textContent=done?"✓ Studied":"Not marked yet";
-  const mark=document.createElement("button");mark.className="btn btn-small "+(done?"btn-ghost":"btn-primary");mark.textContent=done?"Undo":"Mark studied";
-  mark.addEventListener("click",()=>{completedTopics[activeNotesSubject+"_"+index]=!done;saveData("completedTopics",completedTopics);renderShortNotes();updateDashboard()});
-  foot.append(state,mark);article.append(tag,title,summary,ul,formula,foot);cards.append(article);
- });
- if(!shown){const p=document.createElement("p");p.className="empty";p.textContent="No topics match this search or filter.";cards.append(p)}
+let currentSubject="Physics";
+function renderNotes(){
+  document.getElementById("notesHeading").textContent=currentSubject+" Notes";
+  document.querySelectorAll(".subject-tab").forEach(b=>
+    b.classList.toggle("active",b.dataset.subject===currentSubject)
+  );
+  const search=document.getElementById("noteSearch").value.toLowerCase();
+  const list=(notesData[currentSubject]||[]).filter(n=>
+    (n.title+" "+n.text+" "+n.points.join(" ")).toLowerCase().includes(search)
+  );
+  document.getElementById("notesCards").innerHTML=list.map(n=>`
+    <article class="note-card">
+      <div class="eyebrow">${currentSubject}</div>
+      <h3>${n.title}</h3>
+      <p>${n.text}</p>
+      <ul>${n.points.map(p=>`<li>${p}</li>`).join("")}</ul>
+      <div class="formula">${n.formula}</div>
+    </article>`).join("")||'<div class="empty">No matching notes found.</div>';
 }
-document.querySelectorAll(".subject-tab").forEach(b=>b.addEventListener("click",()=>{activeNotesSubject=b.dataset.subject;renderShortNotes()}));
-document.querySelectorAll(".open-notes").forEach(b=>b.addEventListener("click",()=>{activeNotesSubject=b.dataset.subject;renderShortNotes();location.hash="shortnotes"}));
-$("noteSearch").addEventListener("input",renderShortNotes);$("noteFilter").addEventListener("change",renderShortNotes);
+document.querySelectorAll(".subject-tab").forEach(b=>{
+  b.addEventListener("click",()=>{currentSubject=b.dataset.subject;renderNotes()});
+});
+document.querySelectorAll(".open-notes").forEach(b=>{
+  b.addEventListener("click",()=>{
+    currentSubject=b.dataset.subject;
+    renderNotes();
+    document.getElementById("shortnotes").scrollIntoView({behavior:"smooth"});
+  });
+});
+document.getElementById("noteSearch").addEventListener("input",renderNotes);
+renderNotes();
 
-/* STUDY PLANNER */
-let tasks=loadData("tasks",[]);
-function renderTasks(){const list=$("taskList");list.replaceChildren();const mode=$("taskFilter").value;const filtered=tasks.filter(t=>mode==="all"||(mode==="active"&&!t.done)||(mode==="done"&&t.done));if(!filtered.length){const li=document.createElement("li");li.className="empty";li.textContent="No tasks in this view.";list.append(li)}filtered.forEach(task=>{const li=document.createElement("li");li.className="task"+(task.done?" completed":"");const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.addEventListener("change",()=>{task.done=check.checked;saveData("tasks",tasks);renderTasks();updateDashboard()});const name=document.createElement("div");name.className="task-name";const strong=document.createElement("div");strong.textContent=task.name;const meta=document.createElement("div");meta.className="task-meta";meta.textContent=(task.date?"Due: "+task.date+" · ":"")+"Priority: "+task.priority;name.append(strong,meta);const del=document.createElement("button");del.className="btn btn-danger btn-small";del.textContent="Delete";del.addEventListener("click",()=>{tasks=tasks.filter(t=>t.id!==task.id);saveData("tasks",tasks);renderTasks();updateDashboard()});li.append(check,name,del);list.append(li)})}
-$("addTask").addEventListener("click",()=>{const name=$("taskName").value.trim();if(!name){toast("Enter a task name first.");return}tasks.unshift({id:Date.now()+Math.random(),name,date:$("taskDate").value,priority:$("taskPriority").value,done:false});saveData("tasks",tasks);$("taskName").value="";$("taskDate").value="";renderTasks();updateDashboard();toast("Task added to your planner.")});
-$("taskName").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click()});$("taskFilter").addEventListener("change",renderTasks);
+/* TASK PLANNER */
+function renderTasks(){
+  const list=document.getElementById("taskList");
+  if(!tasks.length){list.innerHTML='<div class="empty">No tasks added yet.</div>'}
+  else{
+    list.innerHTML=tasks.map((t,i)=>`
+      <div class="task ${t.done?"completed":""}">
+        <input type="checkbox" data-check="${i}" ${t.done?"checked":""}>
+        <div class="task-name">${escapeHTML(t.name)}
+          <div class="task-meta">${escapeHTML(t.subject)} · ${escapeHTML(t.date||"No date")}</div>
+        </div>
+        <button class="btn danger small" data-delete="${i}">×</button>
+      </div>`).join("");
+  }
+  list.querySelectorAll("[data-check]").forEach(el=>{
+    el.addEventListener("change",()=>{
+      tasks[Number(el.dataset.check)].done=el.checked;
+      saveData("futoria_tasks",tasks);renderTasks();updateDashboard();
+    });
+  });
+  list.querySelectorAll("[data-delete]").forEach(el=>{
+    el.addEventListener("click",()=>{
+      tasks.splice(Number(el.dataset.delete),1);
+      saveData("futoria_tasks",tasks);renderTasks();updateDashboard();
+    });
+  });
+  const pending=tasks.filter(t=>!t.done).slice(0,4);
+  document.getElementById("dashboardTasks").innerHTML=pending.length?
+    pending.map(t=>`<div class="task-name" style="padding:8px 0;border-bottom:1px solid var(--line)">• ${escapeHTML(t.name)}</div>`).join(""):"All tasks completed. Great work!";
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+document.getElementById("addTask").addEventListener("click",()=>{
+  const input=document.getElementById("taskInput");
+  if(!input.value.trim()){alert("Enter a task first.");return}
+  tasks.push({
+    name:input.value.trim(),
+    subject:document.getElementById("taskSubject").value,
+    date:document.getElementById("taskDate").value,
+    done:false
+  });
+  saveData("futoria_tasks",tasks);
+  input.value="";
+  renderTasks();updateDashboard();
+});
+renderTasks();
 
 /* PERSONAL NOTES */
-let personalNotes=loadData("personalNotes",[]);let activePersonalNote=null;
-function refreshPersonalNotes(){const select=$("personalNoteSelect");select.replaceChildren();const opt=document.createElement("option");opt.value="";opt.textContent="Choose a saved note";select.append(opt);personalNotes.forEach(n=>{const o=document.createElement("option");o.value=n.id;o.textContent=n.subject+" — "+n.title;select.append(o)})}
-function clearPersonalNote(){activePersonalNote=null;$("personalSubject").value="Combined Mathematics";$("personalTitle").value="";$("personalText").value="";$("personalNoteSelect").value=""}
-$("savePersonalNote").addEventListener("click",()=>{const title=$("personalTitle").value.trim(),text=$("personalText").value.trim();if(!title||!text){toast("Add a title and note content first.");return}if(activePersonalNote){const n=personalNotes.find(x=>x.id===activePersonalNote);if(n){n.subject=$("personalSubject").value;n.title=title;n.text=text}}else{activePersonalNote=String(Date.now())+Math.random();personalNotes.push({id:activePersonalNote,subject:$("personalSubject").value,title,text})}saveData("personalNotes",personalNotes);refreshPersonalNotes();$("personalNoteSelect").value=activePersonalNote;updateDashboard();toast("Your personal note has been saved.")});
-$("openPersonalNote").addEventListener("click",()=>{const n=personalNotes.find(x=>x.id===$("personalNoteSelect").value);if(!n){toast("Choose a saved note first.");return}activePersonalNote=n.id;$("personalSubject").value=n.subject;$("personalTitle").value=n.title;$("personalText").value=n.text;toast("Note opened.")});
-$("deletePersonalNote").addEventListener("click",()=>{const id=$("personalNoteSelect").value;if(!id){toast("Choose a note to delete.");return}personalNotes=personalNotes.filter(n=>n.id!==id);if(activePersonalNote===id)clearPersonalNote();saveData("personalNotes",personalNotes);refreshPersonalNotes();updateDashboard();toast("Note deleted.")});
-$("clearPersonalNote").addEventListener("click",clearPersonalNote);
-$("downloadPersonalNote").addEventListener("click",()=>{const title=$("personalTitle").value.trim()||"FUTORIA note",content=$("personalSubject").value+"\n"+title+"\n\n"+$("personalText").value;if(!$("personalText").value.trim()){toast("There is no note content to download.");return}const blob=new Blob([content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=title.replace(/[^a-z0-9-_]/gi,"_")+".txt";a.click();URL.revokeObjectURL(url)});
+function renderPersonalNotes(){
+  document.getElementById("personalNotes").innerHTML=personalNotes.map((n,i)=>`
+    <div class="saved-note">
+      <div class="between"><strong>${escapeHTML(n.title)}</strong>
+      <button class="btn danger small" data-note-delete="${i}">Delete</button></div>
+      <p>${escapeHTML(n.content)}</p>
+    </div>`).join("")||'<div class="empty">Your saved notes will appear here.</div>';
+  document.querySelectorAll("[data-note-delete]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      personalNotes.splice(Number(b.dataset.noteDelete),1);
+      saveData("futoria_notes",personalNotes);
+      renderPersonalNotes();updateDashboard();
+    });
+  });
+}
+document.getElementById("savePersonalNote").addEventListener("click",()=>{
+  const title=document.getElementById("personalTitle").value.trim();
+  const content=document.getElementById("personalContent").value.trim();
+  if(!title||!content){alert("Enter a title and note.");return}
+  personalNotes.unshift({title,content});
+  saveData("futoria_notes",personalNotes);
+  document.getElementById("personalTitle").value="";
+  document.getElementById("personalContent").value="";
+  renderPersonalNotes();updateDashboard();
+});
+renderPersonalNotes();
 
-/* FOCUS TIMER + ACTIVITY RECORD */
-let timerDuration=25*60,timerRemaining=timerDuration,timerHandle=null,timerIsFocus=true;
-let studyLog=loadData("studyLog",{});
-function displayTimer(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;$("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
-function stopTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null}
-document.querySelectorAll(".timer-mode").forEach(b=>b.addEventListener("click",()=>{stopTimer();timerDuration=Number(b.dataset.min)*60;timerRemaining=timerDuration;timerIsFocus=b.dataset.focus==="yes";$("timerStatus").textContent="Ready for your "+b.dataset.min+" minute "+(timerIsFocus?"focus":"break")+" session.";$("timerStart").textContent="Start";displayTimer()}));
-$("timerStart").addEventListener("click",()=>{if(timerHandle)return;if(timerRemaining<=0)timerRemaining=timerDuration;$("timerStatus").textContent="Session in progress. Keep your focus.";$("timerStart").textContent="Running";timerHandle=setInterval(()=>{timerRemaining--;displayTimer();if(timerRemaining<=0){stopTimer();$("timerStatus").textContent="Session complete. Well done!";$("timerStart").textContent="Start again";if(timerIsFocus){const key=new Date().toISOString().slice(0,10);studyLog[key]=(studyLog[key]||0)+Math.round(timerDuration/60);saveData("studyLog",studyLog);updateDashboard();updateStudyTotal();renderStudyChart()}toast(timerIsFocus?"Focus session completed and recorded!":"Break completed. Ready for another session?")}},1000)});
-$("timerPause").addEventListener("click",()=>{stopTimer();$("timerStatus").textContent="Timer paused.";$("timerStart").textContent="Resume"});
-$("timerReset").addEventListener("click",()=>{stopTimer();timerRemaining=timerDuration;$("timerStatus").textContent="Timer reset.";$("timerStart").textContent="Start";displayTimer()});
+/* FOCUS TIMER */
+let timerSeconds=25*60;
+let timerInterval=null;
+let selectedMinutes=25;
+const timerDisplay=document.getElementById("timerDisplay");
+function showTimer(){
+  const m=Math.floor(timerSeconds/60);
+  const s=timerSeconds%60;
+  timerDisplay.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+document.querySelectorAll(".timer-mode").forEach(b=>{
+  b.addEventListener("click",()=>{
+    clearInterval(timerInterval);timerInterval=null;
+    selectedMinutes=Number(b.dataset.time);
+    timerSeconds=selectedMinutes*60;showTimer();
+    document.getElementById("timerCaption").textContent="Ready to focus?";
+    document.querySelectorAll(".timer-mode").forEach(x=>x.className="btn btn-secondary small timer-mode");
+    b.className="btn btn-primary small timer-mode";
+  });
+});
+document.getElementById("timerStart").addEventListener("click",()=>{
+  if(timerInterval)return;
+  if(timerSeconds<=0)timerSeconds=selectedMinutes*60;
+  document.getElementById("timerCaption").textContent="Focus session in progress";
+  timerInterval=setInterval(()=>{
+    timerSeconds--;showTimer();
+    if(timerSeconds<=0){
+      clearInterval(timerInterval);timerInterval=null;
+      focusMinutes+=selectedMinutes;
+      localStorage.setItem("futoria_focus",focusMinutes);
+      document.getElementById("timerCaption").textContent="Session complete. Well done!";
+      updateDashboard();
+      alert("Focus session completed!");
+    }
+  },1000);
+});
+document.getElementById("timerPause").addEventListener("click",()=>{
+  clearInterval(timerInterval);timerInterval=null;
+  document.getElementById("timerCaption").textContent="Timer paused";
+});
+document.getElementById("timerReset").addEventListener("click",()=>{
+  clearInterval(timerInterval);timerInterval=null;
+  timerSeconds=selectedMinutes*60;showTimer();
+  document.getElementById("timerCaption").textContent="Timer reset";
+});
+showTimer();
 
 /* FLASHCARDS */
-let flashcards=loadData("flashcards",[]),flashIndex=0,flashAnswerShown=false;
-function renderFlash(){const card=flashcards[flashIndex];$("flashCount").textContent=flashcards.length+" cards";if(!card){$("flashText").textContent="Create your first card";$("flashHint").textContent="Your flashcards will appear here.";$("flashFlip").textContent="Show answer";return}$("flashText").textContent=flashAnswerShown?card.answer:card.question;$("flashHint").textContent=(flashIndex+1)+" of "+flashcards.length+(flashAnswerShown?" · Answer":" · Question");$("flashFlip").textContent=flashAnswerShown?"Show question":"Show answer"}
-$("addFlash").addEventListener("click",()=>{const q=$("flashQuestion").value.trim(),a=$("flashAnswer").value.trim();if(!q||!a){toast("Enter both a question and an answer.");return}flashcards.push({question:q,answer:a});saveData("flashcards",flashcards);flashIndex=flashcards.length-1;flashAnswerShown=false;$("flashQuestion").value="";$("flashAnswer").value="";renderFlash();toast("Flashcard created.")});
-$("flashFlip").addEventListener("click",()=>{if(!flashcards.length)return;flashAnswerShown=!flashAnswerShown;renderFlash()});$("flashcard").addEventListener("click",()=>{if(!flashcards.length)return;flashAnswerShown=!flashAnswerShown;renderFlash()});
-$("flashNext").addEventListener("click",()=>{if(!flashcards.length)return;flashIndex=(flashIndex+1)%flashcards.length;flashAnswerShown=false;renderFlash()});$("flashPrev").addEventListener("click",()=>{if(!flashcards.length)return;flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flashAnswerShown=false;renderFlash()});
-$("flashDelete").addEventListener("click",()=>{if(!flashcards.length){toast("No flashcards to delete.");return}flashcards.splice(flashIndex,1);flashIndex=Math.min(flashIndex,flashcards.length-1);flashAnswerShown=false;saveData("flashcards",flashcards);renderFlash();toast("Flashcard deleted.")});
+const flashcards=[
+  ["What is Newton's First Law?","An object remains at rest or in uniform motion unless acted on by a resultant external force."],
+  ["What is the SI unit of force?","Newton (N)."],
+  ["What is the derivative of x²?","2x."],
+  ["What is Avogadro's constant?","Approximately 6.022 × 10²³ mol⁻¹."],
+  ["What is binary?","A base-2 number system using 0 and 1."]
+];
+let flashIndex=0,flashAnswer=false;
+function showFlash(){
+  document.getElementById("flashText").textContent=
+    flashAnswer?flashcards[flashIndex][1]:flashcards[flashIndex][0];
+  document.querySelector("#flashcard .eyebrow").textContent=flashAnswer?"ANSWER":"QUESTION";
+}
+document.getElementById("flashcard").addEventListener("click",()=>{
+  flashAnswer=!flashAnswer;showFlash();
+});
+document.getElementById("flashNext").addEventListener("click",()=>{
+  flashIndex=(flashIndex+1)%flashcards.length;flashAnswer=false;showFlash();
+});
+document.getElementById("flashShuffle").addEventListener("click",()=>{
+  flashIndex=Math.floor(Math.random()*flashcards.length);flashAnswer=false;showFlash();
+});
+showFlash();
 
-/* QUIZ QUESTION BANK — PRACTICE EXAMPLES */
-const quizBank={
-"Combined Mathematics":[
-{q:"What is the derivative of x²?",a:["x","2x","x³","2"],c:1,e:"Using the power rule, d(x²)/dx = 2x."},
-{q:"What is sin 30°?",a:["1","0","1/2","√3/2"],c:2,e:"sin 30° = 1/2."},
-{q:"What is i² for the imaginary unit?",a:["1","−1","i","0"],c:1,e:"By definition, i² = −1."},
-{q:"What is the gradient of y = 3x + 4?",a:["4","3","7","x"],c:1,e:"For y = mx + c, the gradient is m = 3."},
-{q:"What is the magnitude of vector (3, 4)?",a:["5","7","12","25"],c:0,e:"Magnitude = √(3²+4²) = 5."}
-],
-"Physics":[
-{q:"What is the SI unit of velocity?",a:["Newton","m s⁻¹","Joule","Watt"],c:1,e:"Velocity is measured in metres per second."},
-{q:"Which quantity is a vector?",a:["Mass","Time","Displacement","Temperature"],c:2,e:"Displacement has magnitude and direction."},
-{q:"What is the SI unit of force?",a:["Newton","Joule","Pascal","Watt"],c:0,e:"The SI unit of force is the newton (N)."},
-{q:"Which instrument measures electric current?",a:["Voltmeter","Ammeter","Thermometer","Barometer"],c:1,e:"An ammeter measures electric current."},
-{q:"What is the relationship between wave speed, frequency and wavelength?",a:["v=f/λ","v=fλ","v=λ/f","v=f+λ"],c:1,e:"Wave speed v = fλ."}
-],
-"Chemistry":[
-{q:"What is the chemical symbol for sodium?",a:["S","So","Na","N"],c:2,e:"The chemical symbol for sodium is Na."},
-{q:"Which subatomic particle has a negative charge?",a:["Proton","Neutron","Electron","Nucleus"],c:2,e:"An electron carries a negative charge."},
-{q:"What is the pH of a neutral aqueous solution at 25°C?",a:["0","7","10","14"],c:1,e:"At 25°C, a neutral aqueous solution has pH 7."},
-{q:"One mole contains approximately how many entities?",a:["6.022 × 10²³","3.00 × 10⁸","9.81","1.00 × 10³"],c:0,e:"The Avogadro constant is approximately 6.022 × 10²³ mol⁻¹."},
-{q:"Oxidation is best described as...",a:["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons"],c:1,e:"Oxidation is loss of electrons."}
-],
-"ICT":[
-{q:"What does CPU stand for?",a:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],c:0,e:"CPU stands for Central Processing Unit."},
-{q:"How many bits are in one byte?",a:["2","4","8","16"],c:2,e:"One byte contains 8 bits."},
-{q:"Which number system uses only 0 and 1?",a:["Decimal","Binary","Octal","Hexadecimal"],c:1,e:"Binary is a base-2 number system."},
-{q:"Which of these is an input device?",a:["Monitor","Speaker","Printer","Keyboard"],c:3,e:"A keyboard is an input device."},
-{q:"Which database key uniquely identifies a record in a table?",a:["Foreign key","Primary key","Candidate value","Duplicate key"],c:1,e:"A primary key uniquely identifies each record."}
-]};
-let quizItems=[],quizIndex=0,quizScore=0,quizAnswered=false,quizFinished=false;
-function startQuiz(){quizItems=quizBank[$("quizSubject").value];quizIndex=0;quizScore=0;quizAnswered=false;quizFinished=false;renderQuiz()}
-function renderQuiz(){const total=quizItems.length;$("quizFeedback").textContent="Choose an answer.";$("quizNext").disabled=true;$("quizNext").textContent="Next question →";$("quizScore").textContent="Score: "+quizScore;if(quizFinished){$("quizCount").textContent="Quiz completed";$("quizQuestion").textContent="You finished this practice quiz!";$("quizOptions").replaceChildren();const result=document.createElement("p");result.className="quiz-feedback";result.textContent="Your score: "+quizScore+" / "+total+". Keep practising to improve.";$("quizOptions").append(result);$("quizFeedback").textContent="You can restart the quiz whenever you are ready.";$("quizNext").disabled=false;$("quizNext").textContent="Try again ↻";$("quizProgress").style.width="100%";return}const q=quizItems[quizIndex];$("quizCount").textContent="Question "+(quizIndex+1)+" of "+total;$("quizQuestion").textContent=q.q;$("quizProgress").style.width=(quizIndex/total*100)+"%";const options=$("quizOptions");options.replaceChildren();q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>answerQuiz(i,b));options.append(b)})}
-function answerQuiz(index,chosen){if(quizAnswered||quizFinished)return;quizAnswered=true;const q=quizItems[quizIndex];[...$("quizOptions").children].forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct")});if(index===q.c){quizScore++;$("quizFeedback").textContent="Correct! "+q.e}else{chosen.classList.add("incorrect");$("quizFeedback").textContent="Not quite. "+q.e}$("quizScore").textContent="Score: "+quizScore;$("quizNext").disabled=false;$("quizNext").textContent=quizIndex===quizItems.length-1?"See result":"Next question →"}
-$("quizSubject").addEventListener("change",startQuiz);$("quizNext").addEventListener("click",()=>{if(quizFinished){startQuiz();return}if(!quizAnswered)return;if(quizIndex<quizItems.length-1){quizIndex++;quizAnswered=false;renderQuiz()}else{quizFinished=true;renderQuiz()}});
+/* QUIZ */
+const questions=[
+  {s:"Physics",q:"What is the SI unit of force?",o:["Joule","Newton","Watt","Pascal"],a:1},
+  {s:"Physics",q:"Which law is represented by F = ma?",o:["Newton's First Law","Newton's Second Law","Newton's Third Law","Law of Gravitation"],a:1},
+  {s:"Combined Mathematics",q:"What is the derivative of x³?",o:["x²","2x","3x²","3x"],a:2},
+  {s:"Chemistry",q:"What is the chemical symbol for sodium?",o:["S","So","Na","N"],a:2},
+  {s:"ICT",q:"How many bits are in one byte?",o:["4","8","16","32"],a:1},
+  {s:"Chemistry",q:"What is the pH of a neutral solution at 25°C?",o:["0","5","7","14"],a:2}
+];
+let quizIndex=0,answered=false,quizScore=0;
+function renderQuiz(){
+  const q=questions[quizIndex];
+  document.getElementById("quizSubject").textContent=q.s;
+  document.getElementById("quizCount").textContent=`Question ${quizIndex+1} of ${questions.length}`;
+  document.getElementById("quizQuestion").textContent=q.q;
+  document.getElementById("quizFeedback").textContent="";
+  document.getElementById("quizOptions").innerHTML=q.o.map((o,i)=>
+    `<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`
+  ).join("");
+  document.querySelectorAll("[data-answer]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      if(answered)return;
+      answered=true;
+      const choice=Number(b.dataset.answer);
+      quizTotal++;localStorage.setItem("futoria_total",quizTotal);
+      if(choice===q.a){
+        quizCorrect++;quizScore++;
+        localStorage.setItem("futoria_correct",quizCorrect);
+        document.getElementById("quizFeedback").textContent="Correct! Well done.";
+      }else{
+        document.getElementById("quizFeedback").textContent="Not quite. Correct answer: "+q.o[q.a];
+      }
+      document.querySelectorAll("[data-answer]").forEach((x,i)=>{
+        x.disabled=true;
+        if(i===q.a)x.classList.add("correct");
+        if(i===choice&&choice!==q.a)x.classList.add("incorrect");
+      });
+      document.getElementById("quizScore").textContent="Session score: "+quizScore;
+      updateDashboard();
+    });
+  });
+}
+document.getElementById("quizNext").addEventListener("click",()=>{
+  quizIndex=(quizIndex+1)%questions.length;
+  answered=false;renderQuiz();
+});
+renderQuiz();
 
-/* USER RESOURCE LINKS */
-let resources=loadData("resources",[]);
-function renderResources(){const list=$("resourceList");list.replaceChildren();if(!resources.length){const li=document.createElement("li");li.className="empty";li.textContent="No saved links yet.";list.append(li);return}resources.forEach(r=>{const li=document.createElement("li");li.className="resource-item";const a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=r.name;const small=document.createElement("small");small.textContent=r.url;a.append(small);const del=document.createElement("button");del.className="btn btn-danger btn-small";del.textContent="Delete";del.addEventListener("click",()=>{resources=resources.filter(x=>x.id!==r.id);saveData("resources",resources);renderResources()});li.append(a,del);list.append(li)})}
-$("addResource").addEventListener("click",()=>{const name=$("resourceName").value.trim();let url=$("resourceUrl").value.trim();if(!name||!url){toast("Enter a title and a URL.");return}if(!/^https?:\/\//i.test(url)){toast("Use a full link starting with https:// or http://");return}try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw Error();url=parsed.href}catch(e){toast("That URL does not look valid.");return}resources.push({id:Date.now()+Math.random(),name,url});saveData("resources",resources);$("resourceName").value="";$("resourceUrl").value="";renderResources();toast("Link saved.")});
-
-/* DASHBOARD + 7-DAY ACTIVITY */
-function updateDashboard(){const completeTasks=tasks.filter(t=>t.done).length;let totalTopics=0,doneTopics=0;Object.entries(shortNotes).forEach(([subject,items])=>{totalTopics+=items.length;items.forEach((_,i)=>{if(completedTopics[subject+"_"+i])doneTopics++})});const mins=Object.values(studyLog).reduce((a,b)=>a+b,0);$("statTasks").textContent=completeTasks;$("statNotes").textContent=personalNotes.length;$("statTopics").textContent=Math.round(doneTopics/totalTopics*100)+"%";$("statMinutes").textContent=mins>=60?Math.floor(mins/60)+"h "+(mins%60)+"m":mins+"m";const box=$("dashboardTasks");box.replaceChildren();const active=tasks.filter(t=>!t.done).slice(0,4);if(!active.length){const p=document.createElement("p");p.className="empty";p.textContent="No active tasks. Add a task in Study Planner.";box.append(p)}else active.forEach(t=>{const d=document.createElement("div");d.className="mini-task";d.textContent=t.name+(t.date?" · "+t.date:"");box.append(d)});renderActivity()}
-function renderActivity(){const bars=$("activityBars");bars.replaceChildren();let max=1,total=0;const days=[];for(let i=6;i>=0;i--){const date=new Date();date.setDate(date.getDate()-i);const key=date.toISOString().slice(0,10);const value=studyLog[key]||0;days.push({label:date.toLocaleDateString(undefined,{weekday:"short"}).slice(0,2),value});max=Math.max(max,value);total+=value}days.forEach(day=>{const col=document.createElement("div");col.className="activity-day";const bar=document.createElement("div");bar.className="activity-bar";bar.style.height=(day.value?Math.max(7,day.value/max*80):3)+"px";bar.title=day.value+" focus minutes";const label=document.createElement("small");label.textContent=day.label;col.append(bar,label);bars.append(col)});$("activityCaption").textContent=total+" focus minutes recorded in the last 7 days."}
-
-
-/* LOCAL PROFILE LOGIN — this is a display-name gate, not account security */
-const loginScreen=$("loginScreen"),appShell=$("appShell");
-function unlockApp(name){const clean=(name||"Student").trim().slice(0,32)||"Student";saveData("profileName",clean);sessionStorage.setItem("futoria_session","yes");$("loginUser").textContent="Hi, "+clean;loginScreen.style.display="none";appShell.classList.add("unlocked");requestAnimationFrame(renderStudyChart);$("welcomeHeading").textContent="Welcome, "+clean+" — Your Study Dashboard";}
-const savedProfile=loadData("profileName","");$("loginName").value=savedProfile;
-if(sessionStorage.getItem("futoria_session")==="yes"){unlockApp(savedProfile||"Student")}
-$("loginBtn").addEventListener("click",()=>{const n=$("loginName").value.trim();if(!n){$("loginName").focus();return}unlockApp(n);if(!loadData("introSeen",false)){intro.classList.remove("hide");}});
-$("loginName").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
-$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("futoria_session");appShell.classList.remove("unlocked");loginScreen.style.display="grid";$("loginName").value=loadData("profileName","");stopTimer();stopRain();});
-
-/* CUSTOM TIMER */
-$("setCustomTimer").addEventListener("click",()=>{const h=Math.max(0,Math.min(23,Number($("customHours").value)||0));const m=Math.max(0,Math.min(59,Number($("customMinutes").value)||0));const seconds=(h*60+m)*60;if(!seconds){toast("Set a duration longer than zero.");return}stopTimer();timerDuration=seconds;timerRemaining=seconds;timerIsFocus=true;$("timerStatus").textContent="Custom focus session ready.";$("timerStart").textContent="Start";displayTimer();toast("Custom timer set!")});
-
-/* MANUAL STUDY LOG + RESPONSIVE CANVAS CHART */
-$("studyDate").value=new Date().toISOString().slice(0,10);
-function totalStudyMinutes(){return Object.values(studyLog).reduce((a,b)=>a+(Number(b)||0),0)}
-function updateStudyTotal(){const total=totalStudyMinutes();$("trackerTotal").textContent=Math.floor(total/60)+"h "+(total%60)+"m";$("trackerCaption").textContent=Object.keys(studyLog).length+" day(s) with study records · stored on this device."}
-$("addStudyHours").addEventListener("click",()=>{const date=$("studyDate").value;const hours=Number($("studyHours").value);if(!date||!Number.isFinite(hours)||hours<=0||hours>24){toast("Enter a valid date and a time between 0 and 24 hours.");return}const minutes=Math.round(hours*60);studyLog[date]=(studyLog[date]||0)+minutes;saveData("studyLog",studyLog);$("studyHours").value="";updateStudyTotal();renderStudyChart();updateDashboard();toast("Study time saved to your progress!")});
-function renderStudyChart(){const canvas=$("studyChart");if(!canvas)return;const rect=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.max(280,rect.width),h=Math.max(170,rect.height);canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext("2d");c.scale(dpr,dpr);const count=Number($("chartRange").value)||7;const values=[];for(let i=count-1;i>=0;i--){const dt=new Date();dt.setHours(12,0,0,0);dt.setDate(dt.getDate()-i);const key=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");values.push({date:dt,value:(studyLog[key]||0)/60,label:count===7?dt.toLocaleDateString(undefined,{weekday:"short"}):dt.toLocaleDateString(undefined,{month:"short",day:"numeric"})})}const pad={l:34,r:10,t:15,b:31},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,max=Math.max(1,...values.map(v=>v.value));c.font="10px Arial";c.strokeStyle=getComputedStyle(document.body).getPropertyValue("--border");c.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");c.lineWidth=1;for(let i=0;i<=4;i++){const y=pad.t+ch*i/4;c.beginPath();c.moveTo(pad.l,y);c.lineTo(w-pad.r,y);c.stroke();c.fillText((max*(1-i/4)).toFixed(max<=2?1:0),2,y+3)}const step=cw/values.length,bw=Math.max(3,step*.58);values.forEach((v,i)=>{const bh=v.value/max*(ch-5),x=pad.l+i*step+(step-bw)/2,y=pad.t+ch-bh;const grad=c.createLinearGradient(0,y,0,pad.t+ch);grad.addColorStop(0,"#9b8cff");grad.addColorStop(1,"#65d8c5");c.fillStyle=grad;c.beginPath();const radius=Math.min(6,bw/2);if(c.roundRect)c.roundRect(x,y,bw,Math.max(2,bh),[radius,radius,2,2]);else c.rect(x,y,bw,Math.max(2,bh));c.fill();if(count===7||i%Math.ceil(count/7)===0||i===values.length-1){c.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");c.textAlign="center";c.fillText(count===7?v.label.slice(0,2):v.label,x+bw/2,h-9)}});}
-$("chartRange").addEventListener("change",renderStudyChart);window.addEventListener("resize",()=>{clearTimeout(window.__futoriaChartResize);window.__futoriaChartResize=setTimeout(renderStudyChart,100)});
-
-/* SCIENTIFIC CALCULATOR */
-let calcInput="",calcAnswer=0;function calcShow(){ $("calcExpression").textContent=calcInput||"Ready";$("calcResult").textContent=calcInput?"…":"0" }
-function calcEvaluate(){let e=calcInput.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/g,"Math.PI").replace(/Ans/g,"("+calcAnswer+")").replace(/\^/g,"**");e=e.replace(/(\d+(?:\.\d+)?)!/g,(_,n)=>{let x=Number(n);if(!Number.isInteger(x)||x<0||x>170)throw Error("Factorial needs a whole number from 0 to 170");let z=1;for(let i=2;i<=x;i++)z*=i;return String(z)});const deg=$("calcAngle").value==="DEG";e=e.replace(/sin\(/g,"Math.sin(").replace(/cos\(/g,"Math.cos(").replace(/tan\(/g,"Math.tan(").replace(/sqrt\(/g,"Math.sqrt(").replace(/log\(/g,"Math.log10(").replace(/ln\(/g,"Math.log(");if(deg)e=e.replace(/Math\.(sin|cos|tan)\(([^()]*)\)/g,(_,fn,arg)=>"Math."+fn+"(("+arg+")*Math.PI/180)");if(!/^[0-9+\-*/().,\sA-Za-z]*$/.test(e)||/(?:window|document|constructor|globalThis|import|alert|eval)/i.test(e))throw Error("Invalid expression");const result=Function("'use strict';return ("+e+")")();if(typeof result!=="number"||!Number.isFinite(result))throw Error("Math error");calcAnswer=result;$("calcExpression").textContent=calcInput+" =";$("calcResult").textContent=Number(result.toPrecision(12)).toString();calcInput=String(Number(result.toPrecision(12)));}
-$("calcKeys").addEventListener("click",e=>{const b=e.target.closest("[data-calc]");if(!b)return;const v=b.dataset.calc;if(v==="AC"){calcInput="";calcShow()}else if(v==="DEL"){calcInput=calcInput.slice(0,-1);calcShow()}else if(v==="="){try{calcEvaluate()}catch(err){$("calcResult").textContent="Error";$("calcExpression").textContent=err.message;calcInput=""}}else{calcInput+=v;calcShow()}});
-
-/* GENERATED RAIN AMBIENCE — Web Audio; starts only after a user click */
-let rainCtx=null,rainSource=null,rainGain=null,rainFilter=null,rainPlaying=false;
-function startRain(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast("This browser does not support audio.");return}if(!rainCtx){rainCtx=new AC();const buffer=rainCtx.createBuffer(1,rainCtx.sampleRate*3,rainCtx.sampleRate);const data=buffer.getChannelData(0);let last=0;for(let i=0;i<data.length;i++){const white=Math.random()*2-1;last=.985*last+.015*white;data[i]=last*3.2}rainSource=rainCtx.createBufferSource();rainSource.buffer=buffer;rainSource.loop=true;rainFilter=rainCtx.createBiquadFilter();rainFilter.type="lowpass";rainFilter.frequency.value=1300;rainGain=rainCtx.createGain();rainGain.gain.value=0;rainSource.connect(rainFilter);rainFilter.connect(rainGain);rainGain.connect(rainCtx.destination);rainSource.start()}rainCtx.resume();rainGain.gain.cancelScheduledValues(rainCtx.currentTime);rainGain.gain.setTargetAtTime(Number($("rainVolume").value)/100*.22,rainCtx.currentTime,.25);rainPlaying=true;$("rainToggle").textContent="Ⅱ Pause rain sound";$("rainStatus").textContent="Rain ambience is playing. Keep the volume comfortable."}
-function stopRain(){if(rainCtx&&rainGain){rainGain.gain.setTargetAtTime(0,rainCtx.currentTime,.12)}rainPlaying=false;$("rainToggle").textContent="▶ Play rain sound";$("rainStatus").textContent="Sound is off."}
-$("rainToggle").addEventListener("click",()=>rainPlaying?stopRain():startRain());$("rainVolume").addEventListener("input",()=>{$("rainVolumeText").textContent=$("rainVolume").value+"%";if(rainPlaying&&rainGain)rainGain.gain.setTargetAtTime(Number($("rainVolume").value)/100*.22,rainCtx.currentTime,.08)});
-
-/* FIRST RENDER */
-renderShortNotes();renderTasks();refreshPersonalNotes();renderFlash();renderResources();startQuiz();displayTimer();updateDashboard();updateStudyTotal();renderStudyChart();
-
-/* FUTORIA AI — secure server connection */
-(()=>{
-  const el=id=>document.getElementById(id);
-  const panel=el("futoriaAiPanel"), fab=el("futoriaAiFab"), messages=el("futoriaAiMessages");
-  if(!panel||!fab||!messages)return;
-  // After deploying the Cloudflare Worker, paste its URL here.
-  const FUTORIA_AI_ENDPOINT="https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/chat";
-  const CHAT_KEY="futoria_ai_chat_v1";
-  let history=[];
-  try{history=JSON.parse(sessionStorage.getItem(CHAT_KEY)||"[]");if(!Array.isArray(history))history=[];}catch(_){history=[];}
-  function saveHistory(){try{sessionStorage.setItem(CHAT_KEY,JSON.stringify(history.slice(-16)));}catch(_){}}
-  function addMessage(role,text,save=true){
-    const div=document.createElement("div");div.className="ai-msg "+(role==="user"?"user":"bot");div.textContent=text;messages.append(div);messages.scrollTop=messages.scrollHeight;
-    if(save){history.push({role:role==="user"?"user":"model",parts:[{text}]});history=history.slice(-16);saveHistory();}
-  }
-  function drawHistory(){
-    messages.replaceChildren();
-    if(!history.length){const d=document.createElement("div");d.className="ai-msg bot";d.textContent="ආයුබෝවන්! I'm Futoria AI. 📚\nඔයාට A/L පාඩම්, ගණිත ගැටලු හෝ වෙනත් ඕනෑම දෙයක් ගැන මගෙන් අහන්න පුළුවන්.";messages.append(d);return;}
-    history.forEach(m=>{const d=document.createElement("div");d.className="ai-msg "+(m.role==="user"?"user":"bot");d.textContent=(m.parts||[]).map(p=>p.text||"").join("");messages.append(d);});messages.scrollTop=messages.scrollHeight;
-  }
-  fab.addEventListener("click",()=>{panel.classList.toggle("open");if(panel.classList.contains("open"))el("futoriaAiPrompt").focus();});
-  el("futoriaAiClose").addEventListener("click",()=>panel.classList.remove("open"));
-  el("futoriaAiClear").addEventListener("click",()=>{history=[];sessionStorage.removeItem(CHAT_KEY);drawHistory();el("futoriaAiStatus").textContent="Chat cleared.";});
-  async function send(){
-    const prompt=el("futoriaAiPrompt").value.trim();if(!prompt)return;
-    if(FUTORIA_AI_ENDPOINT.includes("YOUR-WORKER-NAME")){el("futoriaAiStatus").textContent="Website setup needed: add your Worker URL in the HTML file.";return;}
-    if(prompt.length>2000){el("futoriaAiStatus").textContent="Please keep each message under 2,000 characters.";return;}
-    el("futoriaAiPrompt").value="";addMessage("user",prompt);el("futoriaAiSend").disabled=true;el("futoriaAiStatus").textContent="Futoria AI is thinking...";
-    const typing=document.createElement("div");typing.className="ai-typing";typing.textContent="Futoria AI is typing…";messages.append(typing);messages.scrollTop=messages.scrollHeight;
+/* CALCULATOR */
+let calcExpression="";
+const calcDisplay=document.getElementById("calcDisplay");
+document.getElementById("calcGrid").addEventListener("click",e=>{
+  const key=e.target.closest("[data-value]");
+  if(!key)return;
+  const v=key.dataset.value;
+  if(v==="C"){calcExpression="";calcDisplay.textContent="0";return}
+  if(v==="back"){calcExpression=calcExpression.slice(0,-1);calcDisplay.textContent=calcExpression||"0";return}
+  if(v==="="){
     try{
-      const response=await fetch(FUTORIA_AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:history.slice(-14)})});
-      const data=await response.json();
-      if(!response.ok)throw new Error(data?.error||("Server error ("+response.status+"). Please try again later."));
-      const answer=(data?.answer||"").trim();if(!answer)throw new Error("No answer received. Please try again.");
-      typing.remove();addMessage("model",answer);el("futoriaAiStatus").textContent="Ready.";
-    }catch(err){typing.remove();addMessage("model","Sorry, I couldn't reply: "+(err.message||"Connection error"),false);el("futoriaAiStatus").textContent="Could not connect.";}
-    finally{el("futoriaAiSend").disabled=false;el("futoriaAiPrompt").focus();}
+      if(!calcExpression||!/^[0-9+\-*/().\s]+$/.test(calcExpression))throw Error();
+      const result=Function('"use strict";return ('+calcExpression+')')();
+      if(!Number.isFinite(result))throw Error();
+      calcExpression=String(Number(result.toFixed(10)));
+      calcDisplay.textContent=calcExpression;
+    }catch{calcDisplay.textContent="Error";calcExpression=""}
+    return;
   }
-  el("futoriaAiSend").addEventListener("click",send);
-  el("futoriaAiPrompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
-  drawHistory();
-})();
+  const replacements={pi:"Math.PI",sqrt:"Math.sqrt(",sin:"Math.sin(",cos:"Math.cos(",tan:"Math.tan(",log:"Math.log10(",ln:"Math.log(", "^":"**"};
+  if(v in replacements)calcExpression+=replacements[v];
+  else calcExpression+=v;
+  calcDisplay.textContent=calcExpression;
+});
+
+/* RAIN SOUND */
+let audioContext=null,rainSource=null,rainGain=null,rainOn=false;
+function stopRain(){
+  if(rainSource){try{rainSource.stop()}catch{}rainSource=null}
+  rainOn=false;
+  document.getElementById("rainToggle").textContent="▶ Play Rain";
+  document.getElementById("rainStatus").textContent="Sound is currently off.";
+}
+document.getElementById("rainToggle").addEventListener("click",async()=>{
+  if(rainOn){stopRain();return}
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)throw Error("Audio unavailable");
+    audioContext=audioContext||new AudioCtx();
+    await audioContext.resume();
+    const length=audioContext.sampleRate*2;
+    const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.35;
+    rainSource=audioContext.createBufferSource();
+    rainSource.buffer=buffer;rainSource.loop=true;
+    const filter=audioContext.createBiquadFilter();
+    filter.type="lowpass";filter.frequency.value=900;
+    rainGain=audioContext.createGain();
+    rainGain.gain.value=Number(document.getElementById("rainVolume").value)/100*.18;
+    rainSource.connect(filter);filter.connect(rainGain);rainGain.connect(audioContext.destination);
+    rainSource.start();rainOn=true;
+    document.getElementById("rainToggle").textContent="Ⅱ Stop Rain";
+    document.getElementById("rainStatus").textContent="Rain ambience is playing.";
+  }catch(e){alert("Your browser does not support this audio feature.")}
+});
+document.getElementById("rainVolume").addEventListener("input",e=>{
+  if(rainGain)rainGain.gain.value=Number(e.target.value)/100*.18;
+});
+
+/* DASHBOARD + PROGRESS */
+function updateDashboard(){
+  const done=tasks.filter(t=>t.done).length;
+  document.getElementById("statTasks").textContent=done;
+  document.getElementById("statNotes").textContent=personalNotes.length;
+  document.getElementById("statTopics").textContent=quizCorrect;
+  document.getElementById("statMinutes").textContent=focusMinutes+"m";
+  const taskPct=tasks.length?Math.round(done/tasks.length*100):0;
+  const quizPct=quizTotal?Math.round(quizCorrect/quizTotal*100):0;
+  document.getElementById("taskPercent").textContent=taskPct+"%";
+  document.getElementById("quizPercent").textContent=quizPct+"%";
+  document.getElementById("taskProgress").style.width=taskPct+"%";
+  document.getElementById("quizProgress").style.width=quizPct+"%";
+  document.getElementById("focusTotal").textContent=focusMinutes+" minutes";
+  document.getElementById("focusProgress").style.width=Math.min(100,focusMinutes/300*100)+"%";
+  const bars=document.getElementById("activityBars");
+  const days=["M","T","W","T","F","S","S"];
+  bars.innerHTML=days.map((d,i)=>`
+    <div class="activity-day"><div class="activity-bar" style="height:${Math.max(4,Math.min(100,focusMinutes%100+i*7))}%"></div><small>${d}</small></div>
+  `).join("");
+}
+updateDashboard();
+
+/* CLOSE MOBILE MENU AFTER NAVIGATION */
+document.querySelectorAll(".mobile-bottom-nav a").forEach(a=>{
+  a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open"));
+});
 </script>
-</div>
 </body>
 </html>
