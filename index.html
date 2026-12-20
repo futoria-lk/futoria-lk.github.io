@@ -300,7 +300,114 @@ footer p{font-size:11px;color:var(--muted)}
   .card{padding:16px}
   .subject-card p{min-height:0}
 }
-</style>
+
+/* FUTORIA NAVIGATION UPGRADE */
+
+.desktop-side-nav{
+  position:fixed;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:150;
+  width:66px;
+  padding:12px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  background:rgba(15,10,11,.94);
+  border:1px solid rgba(255,65,80,.25);
+  border-radius:20px;
+  backdrop-filter:blur(12px);
+}
+
+.desktop-side-nav a{
+  width:48px;
+  height:48px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:14px;
+  background:linear-gradient(145deg,#ff465b,#b9002c);
+  color:white;
+  font-size:23px;
+  font-weight:900;
+  box-shadow:0 4px 12px #ed243c30;
+  transition:transform .18s,box-shadow .18s;
+}
+
+.desktop-side-nav a:hover,
+.desktop-side-nav a.active{
+  transform:scale(1.09);
+  box-shadow:0 0 19px #ff304b80;
+}
+
+@media(min-width:721px){
+  header .container,
+  main.container,
+  footer .container{
+    width:calc(100% - 120px);
+    max-width:1450px;
+    margin-left:105px;
+    margin-right:15px;
+  }
+}
+
+@media(max-width:720px){
+  .desktop-side-nav{display:none}
+
+  body{padding-bottom:85px}
+
+  .mobile-bottom-nav{
+    position:fixed;
+    left:10px;
+    right:10px;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    z-index:250;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    gap:5px;
+    padding:9px 5px;
+    background:rgba(15,8,10,.96);
+    border:1px solid rgba(255,65,80,.3);
+    border-radius:18px;
+    box-shadow:0 5px 25px #0008;
+    backdrop-filter:blur(12px);
+  }
+
+  .mobile-bottom-nav a{
+    flex:1;
+    min-width:0;
+    min-height:53px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    color:white;
+    background:linear-gradient(145deg,#ff465b,#b9002c);
+    border-radius:12px;
+    font-size:21px;
+    font-weight:900;
+    transition:.2s;
+  }
+
+  .mobile-bottom-nav a small{
+    font-size:9px;
+    font-weight:800;
+  }
+
+  .mobile-bottom-nav a.active{
+    background:linear-gradient(145deg,#ff7885,#e00035);
+    box-shadow:0 0 15px #ff304b70;
+  }
+
+  .navbar{gap:8px}
+  .hero-box{padding:24px 18px}
+  .card{min-width:0}
+  input,textarea,select{max-width:100%}
+}</style>
 </head>
 <body>
 
@@ -332,6 +439,16 @@ footer p{font-size:11px;color:var(--muted)}
 
 <!-- HEADER -->
 <header>
+  <nav class="desktop-side-nav">
+  <a href="#home" title="Home">⌂</a>
+  <a href="#dashboard" title="Dashboard">▦</a>
+  <a href="#subjects" title="Subjects">▤</a>
+  <a href="#shortnotes" title="Short Notes">✎</a>
+  <a href="#tools" title="Study Tools">◷</a>
+  <a href="#quiz" title="Quiz">✓</a>
+  <a href="#resources" title="Resources">▣</a>
+  <a href="#progress" title="Progress">▥</a>
+</nav>
   <div class="container navbar">
     <a class="brand" href="#home">FUTORIA<span>.</span></a>
     <nav class="navlinks" id="navLinks">
@@ -632,7 +749,23 @@ footer p{font-size:11px;color:var(--muted)}
 </footer>
 
 <!-- MOBILE NAV -->
-<nav class="mobile-bottom-nav">
+<nav class="mo<nav class="mobile-bottom-nav">
+  <a href="#home" class="active">
+    <span>⌂</span><small>HOME</small>
+  </a>
+  <a href="#dashboard">
+    <span>▦</span><small>STATS</small>
+  </a>
+  <a href="#subjects">
+    <span>▤</span><small>SUBJECTS</small>
+  </a>
+  <a href="#tools">
+    <span>◷</span><small>TOOLS</small>
+  </a>
+  <a href="#progress">
+    <span>▥</span><small>PROGRESS</small>
+  </a>
+</nav>bile-bottom-nav">
   <a href="#home">⌂<small>Home</small></a>
   <a href="#dashboard">▦<small>Dashboard</small></a>
   <a href="#subjects">▤<small>Subjects</small></a>
@@ -1051,6 +1184,29 @@ updateDashboard();
 document.querySelectorAll(".mobile-bottom-nav a").forEach(a=>{
   a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open"));
 });
-</script>
+
+const navLinks = document.querySelectorAll(
+  ".mobile-bottom-nav a, .desktop-side-nav a"
+);
+
+function updateActiveNav(){
+  const sections = document.querySelectorAll("main section[id]");
+  let current = "home";
+
+  sections.forEach(section=>{
+    const rect = section.getBoundingClientRect();
+    if(rect.top <= 150) current = section.id;
+  });
+
+  navLinks.forEach(link=>{
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === "#" + current
+    );
+  });
+}
+
+window.addEventListener("scroll",updateActiveNav,{passive:true});
+updateActiveNav();</script>
 </body>
 </html>
