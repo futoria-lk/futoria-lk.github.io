@@ -29,9 +29,27 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
 @media(max-width:980px){.navlinks{gap:11px}.navlinks a{font-size:10px}.subject-grid,.quick-grid{grid-template-columns:repeat(2,1fr)}.resource-links{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.navbar{min-height:64px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:64px;left:0;width:100%;background:var(--bg);padding:18px 5%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:16px}.navlinks.open{display:flex}.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.tool-grid,.notes-layout{grid-template-columns:1fr}.notes-sidebar{display:grid;grid-template-columns:1fr 1fr}.notes-cards{grid-template-columns:1fr}.hero{padding-top:28px}.hero-box{padding:27px 21px}.hero h1{letter-spacing:-2px}.section{padding:49px 0}.footer-content{flex-direction:column;text-align:center}}
 @media(max-width:430px){.subject-grid,.quick-grid,.resource-links{grid-template-columns:1fr}.stats-grid{gap:9px}.stat-card{padding:14px}.inline-fields,.notes-controls{grid-template-columns:1fr}.logo{font-size:20px}.hero h1{font-size:38px}}
+
+/* FUTORIA 2.0 — responsive upgrades */
+:root{--accent:#9b8cff;--accent2:#65d8c5}
+.btn,.glass,.subject-card,.quick-card{will-change:transform}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.glass{animation:softRise .55s both}.stat-card:hover,.tool-card:hover{transform:translateY(-3px);transition:transform .25s}.activity-bar{transition:height .55s cubic-bezier(.2,.8,.2,1)}@keyframes softRise{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
+#loginScreen{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,rgba(155,140,255,.22),transparent 32%),radial-gradient(circle at 85% 80%,rgba(101,216,197,.14),transparent 30%),#08090d;color:#fff}
+.login-card{width:min(440px,100%);padding:clamp(25px,6vw,42px);border:1px solid rgba(255,255,255,.16);border-radius:25px;background:rgba(255,255,255,.065);backdrop-filter:blur(22px);box-shadow:0 25px 90px rgba(0,0,0,.4);animation:loginIn .7s ease both}
+@keyframes loginIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+.login-brand{font-size:35px;font-weight:950;letter-spacing:6px}.login-brand span{color:#aaa}.login-card h1{font-size:27px;margin:28px 0 8px}.login-card p{color:#aaa;font-size:12px;line-height:1.7;margin-bottom:22px}.login-card label{color:#ccc}.login-card .field{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.17);color:white}.login-foot{font-size:10px;color:#777;text-align:center;margin-top:20px}
+#appShell{display:none}#appShell.unlocked{display:block}.login-user{font-size:10px;color:var(--muted);padding:0 8px}.login-out{font-size:10px!important}
+.extra-tools{grid-template-columns:1.1fr 1fr}.tracker-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.chart-wrap{height:245px;position:relative;margin-top:12px}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:5px}.calc{max-width:520px;margin:auto}.calc-screen{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:15px;text-align:right;margin:12px 0 14px;min-height:78px;overflow:hidden}.calc-expression{font-size:12px;color:var(--muted);min-height:18px;overflow-wrap:anywhere}.calc-result{font-size:29px;font-weight:800;overflow-wrap:anywhere}.calc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.calc-key{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;min-height:43px;font-weight:700;font-size:12px;transition:.15s}.calc-key:hover{background:var(--surface2);transform:translateY(-1px)}.calc-key.operator{color:var(--accent)}.calc-key.equals{background:var(--solid);color:var(--solidText)}.sound-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sound-row input{flex:1;min-width:110px;accent-color:var(--accent)}.sound-status{font-size:10px;color:var(--muted);margin-top:10px}.custom-timer{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.custom-timer .field{margin-bottom:0}.tracker-total{font-size:27px;font-weight:850;margin:8px 0}.tracker-hint{font-size:10px;color:var(--muted);line-height:1.6}
+@media(max-width:720px){.extra-tools{grid-template-columns:1fr}.tracker-controls{grid-template-columns:1fr 1fr}.tracker-controls button{grid-column:1/-1}.calc-grid{gap:5px}.calc-key{min-height:42px}.chart-wrap{height:210px}.login-card{border-radius:20px}}
+@media(max-width:380px){.calc-key{font-size:10px;min-height:39px}.custom-timer{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
+<div id="loginScreen"><div class="login-card"><div class="login-brand">FUTORIA<span>.</span></div><div class="intro-line" style="margin:17px 0"></div><div class="small-label" style="color:#aaa">YOUR PERSONAL STUDY SPACE</div><h1>Welcome back.</h1><p>Sign in with your display name to open your personal learning dashboard. Your study data stays on this device.</p><label for="loginName">Your name</label><input class="field" id="loginName" maxlength="32" autocomplete="nickname" placeholder="Enter your name"><button class="btn btn-primary" id="loginBtn" style="width:100%;padding:14px;margin-top:5px">Continue to FUTORIA ↗</button><div class="login-foot">LOCAL DEMO PROFILE · NO PASSWORD REQUIRED</div></div></div>
+<div id="appShell">
+
 
 <!-- FIRST-VISIT INTRO -->
 <div id="introScreen">
@@ -50,9 +68,10 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
   <div class="container navbar">
     <a href="#home" class="logo">FUTORIA<span>.</span></a>
     <nav class="navlinks" id="navLinks">
-      <a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#subjects">Subjects</a><a href="#shortnotes">Short Notes</a><a href="#tools">Study Tools</a><a href="#quiz">Quiz</a><a href="#resources">Resources</a>
+      <a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#subjects">Subjects</a><a href="#shortnotes">Short Notes</a><a href="#tools">Study Tools</a><a href="#quiz">Quiz</a><a href="#resources">Resources</a><a href="#progressLab">Progress</a>
     </nav>
     <div class="nav-actions">
+      <span class="login-user" id="loginUser"></span><button class="btn btn-ghost btn-small login-out" id="logoutBtn">Log out</button>
       <button class="icon-btn" id="themeBtn" title="Switch theme">☀</button>
       <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
     </div>
@@ -156,7 +175,7 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
       <div class="glass tool-card">
         <h3>⏱ Focus Timer</h3><p class="tool-description">Use a focus session and take breaks between study blocks.</p>
         <div class="timer-modes"><button class="btn btn-ghost btn-small timer-mode" data-min="25" data-focus="yes">Focus 25m</button><button class="btn btn-ghost btn-small timer-mode" data-min="50" data-focus="yes">Focus 50m</button><button class="btn btn-ghost btn-small timer-mode" data-min="5" data-focus="no">Break 5m</button></div>
-        <div class="timer-face" id="timerDisplay">25:00</div><div class="timer-caption" id="timerStatus">Ready when you are.</div>
+        <div class="custom-timer"><div><label for="customHours">Custom hours</label><input class="field" type="number" id="customHours" min="0" max="23" value="1"></div><div><label for="customMinutes">Minutes</label><input class="field" type="number" id="customMinutes" min="0" max="59" value="0"></div></div><div class="row" style="justify-content:center;margin-top:9px"><button class="btn btn-ghost btn-small" id="setCustomTimer">Set custom timer</button></div><div class="timer-face" id="timerDisplay">25:00</div><div class="timer-caption" id="timerStatus">Ready when you are.</div>
         <div class="timer-controls"><button class="btn btn-primary" id="timerStart">Start</button><button class="btn btn-ghost" id="timerPause">Pause</button><button class="btn btn-ghost" id="timerReset">Reset</button></div>
         <p class="muted" style="font-size:10px;text-align:center;margin-top:15px">Only completed focus sessions are added to your activity chart.</p>
       </div>
@@ -170,6 +189,33 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
         <div class="glass flashcard" id="flashcard"><div class="flash-label">FLASHCARD</div><div class="flash-text" id="flashText">Create your first card</div><div class="flash-hint" id="flashHint">Your cards will appear here.</div></div>
         <div class="timer-controls"><button class="btn btn-ghost btn-small" id="flashPrev">← Previous</button><button class="btn btn-primary btn-small" id="flashFlip">Show answer</button><button class="btn btn-ghost btn-small" id="flashNext">Next →</button><button class="btn btn-danger btn-small" id="flashDelete">Delete</button></div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- PRO STUDY WORKSPACE -->
+  <section class="section" id="progressLab">
+    <div class="section-head"><div class="small-label">YOUR PROGRESS, VISUALISED</div><h2>Study Hours & Smart Tools</h2><p>Record your study time, see your progress and use your scientific calculator and rain ambience.</p></div>
+    <div class="grid extra-tools">
+      <div class="glass tool-card"><div class="spread"><div><h3>📈 Study Hours Tracker</h3><p class="tool-description">Add the time you studied each day. Your graph updates automatically.</p></div><span class="small-label">PERSONAL ANALYTICS</span></div>
+        <div class="tracker-total" id="trackerTotal">0h 0m</div><div class="tracker-hint" id="trackerCaption">Total study time recorded.</div>
+        <div class="tracker-controls" style="margin-top:15px"><div><label for="studyDate">Study date</label><input class="field" type="date" id="studyDate"></div><div><label for="studyHours">Hours studied</label><input class="field" type="number" id="studyHours" min="0" max="24" step="0.25" placeholder="e.g. 2.5"></div><button class="btn btn-primary" id="addStudyHours">+ Add time</button></div>
+        <div class="spread" style="margin-top:16px"><label for="chartRange">Progress graph</label><select class="field" id="chartRange" style="width:auto;margin:0"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
+        <div class="chart-wrap"><canvas id="studyChart" aria-label="Study hours progress graph"></canvas></div><div class="chart-legend"><span><i class="legend-dot"></i>Study hours per day</span></div>
+      </div>
+      <div class="glass tool-card"><h3>🧮 Scientific Calculator</h3><p class="tool-description">Basic arithmetic, trigonometry, powers, roots and logarithms. Angle mode can be changed.</p>
+        <div class="spread"><label>Angle mode</label><select class="field" id="calcAngle" style="width:auto;margin:0"><option value="DEG">Degrees (DEG)</option><option value="RAD">Radians (RAD)</option></select></div>
+        <div class="calc-screen"><div class="calc-expression" id="calcExpression">Ready</div><div class="calc-result" id="calcResult">0</div></div>
+        <div class="calc-grid" id="calcKeys">
+          <button class="calc-key operator" data-calc="sin(">sin</button><button class="calc-key operator" data-calc="cos(">cos</button><button class="calc-key operator" data-calc="tan(">tan</button><button class="calc-key operator" data-calc="sqrt(">√</button><button class="calc-key operator" data-calc="^">xʸ</button>
+          <button class="calc-key operator" data-calc="log(">log</button><button class="calc-key operator" data-calc="ln(">ln</button><button class="calc-key operator" data-calc="π">π</button><button class="calc-key operator" data-calc="(">(</button><button class="calc-key operator" data-calc=")">)</button>
+          <button class="calc-key" data-calc="7">7</button><button class="calc-key" data-calc="8">8</button><button class="calc-key" data-calc="9">9</button><button class="calc-key operator" data-calc="÷">÷</button><button class="calc-key operator" data-calc="DEL">⌫</button>
+          <button class="calc-key" data-calc="4">4</button><button class="calc-key" data-calc="5">5</button><button class="calc-key" data-calc="6">6</button><button class="calc-key operator" data-calc="×">×</button><button class="calc-key operator" data-calc="AC">AC</button>
+          <button class="calc-key" data-calc="1">1</button><button class="calc-key" data-calc="2">2</button><button class="calc-key" data-calc="3">3</button><button class="calc-key operator" data-calc="−">−</button><button class="calc-key operator" data-calc="!">!</button>
+          <button class="calc-key" data-calc="0">0</button><button class="calc-key" data-calc=".">.</button><button class="calc-key" data-calc="Ans">Ans</button><button class="calc-key operator" data-calc="+">+</button><button class="calc-key equals" data-calc="=">=</button>
+        </div><p class="tracker-hint" style="margin-top:12px">Tip: use sin(30), cos(60), log(100), sqrt(25), and xʸ. Factorial works for non-negative whole numbers.</p>
+      </div>
+      <div class="glass tool-card" style="grid-column:1/-1"><div class="spread"><div><h3>🌧 Rain Ambience</h3><p class="tool-description">A gentle rain-like background sound for a calm study atmosphere. Sound is generated in your browser.</p></div><span class="small-label">FOCUS ATMOSPHERE</span></div><div class="sound-row"><button class="btn btn-primary" id="rainToggle">▶ Play rain sound</button><label for="rainVolume">Volume</label><input type="range" id="rainVolume" min="0" max="100" value="28"><span class="muted" id="rainVolumeText" style="font-size:10px">28%</span></div><div class="sound-status" id="rainStatus">Sound is off. Press play when you are ready.</div></div>
     </div>
   </section>
 
@@ -197,7 +243,7 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
       <div class="inline-fields"><div><label for="resourceName">Resource title</label><input class="field" id="resourceName" placeholder="Example: Physics revision video"></div><div><label for="resourceUrl">Full URL</label><input class="field" id="resourceUrl" placeholder="https://example.com"></div></div>
       <button class="btn btn-primary" id="addResource">+ Save link</button><ul class="resource-list" id="resourceList"></ul>
     </div>
-    <div class="notice"><strong>About FUTORIA:</strong> This version is a static website. Your personal tasks, notes, flashcards and progress stay in the browser on this device. There is no online student account, cloud sync or AI service connected yet. Never enter passwords or private information into a demo feature.</div>
+    <div class="notice"><strong>About FUTORIA:</strong> This version is a static website. Your personal tasks, notes, flashcards and progress stay in the browser on this device. The login is a local display-name profile, not a secure online account. Your data does not sync between devices. Never enter passwords or private information into this demo.</div>
   </section>
 
   <section class="section" style="padding-top:15px">
@@ -341,7 +387,7 @@ let studyLog=loadData("studyLog",{});
 function displayTimer(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;$("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
 function stopTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null}
 document.querySelectorAll(".timer-mode").forEach(b=>b.addEventListener("click",()=>{stopTimer();timerDuration=Number(b.dataset.min)*60;timerRemaining=timerDuration;timerIsFocus=b.dataset.focus==="yes";$("timerStatus").textContent="Ready for your "+b.dataset.min+" minute "+(timerIsFocus?"focus":"break")+" session.";$("timerStart").textContent="Start";displayTimer()}));
-$("timerStart").addEventListener("click",()=>{if(timerHandle)return;if(timerRemaining<=0)timerRemaining=timerDuration;$("timerStatus").textContent="Session in progress. Keep your focus.";$("timerStart").textContent="Running";timerHandle=setInterval(()=>{timerRemaining--;displayTimer();if(timerRemaining<=0){stopTimer();$("timerStatus").textContent="Session complete. Well done!";$("timerStart").textContent="Start again";if(timerIsFocus){const key=new Date().toISOString().slice(0,10);studyLog[key]=(studyLog[key]||0)+Math.round(timerDuration/60);saveData("studyLog",studyLog);updateDashboard()}toast(timerIsFocus?"Focus session completed and recorded!":"Break completed. Ready for another session?")}},1000)});
+$("timerStart").addEventListener("click",()=>{if(timerHandle)return;if(timerRemaining<=0)timerRemaining=timerDuration;$("timerStatus").textContent="Session in progress. Keep your focus.";$("timerStart").textContent="Running";timerHandle=setInterval(()=>{timerRemaining--;displayTimer();if(timerRemaining<=0){stopTimer();$("timerStatus").textContent="Session complete. Well done!";$("timerStart").textContent="Start again";if(timerIsFocus){const key=new Date().toISOString().slice(0,10);studyLog[key]=(studyLog[key]||0)+Math.round(timerDuration/60);saveData("studyLog",studyLog);updateDashboard();updateStudyTotal();renderStudyChart()}toast(timerIsFocus?"Focus session completed and recorded!":"Break completed. Ready for another session?")}},1000)});
 $("timerPause").addEventListener("click",()=>{stopTimer();$("timerStatus").textContent="Timer paused.";$("timerStart").textContent="Resume"});
 $("timerReset").addEventListener("click",()=>{stopTimer();timerRemaining=timerDuration;$("timerStatus").textContent="Timer reset.";$("timerStart").textContent="Start";displayTimer()});
 
@@ -398,8 +444,41 @@ $("addResource").addEventListener("click",()=>{const name=$("resourceName").valu
 function updateDashboard(){const completeTasks=tasks.filter(t=>t.done).length;let totalTopics=0,doneTopics=0;Object.entries(shortNotes).forEach(([subject,items])=>{totalTopics+=items.length;items.forEach((_,i)=>{if(completedTopics[subject+"_"+i])doneTopics++})});const mins=Object.values(studyLog).reduce((a,b)=>a+b,0);$("statTasks").textContent=completeTasks;$("statNotes").textContent=personalNotes.length;$("statTopics").textContent=Math.round(doneTopics/totalTopics*100)+"%";$("statMinutes").textContent=mins>=60?Math.floor(mins/60)+"h "+(mins%60)+"m":mins+"m";const box=$("dashboardTasks");box.replaceChildren();const active=tasks.filter(t=>!t.done).slice(0,4);if(!active.length){const p=document.createElement("p");p.className="empty";p.textContent="No active tasks. Add a task in Study Planner.";box.append(p)}else active.forEach(t=>{const d=document.createElement("div");d.className="mini-task";d.textContent=t.name+(t.date?" · "+t.date:"");box.append(d)});renderActivity()}
 function renderActivity(){const bars=$("activityBars");bars.replaceChildren();let max=1,total=0;const days=[];for(let i=6;i>=0;i--){const date=new Date();date.setDate(date.getDate()-i);const key=date.toISOString().slice(0,10);const value=studyLog[key]||0;days.push({label:date.toLocaleDateString(undefined,{weekday:"short"}).slice(0,2),value});max=Math.max(max,value);total+=value}days.forEach(day=>{const col=document.createElement("div");col.className="activity-day";const bar=document.createElement("div");bar.className="activity-bar";bar.style.height=(day.value?Math.max(7,day.value/max*80):3)+"px";bar.title=day.value+" focus minutes";const label=document.createElement("small");label.textContent=day.label;col.append(bar,label);bars.append(col)});$("activityCaption").textContent=total+" focus minutes recorded in the last 7 days."}
 
+
+/* LOCAL PROFILE LOGIN — this is a display-name gate, not account security */
+const loginScreen=$("loginScreen"),appShell=$("appShell");
+function unlockApp(name){const clean=(name||"Student").trim().slice(0,32)||"Student";saveData("profileName",clean);sessionStorage.setItem("futoria_session","yes");$("loginUser").textContent="Hi, "+clean;loginScreen.style.display="none";appShell.classList.add("unlocked");requestAnimationFrame(renderStudyChart);$("welcomeHeading").textContent="Welcome, "+clean+" — Your Study Dashboard";}
+const savedProfile=loadData("profileName","");$("loginName").value=savedProfile;
+if(sessionStorage.getItem("futoria_session")==="yes"){unlockApp(savedProfile||"Student")}
+$("loginBtn").addEventListener("click",()=>{const n=$("loginName").value.trim();if(!n){$("loginName").focus();return}unlockApp(n);if(!loadData("introSeen",false)){intro.classList.remove("hide");}});
+$("loginName").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("futoria_session");appShell.classList.remove("unlocked");loginScreen.style.display="grid";$("loginName").value=loadData("profileName","");stopTimer();stopRain();});
+
+/* CUSTOM TIMER */
+$("setCustomTimer").addEventListener("click",()=>{const h=Math.max(0,Math.min(23,Number($("customHours").value)||0));const m=Math.max(0,Math.min(59,Number($("customMinutes").value)||0));const seconds=(h*60+m)*60;if(!seconds){toast("Set a duration longer than zero.");return}stopTimer();timerDuration=seconds;timerRemaining=seconds;timerIsFocus=true;$("timerStatus").textContent="Custom focus session ready.";$("timerStart").textContent="Start";displayTimer();toast("Custom timer set!")});
+
+/* MANUAL STUDY LOG + RESPONSIVE CANVAS CHART */
+$("studyDate").value=new Date().toISOString().slice(0,10);
+function totalStudyMinutes(){return Object.values(studyLog).reduce((a,b)=>a+(Number(b)||0),0)}
+function updateStudyTotal(){const total=totalStudyMinutes();$("trackerTotal").textContent=Math.floor(total/60)+"h "+(total%60)+"m";$("trackerCaption").textContent=Object.keys(studyLog).length+" day(s) with study records · stored on this device."}
+$("addStudyHours").addEventListener("click",()=>{const date=$("studyDate").value;const hours=Number($("studyHours").value);if(!date||!Number.isFinite(hours)||hours<=0||hours>24){toast("Enter a valid date and a time between 0 and 24 hours.");return}const minutes=Math.round(hours*60);studyLog[date]=(studyLog[date]||0)+minutes;saveData("studyLog",studyLog);$("studyHours").value="";updateStudyTotal();renderStudyChart();updateDashboard();toast("Study time saved to your progress!")});
+function renderStudyChart(){const canvas=$("studyChart");if(!canvas)return;const rect=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.max(280,rect.width),h=Math.max(170,rect.height);canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext("2d");c.scale(dpr,dpr);const count=Number($("chartRange").value)||7;const values=[];for(let i=count-1;i>=0;i--){const dt=new Date();dt.setHours(12,0,0,0);dt.setDate(dt.getDate()-i);const key=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");values.push({date:dt,value:(studyLog[key]||0)/60,label:count===7?dt.toLocaleDateString(undefined,{weekday:"short"}):dt.toLocaleDateString(undefined,{month:"short",day:"numeric"})})}const pad={l:34,r:10,t:15,b:31},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,max=Math.max(1,...values.map(v=>v.value));c.font="10px Arial";c.strokeStyle=getComputedStyle(document.body).getPropertyValue("--border");c.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");c.lineWidth=1;for(let i=0;i<=4;i++){const y=pad.t+ch*i/4;c.beginPath();c.moveTo(pad.l,y);c.lineTo(w-pad.r,y);c.stroke();c.fillText((max*(1-i/4)).toFixed(max<=2?1:0),2,y+3)}const step=cw/values.length,bw=Math.max(3,step*.58);values.forEach((v,i)=>{const bh=v.value/max*(ch-5),x=pad.l+i*step+(step-bw)/2,y=pad.t+ch-bh;const grad=c.createLinearGradient(0,y,0,pad.t+ch);grad.addColorStop(0,"#9b8cff");grad.addColorStop(1,"#65d8c5");c.fillStyle=grad;c.beginPath();const radius=Math.min(6,bw/2);if(c.roundRect)c.roundRect(x,y,bw,Math.max(2,bh),[radius,radius,2,2]);else c.rect(x,y,bw,Math.max(2,bh));c.fill();if(count===7||i%Math.ceil(count/7)===0||i===values.length-1){c.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");c.textAlign="center";c.fillText(count===7?v.label.slice(0,2):v.label,x+bw/2,h-9)}});}
+$("chartRange").addEventListener("change",renderStudyChart);window.addEventListener("resize",()=>{clearTimeout(window.__futoriaChartResize);window.__futoriaChartResize=setTimeout(renderStudyChart,100)});
+
+/* SCIENTIFIC CALCULATOR */
+let calcInput="",calcAnswer=0;function calcShow(){ $("calcExpression").textContent=calcInput||"Ready";$("calcResult").textContent=calcInput?"…":"0" }
+function calcEvaluate(){let e=calcInput.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/g,"Math.PI").replace(/Ans/g,"("+calcAnswer+")").replace(/\^/g,"**");e=e.replace(/(\d+(?:\.\d+)?)!/g,(_,n)=>{let x=Number(n);if(!Number.isInteger(x)||x<0||x>170)throw Error("Factorial needs a whole number from 0 to 170");let z=1;for(let i=2;i<=x;i++)z*=i;return String(z)});const deg=$("calcAngle").value==="DEG";e=e.replace(/sin\(/g,"Math.sin(").replace(/cos\(/g,"Math.cos(").replace(/tan\(/g,"Math.tan(").replace(/sqrt\(/g,"Math.sqrt(").replace(/log\(/g,"Math.log10(").replace(/ln\(/g,"Math.log(");if(deg)e=e.replace(/Math\.(sin|cos|tan)\(([^()]*)\)/g,(_,fn,arg)=>"Math."+fn+"(("+arg+")*Math.PI/180)");if(!/^[0-9+\-*/().,\sA-Za-z]*$/.test(e)||/(?:window|document|constructor|globalThis|import|alert|eval)/i.test(e))throw Error("Invalid expression");const result=Function("'use strict';return ("+e+")")();if(typeof result!=="number"||!Number.isFinite(result))throw Error("Math error");calcAnswer=result;$("calcExpression").textContent=calcInput+" =";$("calcResult").textContent=Number(result.toPrecision(12)).toString();calcInput=String(Number(result.toPrecision(12)));}
+$("calcKeys").addEventListener("click",e=>{const b=e.target.closest("[data-calc]");if(!b)return;const v=b.dataset.calc;if(v==="AC"){calcInput="";calcShow()}else if(v==="DEL"){calcInput=calcInput.slice(0,-1);calcShow()}else if(v==="="){try{calcEvaluate()}catch(err){$("calcResult").textContent="Error";$("calcExpression").textContent=err.message;calcInput=""}}else{calcInput+=v;calcShow()}});
+
+/* GENERATED RAIN AMBIENCE — Web Audio; starts only after a user click */
+let rainCtx=null,rainSource=null,rainGain=null,rainFilter=null,rainPlaying=false;
+function startRain(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast("This browser does not support audio.");return}if(!rainCtx){rainCtx=new AC();const buffer=rainCtx.createBuffer(1,rainCtx.sampleRate*3,rainCtx.sampleRate);const data=buffer.getChannelData(0);let last=0;for(let i=0;i<data.length;i++){const white=Math.random()*2-1;last=.985*last+.015*white;data[i]=last*3.2}rainSource=rainCtx.createBufferSource();rainSource.buffer=buffer;rainSource.loop=true;rainFilter=rainCtx.createBiquadFilter();rainFilter.type="lowpass";rainFilter.frequency.value=1300;rainGain=rainCtx.createGain();rainGain.gain.value=0;rainSource.connect(rainFilter);rainFilter.connect(rainGain);rainGain.connect(rainCtx.destination);rainSource.start()}rainCtx.resume();rainGain.gain.cancelScheduledValues(rainCtx.currentTime);rainGain.gain.setTargetAtTime(Number($("rainVolume").value)/100*.22,rainCtx.currentTime,.25);rainPlaying=true;$("rainToggle").textContent="Ⅱ Pause rain sound";$("rainStatus").textContent="Rain ambience is playing. Keep the volume comfortable."}
+function stopRain(){if(rainCtx&&rainGain){rainGain.gain.setTargetAtTime(0,rainCtx.currentTime,.12)}rainPlaying=false;$("rainToggle").textContent="▶ Play rain sound";$("rainStatus").textContent="Sound is off."}
+$("rainToggle").addEventListener("click",()=>rainPlaying?stopRain():startRain());$("rainVolume").addEventListener("input",()=>{$("rainVolumeText").textContent=$("rainVolume").value+"%";if(rainPlaying&&rainGain)rainGain.gain.setTargetAtTime(Number($("rainVolume").value)/100*.22,rainCtx.currentTime,.08)});
+
 /* FIRST RENDER */
-renderShortNotes();renderTasks();refreshPersonalNotes();renderFlash();renderResources();startQuiz();displayTimer();updateDashboard();
+renderShortNotes();renderTasks();refreshPersonalNotes();renderFlash();renderResources();startQuiz();displayTimer();updateDashboard();updateStudyTotal();renderStudyChart();
 </script>
+</div>
 </body>
 </html>
